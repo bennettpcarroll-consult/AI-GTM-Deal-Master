@@ -195,18 +195,61 @@
       },
       "commercial_insight": {
         "buyer_line": "Messages get answered. Patients can always call if it's urgent.",
-        "strong": "Health systems like yours lose more to nurse turnover from the inbox than they spend on the portal. Here is the number."
+        "strong": "Health systems like yours lose more to nurse turnover from the inbox than they spend on the portal. Here is the number.",
+        "reply": "You're saying the inbox drives nurses out? I'd like to see that evidence."
       },
       "value_messaging": {
-        "strong": "Today, two days to answer a portal message in winter. After, same day, with a clinician signing every reply."
+        "strong": "Today, two days to answer a portal message in winter. After, same day, with a clinician signing every reply.",
+        "buyer_line": "Clinicians have been promised relief by AI before. Why believe it now?",
+        "reply": "Same day in February would be something. Test it on last winter's messages."
       },
       "answer_first": {
         "buyer_line": "Respiratory season is coming whether we're ready or not. What should we do first?",
-        "strong": "My recommendation: start with primary care messages before respiratory season. Three reasons."
+        "strong": "My recommendation: start with primary care messages before respiratory season. Three reasons.",
+        "reply": "Three, please. I've a ward round."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is nurse turnover, not physician time.",
-        "strong": "So the real cost is nurse turnover, not physician time. Did I get that right?"
+        "strong": "So the real cost is nurse turnover, not physician time. Did I get that right?",
+        "reply": "Yes. I can hire for hours. I can't keep replacing people who are worn out."
+      },
+      "next_step_control": {
+        "buyer_line": "Privacy will need to see this properly. How do you want to go on?",
+        "reply": "I can be there Tuesday with security. Expect questions about patient records."
+      },
+      "objection_handling": {
+        "buyer_line": "A reply tells a patient the wrong thing. Whose liability is it, ours or the model's maker?",
+        "reply": "Who signed it. The board will ask which clinician read that reply before it left."
+      },
+      "business_case": {
+        "buyer_line": "Finance will want to know why we can't get through one more winter first.",
+        "reply": "What another winter of leavers costs us is the right question. Show me your sums.",
+        "later": {
+          "buyer_line": "You've convinced me on one winter. And the next two?",
+          "reply": "Clinics will join late, they always do. If it holds up, I'm satisfied."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Might we start with a few nurses and let word spread?",
+        "reply": "Four weeks in one clinic, and nurses can stop it. I'll agree to that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "How would I even budget for this? Nobody on my floor counts tokens.",
+        "reply": "Per message, per month. That I can set against an hour of nursing."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The portal can draft replies too, they tell me, for 20 percent less.",
+        "reply": "Primary care on its own, then. We'll look at specialties when it has worked."
+      },
+      "usage_forecast": {
+        "buyer_line": "Flu season isn't like the rest of the year, so ask before you assume."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement won't move until year one is on paper. What does it say?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Only 30 percent of the messages go through it. My nurses went back to typing.",
+        "reply": "The advice line nurses. They answer most of them, so ask them what's missing."
       }
     },
     "tier_overrides": {

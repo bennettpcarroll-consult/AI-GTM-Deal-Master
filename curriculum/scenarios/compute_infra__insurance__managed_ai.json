@@ -199,24 +199,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Missing an exclusion worries me more than being slow.",
-        "strong": "So the real risk is a missed exclusion, more than being slow. Did I get that right?"
+        "strong": "So the real risk is a missed exclusion, more than being slow. Did I get that right?",
+        "reply": "Right. We can lose a quote. We can't un-write a policy."
       },
       "commercial_insight": {
         "buyer_line": "Our underwriters are careful, and careful takes a while. Brokers know that.",
-        "strong": "Specialty insurers usually lose more premium to slow quotes than to price. Here is the pattern we see."
+        "strong": "Specialty insurers usually lose more premium to slow quotes than to price. Here is the pattern we see.",
+        "reply": "Slow quotes, not price? Our underwriters would fight you on that. What's it from?"
       },
       "value_messaging": {
-        "strong": "Today, half a day of re-keying per submission. After, a checked summary in minutes, drawn on the commit you already have."
+        "strong": "Today, half a day of re-keying per submission. After, a checked summary in minutes, drawn on the commit you already have.",
+        "buyer_line": "Underwriters call every AI tool a toy. What makes yours useful by July?",
+        "reply": "Minutes, on the commit we've already got. Give it our messiest submission."
       },
       "answer_first": {
         "buyer_line": "July renewals are close and each line wants to be first. What's your advice?",
-        "strong": "My recommendation: start with one line of business before the July renewals, then the rest. Three reasons."
+        "strong": "My recommendation: start with one line of business before the July renewals, then the rest. Three reasons.",
+        "reply": "Three, and I'll read them to every line head."
       },
       "identify_pain": {
         "strong": "What does half a day per submission cost you in renewal season?"
       },
       "champion": {
         "strong": "What would senior underwriters need to see before you take this to the CUO?"
+      },
+      "next_step_control": {
+        "buyer_line": "I need to govern this, not only like it. What do we do next?",
+        "reply": "Tuesday's good. Security and I will want the list of who sees submissions."
+      },
+      "objection_handling": {
+        "buyer_line": "It misses an exclusion and we pay the claim. Is there any liability with you?",
+        "reply": "The summary and its source. We'd need the page that exclusion was on."
+      },
+      "business_case": {
+        "buyer_line": "Our CFO will ask why this goes on the commit before the claims system.",
+        "reply": "Premium we lose in July doesn't come back in August. Show me that sum.",
+        "later": {
+          "buyer_line": "July pays for year one. What pays for the other two?",
+          "reply": "Lines will join late and blame each other. Fine, it still adds up."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We'd be happy to let two underwriters try it and report back.",
+        "reply": "Casualty for four weeks, then we either carry on or stop."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Submissions vary wildly in length. What does that do to a token bill?",
+        "reply": "Cost per submission, average and worst case. Good, I needed both."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A broker platform does summaries too, and it's 20 percent under you.",
+        "reply": "Casualty submissions, nothing else yet. I'd put that next to theirs."
+      },
+      "usage_forecast": {
+        "buyer_line": "The month before renewals is most of our year, so ask about June."
+      },
+      "ramp_commit": {
+        "buyer_line": "I need year one in terms procurement can check against the commit. Can you?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Underwriters put 30 percent of submissions through it. The rest they re-key.",
+        "reply": "The casualty assistants. They do the typing, so they won't need persuading."
       }
     },
     "tier_overrides": {

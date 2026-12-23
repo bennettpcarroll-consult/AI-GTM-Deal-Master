@@ -20,7 +20,7 @@ Every dialogue gate read one deal at a time. The opener was one stock skill line
 | P1-3 Strong replies vanish too fast | adopt | A strong move's reply now holds as long as proof does |
 | P1-4 Buyers forget they walked out | adopt | A meeting held again opens on how the last one ended, and those left cold start guarded |
 | P1-5 "Verified" and "Claimed" for one proof | adopt | Proof levels now read "Said once", "Confirmed twice", "Dated step" |
-| P1-6 Different deals share a script | adapt | Openings, replies and interrupts fixed. 23 stock skill lines are still said in most accounts. Queued behind a ratchet (`STOCK_LINES`) that can only fall |
+| P1-6 Different deals share a script | adopt | Openings, replies and interrupts fixed. The 23 stock skill lines said in most accounts were rewritten in a follow-up: 57 accounts, each in its own words. No line is now said in more than 22 accounts (`SHARED_BY_MAX`) |
 | P1-7 Phone: next step off screen | queue | A layout question on the path and huddle, outside deal progression |
 | P1-8 Coaching for the wrong meeting | adopt | "Next time" now comes from what the next meeting is there to win |
 | P1-9 Misleading labels on phone moves | adapt | The labels were keyword guesses and are gone at every width. Brief and Team on phones stay as designed |

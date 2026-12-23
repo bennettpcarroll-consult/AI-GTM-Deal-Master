@@ -197,18 +197,61 @@
       },
       "commercial_insight": {
         "buyer_line": "The agents route claims and the adjusters catch the odd one. It works.",
-        "strong": "Insurers like yours spend more re-triaging claims after a bad release than running the agents. Here is the number."
+        "strong": "Insurers like yours spend more re-triaging claims after a bad release than running the agents. Here is the number.",
+        "reply": "Re-triage never gets its own line in my budget. Where did you find it?"
       },
       "value_messaging": {
-        "strong": "Today, a week to find a routing regression. After, minutes, proven at an insurer your size."
+        "strong": "Today, a week to find a routing regression. After, minutes, proven at an insurer your size.",
+        "buyer_line": "We monitor everything already. What does an AI tracing product see that we don't?",
+        "reply": "Minutes instead of a week would've saved us last spring. Rerun that release for me."
       },
       "answer_first": {
         "buyer_line": "Storm season is close and compliance wants an answer first. What's your recommendation?",
-        "strong": "My recommendation: trace auto triage first, where examiners look hardest. Three reasons."
+        "strong": "My recommendation: trace auto triage first, where examiners look hardest. Three reasons.",
+        "reply": "Three before storm season. All right, what are they?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is the examiner, not uptime.",
-        "strong": "So the real cost is the examiner, not uptime. Did I get that right?"
+        "strong": "So the real cost is the examiner, not uptime. Did I get that right?",
+        "reply": "Right. Systems go down and come back. An examiner's finding stays."
+      },
+      "next_step_control": {
+        "buyer_line": "Compliance can work with some of this. What do you need from me?",
+        "reply": "Tuesday, then. Security and I share the examiner's list, so we'll both come."
+      },
+      "objection_handling": {
+        "buyer_line": "An agent sends a serious injury claim down the fast lane. Whose liability is that?",
+        "reply": "Why it was routed there. The examiner asks for the reason, not the outcome."
+      },
+      "business_case": {
+        "buyer_line": "Finance will tell me the agents work, so why pay to watch them now?",
+        "reply": "What one bad release costs us while we wait, that's worth showing. Send it.",
+        "later": {
+          "buyer_line": "You've covered the first year. How does it look when we've added more agents?",
+          "reply": "We're always late rolling things out. I'm glad you ran it that way."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Would tracing one agent for a bit be enough to tell?",
+        "reply": "Auto triage for four weeks, with a stop. Compliance will like the stop."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Nobody in claims knows what a trace unit is. What will the bill say?",
+        "reply": "Cost per claim traced. I can explain that to a claims manager."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our logging vendor says it can cover this for 20 percent less.",
+        "reply": "Trace auto, sample the rest. Quote that and I'll set it against theirs."
+      },
+      "usage_forecast": {
+        "buyer_line": "One storm and the agents run ten times as often, so plan for the bad week."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement will want to see the ceiling on year one. What is it?"
+      },
+      "adoption_plan": {
+        "buyer_line": "We're only tracing 30 percent of the runs we paid for. What's the fix?",
+        "reply": "The auto claims release team. They broke it last time, so they'll want this."
       }
     },
     "tier_overrides": {

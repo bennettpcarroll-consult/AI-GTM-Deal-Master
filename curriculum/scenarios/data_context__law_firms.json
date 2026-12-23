@@ -198,18 +198,61 @@
       },
       "commercial_insight": {
         "buyer_line": "Lawyers know who to ask. That's how a firm works.",
-        "strong": "Firms like yours lose more to rebuilt precedents than to slow research. Here is the number."
+        "strong": "Firms like yours lose more to rebuilt precedents than to slow research. Here is the number.",
+        "reply": "Rebuilding precedents? Nobody records that. How did you put a number on it?"
       },
       "value_messaging": {
-        "strong": "Today, an hour to find a signed precedent. After, five minutes, proven at a firm your size."
+        "strong": "Today, an hour to find a signed precedent. After, five minutes, proven at a firm your size.",
+        "buyer_line": "The document system already has an AI button. Why would I need you?",
+        "reply": "Five minutes would be new for us. Pick any precedent and show me."
       },
       "answer_first": {
         "buyer_line": "Every practice head wants to go first on this. What would you tell them?",
-        "strong": "My recommendation: start with corporate precedents, where signed versions matter most. Three reasons."
+        "strong": "My recommendation: start with corporate precedents, where signed versions matter most. Three reasons.",
+        "reply": "Three, and I'll pass them on word for word."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is unsigned drafts, not slow search.",
-        "strong": "So the real cost is unsigned drafts, not slow search. Did I get that right?"
+        "strong": "So the real cost is unsigned drafts, not slow search. Did I get that right?",
+        "reply": "Exactly right. A fast answer that nobody signed is no use to a partner."
+      },
+      "next_step_control": {
+        "buyer_line": "Conflicts won't be the thing that holds this up. What will you do next?",
+        "reply": "Tuesday, then. Security and conflicts sit together, so you'll get us both."
+      },
+      "objection_handling": {
+        "buyer_line": "A lawyer copies a clause from a draft nobody signed. Who's liable?",
+        "reply": "Which version it was. We'd need to prove what the lawyer was shown."
+      },
+      "business_case": {
+        "buyer_line": "Our finance partner will ask why know-how needs money this year.",
+        "reply": "Hours spent rebuilding are hours not billed. Show the finance partner that.",
+        "later": {
+          "buyer_line": "Year one looks sensible. What will the partnership be paying by year three?",
+          "reply": "Practices will join at their own pace. I need it to pay even so."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "What about opening it to a few lawyers and seeing who comes back?",
+        "reply": "Four weeks with the corporate team, then they vote. Good."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Lawyers will search all day if it's free. What does that do to my bill?",
+        "reply": "A price per search I can cap. Put that page in the pack."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The document system vendor would add search for 20 percent less.",
+        "reply": "Corporate precedents and nothing else, for now. Price that and I'll line them up."
+      },
+      "usage_forecast": {
+        "buyer_line": "When a deal is about to sign, the whole floor is searching. Look at that week."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement reads every line. What do we commit to in year one?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Searches are 30 percent of plan, and people have gone back to asking around.",
+        "reply": "The corporate associates. They ask for precedents most, usually at midnight."
       }
     },
     "tier_overrides": {

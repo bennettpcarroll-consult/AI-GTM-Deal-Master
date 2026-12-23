@@ -197,18 +197,61 @@
       },
       "commercial_insight": {
         "buyer_line": "My underwriters read every page before they quote. I'm not sure that's a problem.",
-        "strong": "Insurers like yours lose more business to slow broker follow-up than to price. Here is the number."
+        "strong": "Insurers like yours lose more business to slow broker follow-up than to price. Here is the number.",
+        "reply": "We always say we lost it on price. Who told you it was follow-up?"
       },
       "value_messaging": {
-        "strong": "Today, six days to quote a submission. After, two, proven at an insurer your size."
+        "strong": "Today, six days to quote a submission. After, two, proven at an insurer your size.",
+        "buyer_line": "My inbox is full of AI for underwriters. Why open yours?",
+        "reply": "Two days would get us quotes out before the broker's lunch. Try ours."
       },
       "answer_first": {
         "buyer_line": "The line heads all want to go first. Where should I start?",
-        "strong": "My recommendation: start with property schedules, where extraction is checkable. Three reasons."
+        "strong": "My recommendation: start with property schedules, where extraction is checkable. Three reasons.",
+        "reply": "Three I can repeat to the line heads. Go ahead."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is missed locations, not slow reading.",
-        "strong": "So the real cost is missed locations, not slow reading. Did I get that right?"
+        "strong": "So the real cost is missed locations, not slow reading. Did I get that right?",
+        "reply": "Exactly. A location we miss is a building we've insured for nothing."
+      },
+      "next_step_control": {
+        "buyer_line": "I'd like to keep this moving. What should happen next?",
+        "reply": "Security has a slot on Tuesday. Bring something on where submissions are stored."
+      },
+      "objection_handling": {
+        "buyer_line": "We quote on a summary that's wrong. Whose liability is the claim?",
+        "reply": "What the underwriter saw. If there's a dispute, that's the first thing asked for."
+      },
+      "business_case": {
+        "buyer_line": "Our CFO will ask why this goes ahead of the policy system.",
+        "reply": "If brokers go elsewhere while we wait, that's premium. I need the maths.",
+        "later": {
+          "buyer_line": "I'm comfortable with a year. What happens to the numbers over three?",
+          "reply": "The desks won't all start on time. Give me the version that admits it."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Why don't we give it to one desk and see if they like it?",
+        "reply": "One desk, four weeks and an accuracy bar. They can't argue with that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Submissions run from two pages to four hundred. How would you ever bill that?",
+        "reply": "A price per submission. I can add that to the desk's expense line."
+      },
+      "cost_to_serve": {
+        "buyer_line": "We've a quote that's 20 percent lower, and they say it reads the same documents.",
+        "reply": "Property only, then. It's the desk that hurts most, and I can compare it."
+      },
+      "usage_forecast": {
+        "buyer_line": "January brings us triple the submissions of August, so ask me before you size it."
+      },
+      "ramp_commit": {
+        "buyer_line": "Year one goes through procurement, and they like detail. What am I signing?"
+      },
+      "adoption_plan": {
+        "buyer_line": "It's reading 30 percent of the submissions we expected. How do we get the rest?",
+        "reply": "Property underwriters, the junior ones. They do the re-reading today."
       }
     },
     "tier_overrides": {

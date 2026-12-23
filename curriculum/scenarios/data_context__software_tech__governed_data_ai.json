@@ -201,24 +201,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is renewals going in without usage data, not the ticket queue.",
-        "strong": "So the real cost is renewals going in without usage data, not the ticket queue. Did I get that right?"
+        "strong": "So the real cost is renewals going in without usage data, not the ticket queue. Did I get that right?",
+        "reply": "Yes. A queue is a nuisance. Going into a renewal blind loses the customer."
       },
       "commercial_insight": {
         "buyer_line": "The team answers every request in the end. A queue means people value the work.",
-        "strong": "Software companies past a thousand staff usually find most data requests are repeats. Here is the split we see."
+        "strong": "Software companies past a thousand staff usually find most data requests are repeats. Here is the split we see.",
+        "reply": "Mostly repeats? My team would be insulted. Then they'd check. Where's that from?"
       },
       "value_messaging": {
-        "strong": "Today, a churn question takes four days. After, seconds, from your own warehouse and finance's definitions."
+        "strong": "Today, a churn question takes four days. After, seconds, from your own warehouse and finance's definitions.",
+        "buyer_line": "Staff have pasted numbers into chatbots for a year. Why use your AI?",
+        "reply": "Seconds, with finance's own definitions. Ask it the churn question that started this."
       },
       "answer_first": {
         "buyer_line": "Finance wants its definitions protected and customer success wants it now. What's the order?",
-        "strong": "My recommendation: start with customer success on usage and renewals, and add finance next. Three reasons."
+        "strong": "My recommendation: start with customer success on usage and renewals, and add finance next. Three reasons.",
+        "reply": "Three. That's one for each team that's shouting."
       },
       "identify_pain": {
         "strong": "What does each four-day answer cost a renewal?"
       },
       "champion": {
         "strong": "What would you need to take this to the CDO with your analysts on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "I haven't heard a reason to stop. What do you want to do next?",
+        "reply": "That's me, and Tuesday is open. Send me your questions the day before."
+      },
+      "objection_handling": {
+        "buyer_line": "Someone gives an investor a wrong figure from it. Who's got the liability?",
+        "reply": "The query behind the figure. Audit will want to run it again."
+      },
+      "business_case": {
+        "buyer_line": "Our CFO will ask why the data team can't simply answer faster.",
+        "reply": "Renewals lost for want of a number, that's a cost they'll recognise. How big?",
+        "later": {
+          "buyer_line": "Year one is customer success. What does the whole company cost by the third?",
+          "reply": "Finance will take its time over definitions. Yes, plan it like that."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We'd thought of giving it to a few analysts to play with first.",
+        "reply": "Customer success, four weeks, and answers must match finance's. Yes."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We've been burned by warehouse credits before. What will questions add each month?",
+        "reply": "Cost per question on one page. I'll check it against last quarter's spend."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our dashboard vendor does questions now, for 20 percent less.",
+        "reply": "Usage and renewals, not the whole warehouse. I'll run the same test on both."
+      },
+      "usage_forecast": {
+        "buyer_line": "At quarter end everyone asks the same thing on the same day."
+      },
+      "ramp_commit": {
+        "buyer_line": "Can we grow in year one without a new contract? Procurement will want to know."
+      },
+      "adoption_plan": {
+        "buyer_line": "Staff ask it 30 percent of the questions we expected. The queue's still there.",
+        "reply": "The renewal managers. They wait on us most, and it's their bonus."
       }
     },
     "tier_overrides": {

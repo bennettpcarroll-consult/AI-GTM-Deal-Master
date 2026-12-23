@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Speed matters less to me than whether a draft keeps our liability and data positions.",
-        "strong": "So what matters most is whether a draft keeps your liability and data positions, more than speed. Did I get that right?"
+        "strong": "So what matters most is whether a draft keeps your liability and data positions, more than speed. Did I get that right?",
+        "reply": "Yes. If it gives away our liability cap, I don't care how fast it was."
       },
       "commercial_insight": {
         "buyer_line": "Every contract that leaves here is right. If that takes two weeks, it takes two weeks.",
-        "strong": "Retail legal teams usually lose more time finding the right template than drafting. Here is the split we see."
+        "strong": "Retail legal teams usually lose more time finding the right template than drafting. Here is the split we see.",
+        "reply": "Finding the template takes longer than drafting? I'd believe it. Who measured it?"
       },
       "value_messaging": {
-        "strong": "Today, two weeks to a first draft. After, a playbook draft in a day that your contract manager checks."
+        "strong": "Today, two weeks to a first draft. After, a playbook draft in a day that your contract manager checks.",
+        "buyer_line": "Contract managers have a folder of prompts already. What does your AI do better?",
+        "reply": "A day, on our playbook. Give it the influencer contract that started all this."
       },
       "answer_first": {
         "buyer_line": "The holiday supplier contracts are landing and I have the same forty-five people. What do I do?",
-        "strong": "My recommendation: start with supplier agreements before the holiday run, then marketing. Three reasons."
+        "strong": "My recommendation: start with supplier agreements before the holiday run, then marketing. Three reasons.",
+        "reply": "Three before the holidays. I'm listening."
       },
       "identify_pain": {
         "strong": "What does a two-week wait for a first draft cost the business?"
       },
       "champion": {
         "strong": "What would you need to take this to the General Counsel with your contract managers on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Marketing data in contracts is where I get nervous. What would you do next?",
+        "reply": "Tuesday. I'll bring security, and the data clause nobody remembers to use."
+      },
+      "objection_handling": {
+        "buyer_line": "A draft drops our data clause and there's a breach. Who carries the liability?",
+        "reply": "Which playbook version it used. After a breach, that's the first thing I'm asked."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say two weeks for a contract is normal. Why spend on it now?",
+        "reply": "Campaigns that slip have a cost, and marketing will help you find it.",
+        "later": {
+          "buyer_line": "Twenty people in year one. Do we ever need all forty-five?",
+          "reply": "People drop it when they're busy, and we're always busy. Good that it still works."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Maybe a few of the team try it on low-risk contracts for now?",
+        "reply": "Supplier agreements for four weeks. If positions slip, it stops. Yes."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "I've forty-five people and not all of them draft. Do I pay for every one?",
+        "reply": "Only for the people who draft. That's a number I can take upstairs."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The contract system we use has a drafting add-on for 20 percent less.",
+        "reply": "Supplier agreements only. I'll run the add-on on the same ten."
+      },
+      "usage_forecast": {
+        "buyer_line": "From September the team drafts twice as much with the same people."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement is my client too, so they'll read closely. What's year one?"
+      },
+      "adoption_plan": {
+        "buyer_line": "The first group drafts 30 percent of its contracts in it. The rest are copied from old ones.",
+        "reply": "The supplier contract managers. Give them one template that's right and they'll come."
       }
     },
     "tier_overrides": {

@@ -196,24 +196,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is visits coded too low, not charting time.",
-        "strong": "So the real cost is visits coded too low, not charting time. Did I get that right?"
+        "strong": "So the real cost is visits coded too low, not charting time. Did I get that right?",
+        "reply": "Yes. The charting is painful, but the undercoding is what I can't fund."
       },
       "commercial_insight": {
         "buyer_line": "Physicians have always charted at home. They grumble, and the notes get done.",
-        "strong": "Health systems your size lose more to downgraded visits than they spend on scribes. Here is the number."
+        "strong": "Health systems your size lose more to downgraded visits than they spend on scribes. Here is the number.",
+        "reply": "We've blamed the payers for downgrades. You think it starts with our notes?"
       },
       "value_messaging": {
-        "strong": "Today, two hours of charting after clinic. After, a signed note before the next patient, every line traced to the visit."
+        "strong": "Today, two hours of charting after clinic. After, a signed note before the next patient, every line traced to the visit.",
+        "buyer_line": "Physicians were sold an AI scribe before and typed anyway. What's changed?",
+        "reply": "A signed note before the next patient would do it. Follow one of my doctors for a day."
       },
       "answer_first": {
         "buyer_line": "I've got forty physicians asking to be first and a CFO asking why. What's the answer?",
-        "strong": "My recommendation: start in primary care, where the charting burden is heaviest. Three reasons."
+        "strong": "My recommendation: start in primary care, where the charting burden is heaviest. Three reasons.",
+        "reply": "Three, and I'll take them to the CFO myself."
       },
       "identify_pain": {
         "strong": "What does charting burnout cost you each year in physicians who leave?"
       },
       "champion": {
         "strong": "What would you need to bring this to the board's finance committee in June?"
+      },
+      "next_step_control": {
+        "buyer_line": "Coding and audit will both land on my desk. What's the plan from here?",
+        "reply": "Tuesday morning, please. Security and audit both have a view on recordings."
+      },
+      "objection_handling": {
+        "buyer_line": "The note says something the physician didn't. Who's liable when we bill for it?",
+        "reply": "The visit itself. An auditor will ask which words support that code."
+      },
+      "business_case": {
+        "buyer_line": "The board will ask why we'd add cost before the scribe contract ends.",
+        "reply": "Undercoded visits don't come back. I want to see what a year of them costs.",
+        "later": {
+          "buyer_line": "Year one covers itself. How sure are you of year two?",
+          "reply": "Physicians start slowly. I needed to see that in the numbers."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We could offer it to anyone who's keen and see what comes back.",
+        "reply": "One primary care clinic for four weeks, with a stop. I'd sign that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Scribes cost me by the hour. What would each documented visit cost?",
+        "reply": "Cost per visit, on a page. It goes next to what we get paid for one."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our records system comes with a scribe. It would be 20 percent less.",
+        "reply": "Primary care only, and we look at specialists later. Then I can compare."
+      },
+      "usage_forecast": {
+        "buyer_line": "We open new clinics every year, so today's visit count is already out of date."
+      },
+      "ramp_commit": {
+        "buyer_line": "I'll be asked what we're bound to in year one. What do I tell procurement?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Physicians use it on 30 percent of visits. Coding hasn't moved. What would you do?",
+        "reply": "The family doctors at our two busiest clinics. They chart until ten in the evening."
       }
     },
     "tier_overrides": {

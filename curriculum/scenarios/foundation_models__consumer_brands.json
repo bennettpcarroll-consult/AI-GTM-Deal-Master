@@ -195,18 +195,61 @@
       },
       "commercial_insight": {
         "buyer_line": "The copy is good and the brand is healthy. I don't see what needs fixing.",
-        "strong": "Brands like yours lose more launch sales to late pages than they spend on agencies. Here is the number."
+        "strong": "Brands like yours lose more launch sales to late pages than they spend on agencies. Here is the number.",
+        "reply": "Late pages? I'd have pointed at the agencies. Where's that from?"
       },
       "value_messaging": {
-        "strong": "Today, three weeks to launch copy in fourteen markets. After, two days, with every claim from your approved list."
+        "strong": "Today, three weeks to launch copy in fourteen markets. After, two days, with every claim from your approved list.",
+        "buyer_line": "Marketing has tried four AI writers this year. Why a fifth?",
+        "reply": "Fourteen markets in two days, with claims intact. Do one product and I'll believe it."
       },
       "answer_first": {
         "buyer_line": "The fall launch is close and every market wants to be in it. What's your call?",
-        "strong": "My recommendation: start with hero product pages for the fall launch. Three reasons."
+        "strong": "My recommendation: start with hero product pages for the fall launch. Three reasons.",
+        "reply": "Give me three and I'll put them in the launch deck."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is claims review, not writing speed.",
-        "strong": "So the real cost is claims review, not writing speed. Did I get that right?"
+        "strong": "So the real cost is claims review, not writing speed. Did I get that right?",
+        "reply": "Yes, that's my week. The words take a day and the review takes ten."
+      },
+      "next_step_control": {
+        "buyer_line": "Claims counsel isn't saying no, which is new. What do you want us to do?",
+        "reply": "Tuesday, with security. I'll bring the approved claims list with me."
+      },
+      "objection_handling": {
+        "buyer_line": "An AI line promises something our cream doesn't do. Who's liable, you or the brand?",
+        "reply": "Where the claim came from. A regulator asks for the evidence behind the sentence."
+      },
+      "business_case": {
+        "buyer_line": "Finance thinks copy is cheap. Why would they fund this now?",
+        "reply": "Sales missed on launch week is money they can see. How did you count it?",
+        "later": {
+          "buyer_line": "I've got budget for the first year. What does the brand get by the third?",
+          "reply": "Markets always launch late. If it pays anyway, I can sell that internally."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Let's put it on a few products and see how it reads.",
+        "reply": "Four weeks, one product line, claims checked. That I can get approved."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "My budget is per campaign. What does a campaign cost me in tokens?",
+        "reply": "Cost per page, by market. My regional leads will understand that straight away."
+      },
+      "cost_to_serve": {
+        "buyer_line": "One of the agencies says it can do this with its own AI for 20 percent less.",
+        "reply": "Hero pages only. It's a smaller job, and I can hold it against the agency's."
+      },
+      "usage_forecast": {
+        "buyer_line": "Holiday campaigns triple what we make, so a normal month tells you little."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement treats us like an agency contract. What do we owe in year one?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Local teams are at 30 percent of the pages we planned. What would you change?",
+        "reply": "Germany and Japan. They wait longest for copy, so they'll try anything."
       }
     },
     "tier_overrides": {

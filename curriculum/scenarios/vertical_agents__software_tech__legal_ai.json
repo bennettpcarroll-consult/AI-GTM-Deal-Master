@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. I care more about winning the trial on hard work than on easy questions.",
-        "strong": "So the real test is the hard work, not the easy questions. Did I get that right?"
+        "strong": "So the real test is the hard work, not the easy questions. Did I get that right?",
+        "reply": "Yes. They both pass the easy questions. That's why I stopped asking them."
       },
       "commercial_insight": {
         "buyer_line": "Outside counsel does our diligence well. I'm testing tools because the board asked me to.",
-        "strong": "Software legal teams usually spend more on first-pass diligence than on the negotiation itself. Here is the split we see."
+        "strong": "Software legal teams usually spend more on first-pass diligence than on the negotiation itself. Here is the split we see.",
+        "reply": "First-pass work costs more than negotiating? Our firm bills don't split that out."
       },
       "value_messaging": {
-        "strong": "Today, weeks of firm hours on each data room. After, first-pass diligence in-house in a week that your lawyers check."
+        "strong": "Today, weeks of firm hours on each data room. After, first-pass diligence in-house in a week that your lawyers check.",
+        "buyer_line": "The other vendor made the same promise this morning. So why your AI?",
+        "reply": "A week for the first pass, in-house. Use the last deal, because we know what was missed."
       },
       "answer_first": {
         "buyer_line": "The trial ends soon and I have to write one page about it. What should it say?",
-        "strong": "My recommendation: put acquisition diligence and licence questions at the center of the trial. Three reasons."
+        "strong": "My recommendation: put acquisition diligence and licence questions at the center of the trial. Three reasons.",
+        "reply": "Three will fill the page nicely. What are they?"
       },
       "identify_pain": {
         "strong": "What does a two-week slip on a diligence report cost the deal?"
       },
       "champion": {
         "strong": "What proof would win your lawyers over before you take this to the General Counsel?"
+      },
+      "next_step_control": {
+        "buyer_line": "Deal rooms are the most secret thing we have. What would you like next?",
+        "reply": "Tuesday. I'll open an empty data room and you can show me who gets in."
+      },
+      "objection_handling": {
+        "buyer_line": "We buy a company and there's a licence problem it didn't flag. Whose liability?",
+        "reply": "What it read and what it skipped. The board would ask about the skipped part."
+      },
+      "business_case": {
+        "buyer_line": "Finance will ask why legal needs a tool between deals.",
+        "reply": "Firm hours on every deal, before we've even bid. That's the cost to show.",
+        "later": {
+          "buyer_line": "Fifteen seats is a trial. What's the price of all of legal in three years?",
+          "reply": "Deals get delayed or they die. I'm glad it doesn't rest on closing one."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We could keep both trials going and see which one people open.",
+        "reply": "Four weeks, one old data room, one winner. That's cleaner."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Some months we've three deals, some none. How do seats work with that?",
+        "reply": "Cost per seat, and per deal. Corporate development will want the second."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Your rival in the trial is 20 percent cheaper, as of today.",
+        "reply": "Diligence and licences only. I'll ask your rival for the same."
+      },
+      "usage_forecast": {
+        "buyer_line": "A deal lands without warning and everyone's in the data room by Monday."
+      },
+      "ramp_commit": {
+        "buyer_line": "Can we stop after year one if we pick wrong? Procurement will ask that first."
+      },
+      "adoption_plan": {
+        "buyer_line": "The team uses it on 30 percent of deal work. Late at night they go back to the firm.",
+        "reply": "The two lawyers on the open deal. If it saves their weekend, the rest will ask."
       }
     },
     "tier_overrides": {

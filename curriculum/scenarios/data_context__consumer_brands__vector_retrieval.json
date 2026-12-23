@@ -200,24 +200,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is shoppers leaving after empty searches, not search costs.",
-        "strong": "So the real cost is shoppers leaving after empty searches, not search costs. Did I get that right?"
+        "strong": "So the real cost is shoppers leaving after empty searches, not search costs. Did I get that right?",
+        "reply": "Yes. Searches are cheap. A basket that never happens isn't."
       },
       "commercial_insight": {
         "buyer_line": "Most people search for milk and find milk. The rest is an edge case.",
-        "strong": "Grocery apps usually lose more orders to empty searches than to price. Here is the split we see."
+        "strong": "Grocery apps usually lose more orders to empty searches than to price. Here is the split we see.",
+        "reply": "Empty searches beat price? I look at price every morning. Where's the split from?"
       },
       "value_messaging": {
-        "strong": "Today, one search in six finds nothing. After, shoppers find a dinner they can order tonight, in under 100 milliseconds."
+        "strong": "Today, one search in six finds nothing. After, shoppers find a dinner they can order tonight, in under 100 milliseconds.",
+        "buyer_line": "Shoppers want milk, not a chat with an AI. Why should we bother?",
+        "reply": "A dinner they can order, that fast. Use the searches that failed last week."
       },
       "answer_first": {
         "buyer_line": "The next release has room for one big change and search wants it. What's your case?",
-        "strong": "My recommendation: start with recipe searches, where keyword search fails most, and add groceries next. Three reasons."
+        "strong": "My recommendation: start with recipe searches, where keyword search fails most, and add groceries next. Three reasons.",
+        "reply": "Three. The release meeting gives me five minutes."
       },
       "identify_pain": {
         "strong": "What does each empty search cost you in lost baskets?"
       },
       "champion": {
         "strong": "What would you need to take this to the CDO with merchandising on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Privacy can work with search. Purchase history is another matter. What's next?",
+        "reply": "Tuesday's all right. I'll bring security and the consent wording."
+      },
+      "objection_handling": {
+        "buyer_line": "It suggests nuts to someone with an allergy. Who has the liability for that?",
+        "reply": "Why it suggested it. We'd have to show the label data it read."
+      },
+      "business_case": {
+        "buyer_line": "Finance will ask why search needs money when sales are growing.",
+        "reply": "Orders lost every day we wait would worry finance. Let me see how you get there.",
+        "later": {
+          "buyer_line": "One release I can carry. What does the third year's traffic cost?",
+          "reply": "Merchants will be slow with product data. I'd have been worried if you'd left it out."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Couldn't we put it on a few aisles and see if baskets grow?",
+        "reply": "Recipe searches, four weeks, against the old search. I like a fair race."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We pay for our search by the server. What would we pay by the query?",
+        "reply": "Cost per thousand queries, holidays included. That's what I needed."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our search vendor says its next version does this for 20 percent less.",
+        "reply": "Recipes only, and keep brand search where it is. Then I can compare."
+      },
+      "usage_forecast": {
+        "buyer_line": "The day before Thanksgiving is our whole forecast on its own."
+      },
+      "ramp_commit": {
+        "buyer_line": "Can year one go down as well as up? Procurement will ask me that."
+      },
+      "adoption_plan": {
+        "buyer_line": "New search answers 30 percent of queries. The rest still go the old way.",
+        "reply": "The recipe and meal kit team. Their searches fail most, so they'll push."
       }
     },
     "tier_overrides": {

@@ -199,7 +199,7 @@
         "proof": "Buyer narrows the objection to one root cause"
       },
       "rep": {
-        "buyer_line": "If the model gets a decision wrong, who carries the liability, you or us?",
+        "buyer_line": "If the model makes a mistake, who carries the liability, you or us?",
         "off_move": "We have never had a customer face that. Would our accuracy benchmarks help here?",
         "replies": {
           "elite": "The audit trail. If a decision is challenged, we need to show exactly how it was made.",
@@ -244,7 +244,7 @@
         "proof": "Buyer agrees a named owner and a date"
       },
       "rep": {
-        "buyer_line": "This was useful. What happens next?",
+        "buyer_line": "This was useful. What do you suggest?",
         "off_move": "Shall we loop back once you have had a chance to socialize it internally with the wider team?",
         "replies": {
           "elite": "Tuesday afternoon should work. I will check their calendar and confirm today.",

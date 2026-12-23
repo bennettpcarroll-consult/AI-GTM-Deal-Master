@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Hold on. Connection cost is not the issue. The issue is losing control of our own infrastructure.",
-        "strong": "So the issue is control of your own infrastructure, more than connection cost. Have I got that right?"
+        "strong": "So the issue is control of your own infrastructure, more than connection cost. Have I got that right?",
+        "reply": "Yes. I can pay for connections. I can't pay for someone else holding the keys."
       },
       "commercial_insight": {
         "buyer_line": "The agents run and guests use them. We patch the connections when they fail.",
-        "strong": "Hospitality groups with agents from several vendors usually lose more to outages on event weekends than to the build. Here is the pattern."
+        "strong": "Hospitality groups with agents from several vendors usually lose more to outages on event weekends than to the build. Here is the pattern.",
+        "reply": "We put those outages down to the vendors. You're saying it's the wiring?"
       },
       "value_messaging": {
-        "strong": "Today, each vendor connects its own way. After, every agent goes through your own governed APIs, inside your own walls."
+        "strong": "Today, each vendor connects its own way. After, every agent goes through your own governed APIs, inside your own walls.",
+        "buyer_line": "Three vendors have sold us guest agents. Why do I need something in the middle?",
+        "reply": "Every agent through our own APIs is what I drew two years ago. Prove it with one hotel."
       },
       "answer_first": {
         "buyer_line": "Summer bookings open soon and every property wants its agent in. What do I say yes to?",
-        "strong": "My recommendation: connect the hotel agents before summer, and hold loyalty until privacy signs off. Three reasons."
+        "strong": "My recommendation: connect the hotel agents before summer, and hold loyalty until privacy signs off. Three reasons.",
+        "reply": "Three I can say yes to in one meeting. What are they?"
       },
       "identify_pain": {
         "strong": "What did the booking agent being down on a holiday Saturday cost you?"
       },
       "champion": {
         "strong": "What would you need to take this to the CTO with architecture review on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "My concern is guest data, and you didn't dodge it. What comes next?",
+        "reply": "Tuesday works. Security will bring the list of what agents can read today."
+      },
+      "objection_handling": {
+        "buyer_line": "One agent shows a guest another guest's booking. Which of you takes the liability?",
+        "reply": "The access record. I'd need to know which agent asked and what it was given."
+      },
+      "business_case": {
+        "buyer_line": "Finance will ask why the current connections won't last another season.",
+        "reply": "One lost event weekend is real money to us. Break it down so finance can follow.",
+        "later": {
+          "buyer_line": "The first summer makes sense. What about when every property is on it?",
+          "reply": "Some hotels will be late, guaranteed. Then this is the version I'd present."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Maybe we route one agent through it and leave the others alone?",
+        "reply": "Hotel agents, four weeks, before the summer rush. I can plan around that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We've never paid by the call before. What would a month of API calls cost?",
+        "reply": "Cost per call, split by brand. The properties will each want their own line."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The gateway we already run could be stretched to do this for 20 percent less.",
+        "reply": "Hotels alone, dining later. Price it that way and I'll put both in front of my boss."
+      },
+      "usage_forecast": {
+        "buyer_line": "A festival weekend can triple our calls, so tell me how you'd handle that."
+      },
+      "ramp_commit": {
+        "buyer_line": "Year one needs to be boring enough for procurement. What does it say?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Only 30 percent of agent calls go through your side. The rest still go direct.",
+        "reply": "The booking agent team at our biggest hotels. Privacy already trusts them."
       }
     },
     "tier_overrides": {

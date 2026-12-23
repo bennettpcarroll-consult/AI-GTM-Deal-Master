@@ -198,18 +198,61 @@
       },
       "commercial_insight": {
         "buyer_line": "We've never missed a court deadline. Clients grumble about invoices everywhere.",
-        "strong": "Firms like yours lose more to client invoice cuts on review than they spend on review capacity. Here is the number."
+        "strong": "Firms like yours lose more to client invoice cuts on review than they spend on review capacity. Here is the number.",
+        "reply": "I'd have said capacity was the expensive part. Which invoices are you looking at?"
       },
       "value_messaging": {
-        "strong": "Today, two weeks to scale review for a big case. After, forty-eight hours, proven at a firm your size."
+        "strong": "Today, two weeks to scale review for a big case. After, forty-eight hours, proven at a firm your size.",
+        "buyer_line": "Partners forward me an AI tool every week. What makes this one worth my time?",
+        "reply": "Two days to scale would change what we can promise. Try it on a closed matter."
       },
       "answer_first": {
         "buyer_line": "There's a nine-million-document matter about to land. What's your advice?",
-        "strong": "My recommendation: burst only the mega-cases first. Three reasons."
+        "strong": "My recommendation: burst only the mega-cases first. Three reasons.",
+        "reply": "Three is about what a partner will sit through. What are they?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is client pushback on cost, not speed.",
-        "strong": "So the real cost is client pushback on cost, not speed. Did I get that right?"
+        "strong": "So the real cost is client pushback on cost, not speed. Did I get that right?",
+        "reply": "You have it. I sit in the meetings where clients cut the invoice."
+      },
+      "next_step_control": {
+        "buyer_line": "My trial teams could use this. What are you asking me to do?",
+        "reply": "Tuesday then. Our security lead will want to know who can open the documents."
+      },
+      "objection_handling": {
+        "buyer_line": "A privileged document slips through because of your system. Whose liability is that?",
+        "reply": "Showing our work. A court will ask how each document was coded and by whom."
+      },
+      "business_case": {
+        "buyer_line": "Our finance partner will want to know why this isn't next year's problem.",
+        "reply": "Waiting has never had a figure on it here. Show me the working.",
+        "later": {
+          "buyer_line": "Year one is clear. What am I telling the partners about the two after it?",
+          "reply": "They'll ask what happens if practices are slow to join. That covers it."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Can't we start with a small matter and let it grow by itself?",
+        "reply": "One matter, four weeks, a clear stop. The partners will accept that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Clients get billed by the document. How do your GPU hours map to that?",
+        "reply": "Cost per document I can pass to a client. That's the page I need."
+      },
+      "cost_to_serve": {
+        "buyer_line": "There's a vendor offering the same review capacity for 20 percent less.",
+        "reply": "Drop the archive work and keep the live matters. I can compare that fairly."
+      },
+      "usage_forecast": {
+        "buyer_line": "One big case doubles our document count overnight, so be careful with averages."
+      },
+      "ramp_commit": {
+        "buyer_line": "Before procurement sees this, tell me what year one commits the firm to."
+      },
+      "adoption_plan": {
+        "buyer_line": "Only 30 percent of the review hours we bought are being used. What now?",
+        "reply": "The associates on the antitrust matter. They start Monday, whether they like it or not."
       }
     },
     "tier_overrides": {

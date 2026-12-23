@@ -196,18 +196,61 @@
       },
       "commercial_insight": {
         "buyer_line": "We find the wording in the end. We always have.",
-        "strong": "Insurers like yours lose more to late endorsements than to weak coverage arguments. Here is the number."
+        "strong": "Insurers like yours lose more to late endorsements than to weak coverage arguments. Here is the number.",
+        "reply": "I'd have blamed our arguments. What have you got on late endorsements?"
       },
       "value_messaging": {
-        "strong": "Today, five days to a coverage position. After, one day, proven at an insurer your size."
+        "strong": "Today, five days to a coverage position. After, one day, proven at an insurer your size.",
+        "buyer_line": "We've had an AI search trial before and lawyers ignored it. Why won't they this time?",
+        "reply": "A position in a day would beat most of the other side. Prove it on a closed dispute."
       },
       "answer_first": {
         "buyer_line": "Litigation wants everything searchable by summer. I doubt that's wise. What do you think?",
-        "strong": "My recommendation: index property wordings first, where disputes cost most. Three reasons."
+        "strong": "My recommendation: index property wordings first, where disputes cost most. Three reasons.",
+        "reply": "Three I can check. Read them to me."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is endorsements, not base forms.",
-        "strong": "So the real cost is endorsements, not base forms. Did I get that right?"
+        "strong": "So the real cost is endorsements, not base forms. Did I get that right?",
+        "reply": "That's the one. Everyone reads the base form. The endorsement is what costs us."
+      },
+      "next_step_control": {
+        "buyer_line": "My litigators would want a say. What are the next steps?",
+        "reply": "Litigation can do Tuesday. Security will ask about privileged files, so expect it."
+      },
+      "objection_handling": {
+        "buyer_line": "It misses an endorsement and we deny a claim wrongly. Whose liability?",
+        "reply": "How we reached the position. In litigation, they'll ask for every version we read."
+      },
+      "business_case": {
+        "buyer_line": "The CFO will ask why coverage search beats everything else on the list.",
+        "reply": "Disputes lost to late wording cost more than search does. I'd like that written down.",
+        "later": {
+          "buyer_line": "I'll sign up to a year of this in principle. Show me years two and three.",
+          "reply": "Legal teams are slow to change tools. The version with a late start is the honest one."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Can't we load a few policies and see how it does?",
+        "reply": "Four weeks on property wordings, then we decide. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Help me with credits. What will I see on the invoice in a busy month?",
+        "reply": "Cost per search and per month. That's all finance has asked me for."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The search tool we own could be extended for 20 percent less than your quote.",
+        "reply": "Leave out the archive before 2010. Quote me the rest and I'll compare."
+      },
+      "usage_forecast": {
+        "buyer_line": "A single storm can fill our dispute list, so an average won't tell you much."
+      },
+      "ramp_commit": {
+        "buyer_line": "Year one has to survive procurement. What are the terms?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Lawyers run 30 percent of the searches we planned. How would you turn that round?",
+        "reply": "Property coverage counsel. They argue endorsements every day, so they'll feel it first."
       }
     },
     "tier_overrides": {

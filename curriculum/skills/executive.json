@@ -153,7 +153,7 @@
         "proof": "Finance accepts the inputs and the method"
       },
       "rep": {
-        "buyer_line": "Finance will ask why we should spend this now.",
+        "buyer_line": "I will be asked why we should spend this now.",
         "off_move": "If you sign this quarter, I can hold the current pricing for you and add onboarding at no cost for the first year.",
         "replies": {
           "elite": "The cost of waiting is the line finance will react to. Send me the model behind it.",

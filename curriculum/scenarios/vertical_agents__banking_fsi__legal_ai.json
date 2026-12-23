@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is drafting to our own positions, not speed.",
-        "strong": "So the real issue is drafting to your own positions, not speed. Did I get that right?"
+        "strong": "So the real issue is drafting to your own positions, not speed. Did I get that right?",
+        "reply": "Yes. Anyone can draft fast. It has to be our position, not the market's."
       },
       "commercial_insight": {
         "buyer_line": "My lawyers know their markets. I've no complaints about the work.",
-        "strong": "Bank legal teams usually send more routine drafting outside than complex work. Here is the split we see."
+        "strong": "Bank legal teams usually send more routine drafting outside than complex work. Here is the split we see.",
+        "reply": "We send out the routine work? I'd have sworn it was the hard work. Whose numbers?"
       },
       "value_messaging": {
-        "strong": "Today, routine amendments go out at partner rates. After, your lawyers check a cited first draft in an hour."
+        "strong": "Today, routine amendments go out at partner rates. After, your lawyers check a cited first draft in an hour.",
+        "buyer_line": "My lawyers paste into a chatbot when they think I'm not looking. Why pay for yours?",
+        "reply": "A cited draft in an hour, checked by us. Do an amendment we sent out last month."
       },
       "answer_first": {
         "buyer_line": "Markets and security have both sent me conditions. What do I take to the risk committee?",
-        "strong": "My recommendation: start with ISDA amendments in one market, then add regulatory responses. Three reasons."
+        "strong": "My recommendation: start with ISDA amendments in one market, then add regulatory responses. Three reasons.",
+        "reply": "Three for the risk committee, in order please."
       },
       "identify_pain": {
         "strong": "What does each routine amendment cost you when it goes outside?"
       },
       "champion": {
         "strong": "What would you need to take this to the General Counsel with the markets teams on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Client data and legal advice in one tool. I need to be convinced. How?",
+        "reply": "Tuesday then. I ask vendors forty questions, and you won't like all of them."
+      },
+      "objection_handling": {
+        "buyer_line": "It drafts a term we'd never accept and somebody signs. Where's the liability?",
+        "reply": "Who approved the wording. The bank will want a lawyer's name beside it."
+      },
+      "business_case": {
+        "buyer_line": "Finance will ask why legal gets a tool while headcount is frozen.",
+        "reply": "Outside counsel bills go up while we decide. I'd like that shown by month.",
+        "later": {
+          "buyer_line": "Year one is one group. What if all fourteen hundred want it by year three?",
+          "reply": "Some markets will refuse at first. I'm happier that you've costed it."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Couldn't we hand out a few logins and ask people what they think?",
+        "reply": "ISDA amendments, one market, four weeks. Then I'll ask what they think."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Seats sound simple until people leave. What does it cost per lawyer, really?",
+        "reply": "Cost per lawyer and per matter. The second one is what I'll use."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Another legal tool is 20 percent less a seat, and two markets like it.",
+        "reply": "Derivatives team only, no wider rollout. I can match that against theirs."
+      },
+      "usage_forecast": {
+        "buyer_line": "Some markets have a regulator that keeps forty lawyers busy, others have none."
+      },
+      "ramp_commit": {
+        "buyer_line": "If I only want some seats in year one, will procurement get a fair price?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Lawyers open it on 30 percent of the days we expected. The rest is habit.",
+        "reply": "The London derivatives team. They see the same amendment forty times a month."
       }
     },
     "tier_overrides": {

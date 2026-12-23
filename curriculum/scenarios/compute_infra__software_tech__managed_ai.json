@@ -201,24 +201,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Margin worries me more than launch speed.",
-        "strong": "So the real issue is margin, more than launch speed. Did I get that right?"
+        "strong": "So the real issue is margin, more than launch speed. Did I get that right?",
+        "reply": "Yes. We can launch any day. I can't explain a feature that loses money."
       },
       "commercial_insight": {
         "buyer_line": "Customers renew without it. I'm not sure a summary changes that.",
-        "strong": "Software companies often find AI features pay off only when cost per account is planned before launch. Here is the math we see."
+        "strong": "Software companies often find AI features pay off only when cost per account is planned before launch. Here is the math we see.",
+        "reply": "Cost per account, before launch? We've always done it after. What did others find?"
       },
       "value_messaging": {
-        "strong": "Today, hours of manual summaries each week. After, summaries in the product, on the commit, at a planned cost per account."
+        "strong": "Today, hours of manual summaries each week. After, summaries in the product, on the commit, at a planned cost per account.",
+        "buyer_line": "Customers haven't asked for an AI summary. Our rivals did it. Why should we?",
+        "reply": "At a planned cost per account, I'd listen. Take our heaviest user and price that."
       },
       "answer_first": {
         "buyer_line": "I have a launch date and a margin target, and they don't agree. What do you recommend?",
-        "strong": "My recommendation: launch to early access on the commit, set cost per account from its usage, then release. Three reasons."
+        "strong": "My recommendation: launch to early access on the commit, set cost per account from its usage, then release. Three reasons.",
+        "reply": "Three. If they agree with each other, that's already progress."
       },
       "identify_pain": {
         "strong": "What does a customer who leaves for an AI-first competitor cost you?"
       },
       "champion": {
         "strong": "What would customer success need to see before you take this to the CPO?"
+      },
+      "next_step_control": {
+        "buyer_line": "Trust can support an early release. What do you need from us now?",
+        "reply": "Let's say Tuesday. Security will ask if customer data trains anything."
+      },
+      "objection_handling": {
+        "buyer_line": "A customer makes a decision on a wrong summary. Who holds the liability?",
+        "reply": "What the summary was built from. Their lawyers would ask for the source records."
+      },
+      "business_case": {
+        "buyer_line": "Our CFO will ask why we can't launch it when the margin's better.",
+        "reply": "If renewals go while we wait, that's worse than thin margin. Can you show it?",
+        "later": {
+          "buyer_line": "Early access I can afford. Can I afford everyone, three years out?",
+          "reply": "Launches move. I've stopped believing any plan that says they don't."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We might switch it on for some accounts and look at the bill.",
+        "reply": "Early access, four weeks, with a cost ceiling. That's how I'd do it."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "One customer has ten records and another has a million. What happens to my token bill?",
+        "reply": "Cost per account, small and large. That's my margin model done."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A smaller provider is 20 percent cheaper per summary.",
+        "reply": "Weekly summaries, not live ones. Then your price works for me."
+      },
+      "usage_forecast": {
+        "buyer_line": "The top fifty accounts will use more than all the others put together."
+      },
+      "ramp_commit": {
+        "buyer_line": "How much of year one is locked if the launch slips? Procurement will ask."
+      },
+      "adoption_plan": {
+        "buyer_line": "Early access accounts open 30 percent of the summaries. Should we worry?",
+        "reply": "Account admins at twenty customers. They write these by hand on Fridays."
       }
     },
     "tier_overrides": {

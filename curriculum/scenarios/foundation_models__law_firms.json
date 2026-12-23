@@ -85,7 +85,7 @@
     ],
     "objection_answers": [
       {"by": "Firm General Counsel", "moves": {"elite": "On those matters, you do not. Which clients ban it outright?", "weak": "Client attitudes are changing quickly, and a lot of the bans from last year have already been relaxed.", "trap": "The final document would read the same either way. Do those clients need to know how a draft was made?"}, "replies": {"elite": "Eleven ban it. Thirty want to approve it first.", "weak": "Quickly is not the same as in writing.", "trap": "They do, and we would lose them for that sentence."}, "heard": {"elite": "They respected the ban first.", "weak": "Changing quickly. My letters have not.", "trap": "They suggested we keep it from a client."}, "why": "Obey the ban and find the clients who only want to be asked."},
-      {"by": "Corporate Practice Chair", "moves": {"elite": "The partner's. So every defined term should be checked against the definitions before they see it. Which errors have got through before?", "weak": "The partner reads the draft before it goes out, so something like that ought to be picked up in review. That is how most firms are handling it today.", "trap": "Ours does not invent terms, because it is trained on legal documents. Shall we test it on a live deal?"}, "replies": {"elite": "A term defined twice, and one never defined at all.", "weak": "Ought to be picked up, at two in the morning.", "trap": "Not on a live deal, and not on your word."}, "heard": {"elite": "They checked the thing I actually miss.", "weak": "So it is on me. I knew that.", "trap": "It does not invent. They all do."}, "why": "Check the mechanical errors before a partner has to."},
+      {"by": "Corporate Practice Chair", "moves": {"elite": "The partner's. So every defined term should be checked against the definitions before they see it. Which errors have got through before?", "weak": "The partner reads the draft before it goes out, so something like that ought to be picked up in review. That is how most firms do it today.", "trap": "Ours does not invent terms, because it is trained on legal documents. Shall we test it on a live deal?"}, "replies": {"elite": "A term defined twice, and one never defined at all.", "weak": "Ought to be picked up, at two in the morning.", "trap": "Not on a live deal, and not on your word."}, "heard": {"elite": "They checked the thing I actually miss.", "weak": "So it is on me. I knew that.", "trap": "It does not invent. They all do."}, "why": "Check the mechanical errors before a partner has to."},
       {"by": "Chief Innovation Officer", "moves": {"elite": "By setting a limit per matter. How many hours go into a first draft now, and what would one have to save to cover its tokens?", "weak": "Token costs are very small next to a lawyer's time, so on most agreements you would hardly see them.", "trap": "You could add a technology charge to each matter. Other firms do. Would your clients push back much?"}, "replies": {"elite": "Twelve hours. One hour saved covers it, if the draft is usable.", "weak": "Hardly see them is not how our finance team reads a bill.", "trap": "A fixed fee is fixed. They would push back."}, "heard": {"elite": "One hour. That is a test I can run.", "weak": "Very small. Compared to what?", "trap": "They passed the cost to my client."}, "why": "Set the hours a draft must save, then cap the spend."}
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
@@ -195,18 +195,61 @@
       },
       "commercial_insight": {
         "buyer_line": "Our drafts are good. Clients pay for judgment, and they get it.",
-        "strong": "Firms like yours lose more fixed-fee margin to the wrong starting precedent than to slow typing. Here is the number."
+        "strong": "Firms like yours lose more fixed-fee margin to the wrong starting precedent than to slow typing. Here is the number.",
+        "reply": "The wrong precedent? I'd have blamed the fee. How did you measure that?"
       },
       "value_messaging": {
-        "strong": "Today, two days to a first draft. After, four hours, proven at a firm your size."
+        "strong": "Today, two days to a first draft. After, four hours, proven at a firm your size.",
+        "buyer_line": "I turn down two AI vendors a week. Why shouldn't I turn you down?",
+        "reply": "Four hours to a draft would matter on fixed fees. Show me on one of our agreements."
       },
       "answer_first": {
         "buyer_line": "The partnership meets soon and half of them want a pilot in their own practice. Which do I pick?",
-        "strong": "My recommendation: start with share purchase agreements, where precedents are strongest. Three reasons."
+        "strong": "My recommendation: start with share purchase agreements, where precedents are strongest. Three reasons.",
+        "reply": "Partners remember three of anything. Which three?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is partner rewrites, not associate speed.",
-        "strong": "So the real cost is partner rewrites, not associate speed. Did I get that right?"
+        "strong": "So the real cost is partner rewrites, not associate speed. Did I get that right?",
+        "reply": "That's right. Partners don't bill for rewriting, but I can see them doing it."
+      },
+      "next_step_control": {
+        "buyer_line": "I want knowledge management involved from here. What do you suggest?",
+        "reply": "Tuesday's good. Our security lead will ask about client walls before anything else."
+      },
+      "objection_handling": {
+        "buyer_line": "Your draft leaves out a clause and the client sues. Who's liable for that?",
+        "reply": "Who checked it. We need to show a lawyer read that clause and signed it off."
+      },
+      "business_case": {
+        "buyer_line": "The finance partner will say associates are already paid for. Why spend on this now?",
+        "reply": "Margin we lose each year on fixed fees will get attention. How was it worked out?",
+        "later": {
+          "buyer_line": "One year won't worry them. Three might. What does it come to?",
+          "reply": "Some practices will drag their feet. Show the partners it works anyway."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Could one practice just try it for a while?",
+        "reply": "Four weeks with one agreement type. After that, it earns its place or goes."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We bill hours and you bill tokens. How do I compare them?",
+        "reply": "A cost per draft works. I can hold that up against an associate's afternoon."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The partners will see you're 20 percent above the other legal tool.",
+        "reply": "Transactional work only, for the same rate. I'll take that comparison to them."
+      },
+      "usage_forecast": {
+        "buyer_line": "Deals come in waves here, and a busy month is nothing like a quiet one."
+      },
+      "ramp_commit": {
+        "buyer_line": "Tell me what year one binds us to before procurement does."
+      },
+      "adoption_plan": {
+        "buyer_line": "We thought most associates would draft with it. It's 30 percent. Any ideas?",
+        "reply": "The second-year corporate associates. They do the first drafts, and they talk to each other."
       }
     },
     "tier_overrides": {

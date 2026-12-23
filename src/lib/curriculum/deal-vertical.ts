@@ -18,7 +18,10 @@ export function dealVertical(vertical: Vertical, scenario: Scenario, tier: numbe
     ...deal,
     // Per skill: a seat's strong line replaces the path's, while the path's account buyer line stays unless the seat writes its own.
     rep_overrides: Object.fromEntries(
-      [...new Set([...Object.keys(deal.rep_overrides ?? {}), ...Object.keys(seat?.rep_overrides ?? {})])].map((key) => [key, { ...deal.rep_overrides?.[key], ...seat?.rep_overrides?.[key] }])
+      [...new Set([...Object.keys(deal.rep_overrides ?? {}), ...Object.keys(seat?.rep_overrides ?? {})])].map((key) => {
+        const { later, ...own } = { ...deal.rep_overrides?.[key], ...seat?.rep_overrides?.[key] };
+        return [key, later && tier === 4 ? later : own];
+      })
     ),
     buyer_reveals: withRival({ ...deal.buyer_reveals, ...seat?.buyer_reveals, ...pillar?.buyer_reveals, ...seatPillar?.buyer_reveals, ...drill?.buyer_reveals, ...seatDrill?.buyer_reveals }, rivalLine),
     talk_tracks: { ...deal.talk_tracks, ...seat?.talk_tracks, ...pillar?.talk_tracks, ...seatPillar?.talk_tracks, ...drill?.talk_tracks, ...seatDrill?.talk_tracks }

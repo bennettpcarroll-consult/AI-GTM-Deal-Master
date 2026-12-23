@@ -339,7 +339,9 @@ const commitmentSchema = z.object({ line: nonEmpty.optional(), ask: nonEmpty, re
 const commitmentsShape = { '9': commitmentSchema, '10': commitmentSchema, '11': commitmentSchema, '12': commitmentSchema };
 
 /** A deal's own lines for a skill's beat: what the buyer opens with, the strong move and the buyer's answer to it. */
-const repOverrideSchema = z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional(), reply: nonEmpty.optional() }).strict();
+const repLinesShape = { buyer_line: nonEmpty.optional(), strong: nonEmpty.optional(), reply: nonEmpty.optional() };
+/** `later` is the same skill met again in Pillar 4, where the rep has its own beat (`tiers`), so neither meeting repeats the other. */
+const repOverrideSchema = z.object({ ...repLinesShape, later: z.object(repLinesShape).strict().optional() }).strict();
 
 export const pathDealSchema = z.object({
   buying_committee: committeeSchema,

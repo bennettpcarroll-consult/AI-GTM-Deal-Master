@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Wait. Settlement time is the symptom. Nobody seeing the whole picture is the problem.",
-        "strong": "So the problem is nobody seeing the whole picture, and settlement time is the symptom. Right?"
+        "strong": "So the problem is nobody seeing the whole picture, and settlement time is the symptom. Right?",
+        "reply": "Right. Each team has a piece of the storm, and nobody has the storm."
       },
       "commercial_insight": {
         "buyer_line": "We got through last season. People worked hard and claims were paid.",
-        "strong": "Insurers that route adjusters on one live picture usually find drive time, not headcount, is the constraint after a storm. Here is the pattern."
+        "strong": "Insurers that route adjusters on one live picture usually find drive time, not headcount, is the constraint after a storm. Here is the pattern.",
+        "reply": "Drive time? We've been hiring for years to fix that. Are you sure?"
       },
       "value_messaging": {
-        "strong": "Today, managers route by phone from spreadsheets. After, they route from one live picture, and a handler decides every claim."
+        "strong": "Today, managers route by phone from spreadsheets. After, they route from one live picture, and a handler decides every claim.",
+        "buyer_line": "Adjusters were given an AI triage tool and switched it off. Why this one?",
+        "reply": "One live picture on day two of a storm. Replay last September for me."
       },
       "answer_first": {
         "buyer_line": "The season opens in June and risk hasn't said yes. What would you put to them?",
-        "strong": "My recommendation: run the bootcamp on last season's catastrophe claims, and let risk set the bar first. Three reasons."
+        "strong": "My recommendation: run the bootcamp on last season's catastrophe claims, and let risk set the bar first. Three reasons.",
+        "reply": "Three, before June. What are they?"
       },
       "identify_pain": {
         "strong": "What does a four-day wait for a first visit cost you on the worst claims?"
       },
       "champion": {
         "strong": "What would you need to take this to the COO with risk on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Risk can support a trial with limits. How would you like to go forward?",
+        "reply": "Tuesday. Security has a question about outside adjusters getting access."
+      },
+      "objection_handling": {
+        "buyer_line": "It sends the wrong claim to the back of the queue. Is the liability yours?",
+        "reply": "The order of events. The regulator will ask why that family waited."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say we got through last season. Why spend before this one?",
+        "reply": "Each extra day costs us in hotels and complaints. Show me how that adds up.",
+        "later": {
+          "buyer_line": "One season is a coin toss. How does it look over three?",
+          "reply": "We'd be lucky to have every region on by June. So that's the real one."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "What about using it in one state and seeing how the managers feel?",
+        "reply": "Last season's claims, four weeks, risk sets the bar. I'd go with that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Some months we've no storms at all. What do I pay then?",
+        "reply": "A flat cost per use case. Good, a quiet month doesn't scare me."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our claims system vendor would build a map for 20 percent less.",
+        "reply": "Routing only, leave fraud for later. That's a fair fight with the map."
+      },
+      "usage_forecast": {
+        "buyer_line": "Thirty thousand claims can land in a month, and then nothing until autumn."
+      },
+      "ramp_commit": {
+        "buyer_line": "What's in year one if no storm comes? Procurement did ask."
+      },
+      "adoption_plan": {
+        "buyer_line": "Managers route 30 percent of claims with it. The others still use the spreadsheet.",
+        "reply": "The Gulf coast managers. They'll have the first storm, so start there."
       }
     },
     "tier_overrides": {

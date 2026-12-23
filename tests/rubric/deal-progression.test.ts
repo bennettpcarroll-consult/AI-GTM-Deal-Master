@@ -17,8 +17,8 @@ import type { Trajectory } from '../../src/lib/store';
 const curriculum = loadCurriculum();
 const paths = allPaths(curriculum);
 const MEETINGS = Array.from({ length: 12 }, (_, index) => index + 1);
-/** Buyer lines said in more than 26 accounts: the stock skill lines. Lower it as each gets account wording; never raise it. */
-const STOCK_LINES = 23;
+/** The most accounts one buyer line may be said in (was 58 before every account got its own wording). Lower it, never raise it. */
+const SHARED_BY_MAX = 22;
 
 const deal = (path: PathKey): Trajectory => ({ id: path.where, clusterId: path.clusterId, verticalId: path.verticalId, ...(path.seatId ? { seatId: path.seatId } : {}), createdAt: '2026-12-23T00:00:00.000Z', sessions: [], drills: {}, boss: {} });
 const open = (path: PathKey, meeting: number, more: Partial<RoomInput> = {}) => setUpRoom(curriculum, { ...path, tier: Math.ceil(meeting / 3) as Tier, mode: 'drill', drillIndex: (meeting - 1) % 3, ...more });
@@ -60,11 +60,11 @@ describe('deal progression: how a meeting opens', () => {
     for (const { where, state } of meetings) expect(buyerLines(state)[0], where).not.toMatch(clock);
   });
 
-  it('keeps the stock lines every account shares from growing', () => {
+  it('never says one buyer line in more than a third of the accounts', () => {
     const owners = new Map<string, Set<string>>();
     for (const { path, won } of meetings) for (const line of buyerLines(won)) owners.set(line, (owners.get(line) ?? new Set()).add(accountId(path)));
-    const stock = [...owners].filter(([, by]) => by.size > 26).map(([line]) => line);
-    expect(stock.length, stock.join('\n')).toBeLessThanOrEqual(STOCK_LINES);
+    const [line, by] = [...owners].sort((a, b) => b[1].size - a[1].size)[0]!;
+    expect(by.size, line).toBeLessThanOrEqual(SHARED_BY_MAX);
   });
 });
 

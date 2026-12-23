@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Hang on. Speed is not it. Planners do not trust any number that is not theirs.",
-        "strong": "So it is planners trusting the numbers, more than speed. Have I got that right?"
+        "strong": "So it is planners trusting the numbers, more than speed. Have I got that right?",
+        "reply": "Yes, that's it. Everyone has a number and nobody has the same one."
       },
       "commercial_insight": {
         "buyer_line": "We run six thousand restaurants and most days they have everything. That's not luck.",
-        "strong": "Chains that reallocate on one live picture usually find the stock already exists, just at the wrong distributor. Here is the pattern."
+        "strong": "Chains that reallocate on one live picture usually find the stock already exists, just at the wrong distributor. Here is the pattern.",
+        "reply": "The stock was there all along? I'd need to see that on our own map."
       },
       "value_messaging": {
-        "strong": "Today, planners phone distributors one by one. After, they see every distributor at once and approve a move in minutes."
+        "strong": "Today, planners phone distributors one by one. After, they see every distributor at once and approve a move in minutes.",
+        "buyer_line": "Franchisees have had enough dashboards. Why is this AI not another one?",
+        "reply": "Every distributor at once is what I've never had. Run it on the lettuce."
       },
       "answer_first": {
         "buyer_line": "Franchisees want a promise from me before summer. What can I promise?",
-        "strong": "My recommendation: run the bootcamp on last summer's shortages, and let food safety set the rules first. Three reasons."
+        "strong": "My recommendation: run the bootcamp on last summer's shortages, and let food safety set the rules first. Three reasons.",
+        "reply": "Three I can promise and keep. What are they?"
       },
       "identify_pain": {
         "strong": "What did out-of-stocks cost your franchisees last year?"
       },
       "champion": {
         "strong": "What would you need to take this to the COO with food safety on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Food safety gets a veto on every move, so where do we go from here?",
+        "reply": "Tuesday I can make. Security can join, but recalls come first for me."
+      },
+      "objection_handling": {
+        "buyer_line": "It moves stock that should've been recalled. Where would the liability land?",
+        "reply": "The lot numbers. If someone gets ill, I must show where every case went."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say shortages are part of the business. Why pay to fix them now?",
+        "reply": "Empty menus cost franchisees first, then us. Give me that in dollars.",
+        "later": {
+          "buyer_line": "One good summer won't convince franchisees. What do three get them?",
+          "reply": "Half the distributors will send data late. I'm glad you counted on that."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "One region could try it while the others carry on as they are.",
+        "reply": "Last summer's shortages, four weeks, food safety in charge of the rules. Fine."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "I'm used to paying per restaurant. How does a use case turn into a price?",
+        "reply": "One price, one use case. Franchisees will ask, and now I can answer."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The distributors would let us into their own system for 20 percent less.",
+        "reply": "Just shortages, no promotions yet. I'll ask what the distributors do for the same money."
+      },
+      "usage_forecast": {
+        "buyer_line": "A heatwave changes every order in the country by lunchtime."
+      },
+      "ramp_commit": {
+        "buyer_line": "Franchisees will ask what we've signed for. What does procurement need to see for year one?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Planners make 30 percent of moves in it. The phone still wins the rest.",
+        "reply": "The planners for the south. They had the worst of it last summer."
       }
     },
     "tier_overrides": {

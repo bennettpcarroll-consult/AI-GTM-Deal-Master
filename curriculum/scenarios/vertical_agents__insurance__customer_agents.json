@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is nurses buried in routine requests, not the vendor's rate.",
-        "strong": "So the real cost is nurses buried in routine requests, not the vendor's rate. Did I get that right?"
+        "strong": "So the real cost is nurses buried in routine requests, not the vendor's rate. Did I get that right?",
+        "reply": "Yes. They're here to judge hard cases, and they say yes to easy ones all day."
       },
       "commercial_insight": {
         "buyer_line": "Every request gets a proper review. I don't want to lose that for speed.",
-        "strong": "Insurers usually find most authorisation calls are routine, yet nurses answer them. Here is the split we see."
+        "strong": "Insurers usually find most authorisation calls are routine, yet nurses answer them. Here is the split we see.",
+        "reply": "Mostly routine? I'd have guessed half. Where did you see that?"
       },
       "value_messaging": {
-        "strong": "Today, a routine answer takes two days. After, it is given on the call, and anything outside the rules goes to a nurse."
+        "strong": "Today, a routine answer takes two days. After, it is given on the call, and anything outside the rules goes to a nurse.",
+        "buyer_line": "Clinics already wait on our phone line. Why put an AI in front of it?",
+        "reply": "An answer on the call, with nurses for the rest. Try it on last week's blood tests."
       },
       "answer_first": {
         "buyer_line": "New members keep arriving and the medical director wants limits in writing. What do we launch with?",
-        "strong": "My recommendation: start with member calls on the most common tests, and add clinics later. Three reasons."
+        "strong": "My recommendation: start with member calls on the most common tests, and add clinics later. Three reasons.",
+        "reply": "Three to launch with. The medical director has a pen ready."
       },
       "identify_pain": {
         "strong": "What does each nurse hour on routine requests cost you?"
       },
       "champion": {
         "strong": "What would you need to take this to the COO with your nurse leads on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Clinical rules come from me, not from a vendor. With that said, what's next?",
+        "reply": "Tuesday afternoon. I'll bring the rules, and security will bring theirs."
+      },
+      "objection_handling": {
+        "buyer_line": "It says no to a test someone needed. Is that liability ours alone?",
+        "reply": "The rule it applied. A review board will ask whether a nurse should've seen it."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say two days is within our promise. Why spend more on it?",
+        "reply": "Clinics leave our network over this. If you can price that, finance will listen.",
+        "later": {
+          "buyer_line": "Members are year one. What do clinics add in years two and three?",
+          "reply": "The rules will take longer to agree than the software. You saw that coming."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Would it hurt to let it handle a few calls and see what the nurses say?",
+        "reply": "Common tests, four weeks, nurses can take over any call. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Our vendor bills per call, answered well or not. What counts as a resolution?",
+        "reply": "Cost per request settled. If a nurse takes it, I don't pay. Good."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The current vendor offered a new rate, and you'd be 20 percent above it.",
+        "reply": "Member calls only, clinics later. I'll judge the vendor on the same calls."
+      },
+      "usage_forecast": {
+        "buyer_line": "In January everyone has a new card and a question about it."
+      },
+      "ramp_commit": {
+        "buyer_line": "New members are still joining. How does year one handle that? Procurement will ask."
+      },
+      "adoption_plan": {
+        "buyer_line": "It settles 30 percent of the calls it could. Nurses pick up before it finishes.",
+        "reply": "The blood test and scan lines. The rules are clear, so nurses will let go."
       }
     },
     "tier_overrides": {

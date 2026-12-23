@@ -194,18 +194,61 @@
       },
       "commercial_insight": {
         "buyer_line": "The BPO clears the queue most weeks and it's cheap. I've had worse.",
-        "strong": "Banks like yours spend more clearing noise alerts than they lose to missed fraud. Here is the number."
+        "strong": "Banks like yours spend more clearing noise alerts than they lose to missed fraud. Here is the number.",
+        "reply": "Noise costs more than fraud? That isn't how we report it. Show me the split."
       },
       "value_messaging": {
-        "strong": "Today, four days per alert through the BPO. After, minutes, proven at a bank your size."
+        "strong": "Today, four days per alert through the BPO. After, minutes, proven at a bank your size.",
+        "buyer_line": "The last AI vendor closed real fraud. Give me a reason to go through that again.",
+        "reply": "Minutes would empty the queue. Run it on alerts we've already decided."
       },
       "answer_first": {
         "buyer_line": "The BPO contract is up and they've offered me a lower rate. What would you do?",
-        "strong": "My recommendation: start with card alerts, where the BPO is furthest behind. Three reasons."
+        "strong": "My recommendation: start with card alerts, where the BPO is furthest behind. Three reasons.",
+        "reply": "Three, and I'll call the BPO back this afternoon."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is BPO cost, not missed fraud.",
-        "strong": "So the real cost is BPO cost, not missed fraud. Did I get that right?"
+        "strong": "So the real cost is BPO cost, not missed fraud. Did I get that right?",
+        "reply": "Yes. We catch most of the fraud. I pay a fortune to look at everything else."
+      },
+      "next_step_control": {
+        "buyer_line": "Model risk will need more than a demo. How do we go forward?",
+        "reply": "Tuesday, then. Security and model risk will come with one list between us."
+      },
+      "objection_handling": {
+        "buyer_line": "The agent closes an alert that was fraud and a customer loses savings. Who's liable?",
+        "reply": "The reason it closed. The regulator will read every step it took."
+      },
+      "business_case": {
+        "buyer_line": "Finance will point out the BPO is already paid for. Why now?",
+        "reply": "If the queue costs us more each month, say so in money. I'd read that.",
+        "later": {
+          "buyer_line": "A year without the BPO I can imagine. Now show me three.",
+          "reply": "We'll go slower than planned, because model risk will make us. Good that it holds."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Can we give it a few alerts a day and see how it behaves?",
+        "reply": "Card alerts, four weeks, and I can switch it off. Then yes."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "The BPO bills me per hour. What does a resolution cost, and what counts as one?",
+        "reply": "Per alert closed, per month. I can lay that over the BPO's invoice."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The BPO has offered to cut its price. You'd now be 20 percent higher.",
+        "reply": "Card alerts only, and they keep the rest for now. That I can weigh."
+      },
+      "usage_forecast": {
+        "buyer_line": "Alerts spike with every new scam, so whatever number I give you will be wrong by June."
+      },
+      "ramp_commit": {
+        "buyer_line": "What am I promising in year one? Procurement won't start without it."
+      },
+      "adoption_plan": {
+        "buyer_line": "The agent sees 30 percent of the alerts it should. Who do we talk to?",
+        "reply": "The night shift on cards. They have the longest queue and the least help."
       }
     },
     "tier_overrides": {

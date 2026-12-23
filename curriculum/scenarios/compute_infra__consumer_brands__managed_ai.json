@@ -200,24 +200,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. A wrong claim on a page worries me more than an empty one.",
-        "strong": "So the real risk is a wrong claim, more than an empty page. Did I get that right?"
+        "strong": "So the real risk is a wrong claim, more than an empty page. Did I get that right?",
+        "reply": "Yes. An empty field loses a sale. A false one gets us fined."
       },
       "commercial_insight": {
         "buyer_line": "Shoppers can always ask us. The catalog is big and it will never be perfect.",
-        "strong": "Retailers often lose more sales to products shoppers cannot filter to than to price. Here is the pattern we see."
+        "strong": "Retailers often lose more sales to products shoppers cannot filter to than to price. Here is the pattern we see.",
+        "reply": "Filters? We spend our time on price. How many sales are we talking about?"
       },
       "value_messaging": {
-        "strong": "Today, a third of pages missing attributes. After, complete pages from supplier sheets, checked, drawn on the commit."
+        "strong": "Today, a third of pages missing attributes. After, complete pages from supplier sheets, checked, drawn on the commit.",
+        "buyer_line": "Suppliers send us AI copy already, and it's wrong. Why would yours be right?",
+        "reply": "Complete pages, checked, on money we've already committed. Do fifty sofas."
       },
       "answer_first": {
         "buyer_line": "Spring ranges are arriving with the same bad sheets. What do we do differently?",
-        "strong": "My recommendation: start with furniture before the spring ranges, then one category a month. Three reasons."
+        "strong": "My recommendation: start with furniture before the spring ranges, then one category a month. Three reasons.",
+        "reply": "Three, and I'll send them to the category heads tonight."
       },
       "identify_pain": {
         "strong": "What does a product shoppers cannot filter to cost you each season?"
       },
       "champion": {
         "strong": "What would category managers need to see before you take this to the CDO?"
+      },
+      "next_step_control": {
+        "buyer_line": "Compliance can sign pages it can check. So what's the next step?",
+        "reply": "Tuesday, with security. Bring a page where the supplier got it wrong."
+      },
+      "objection_handling": {
+        "buyer_line": "The page says fire-retardant and it isn't. Who's liable, the supplier, you or us?",
+        "reply": "The source. We'd have to show the supplier sheet that line came from."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say people still buy from bad pages. Why spend now?",
+        "reply": "Lost furniture sales are easy to count. Show me what another season costs.",
+        "later": {
+          "buyer_line": "I can see one season of furniture. How does it work out across the catalog?",
+          "reply": "Categories never start on time. You've allowed for it, so I'll look."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Let's give it one supplier's range and see what comes out.",
+        "reply": "Furniture, four weeks, with compliance holding the bar. Go."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Everything I buy comes off the commit. What will tokens take from it each month?",
+        "reply": "Cost per product page. I can plan the year with that."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A catalog agency quoted for the same pages. You're 20 percent above them.",
+        "reply": "Attributes only, no lifestyle copy. That's easier to compare with an agency."
+      },
+      "usage_forecast": {
+        "buyer_line": "We take on thousands of products a month, so the job never gets smaller."
+      },
+      "ramp_commit": {
+        "buyer_line": "If year one runs under, what do we still owe? Procurement will want that."
+      },
+      "adoption_plan": {
+        "buyer_line": "Merchants send 30 percent of new products through it. The rest go live half empty.",
+        "reply": "The sofa and bed buyers. They get the most returns, so they'll care."
       }
     },
     "tier_overrides": {
