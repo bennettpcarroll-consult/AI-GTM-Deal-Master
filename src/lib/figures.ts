@@ -5,12 +5,13 @@ import { seatAnchor, type RoomStageManifest, type StageSeatSlot } from './room-s
 /**
  * People in the chairs of every deal (Benney, 2026-12-22). Each person has their own gesture for each buyer mood, painted
  * from the front (far seats) and from the side (near seats; the right one is mirrored). `figures.json` is written by
- * `scripts/build-figures.mjs`: one letter per pose in `FIGURE_POSES` order, the same letter meaning the same gesture.
+ * `scripts/build-figures.mjs`: one letter per pose in `FIGURE_POSES` order, the same letter meaning the same gesture; the
+ * poses with the head turned away; then where the head is in each seated pose (sideways and down in 600ths of the frame, tilt in degrees).
  */
 export const FIGURE_POSES = ['listening', 'leaning-in', 'guarded', 'checking-out', 'speaking', 'leaving'] as const;
 export type FigurePose = (typeof FIGURE_POSES)[number];
 export type FigureAngle = 'side' | 'front';
-export const FIGURES = built as Record<string, string>;
+export const FIGURES = built as unknown as Record<string, [gestures: string, turned: string, ...head: number[]]>;
 
 export const figureAngle = (slot: StageSeatSlot): FigureAngle => (slot === 'left' || slot === 'right' ? 'side' : 'front');
 
@@ -18,6 +19,28 @@ export const figureAngle = (slot: StageSeatSlot): FigureAngle => (slot === 'left
 export const figureFits = (person: number, slot: StageSeatSlot): boolean => `${person}-${figureAngle(slot)}` in FIGURES;
 
 export const figureSrc = (person: number, angle: FigureAngle, pose: FigurePose): string => `/figures/cast-${person}/${angle}-${pose}.webp`;
+
+/** Someone on their feet stands this much taller (600ths of the frame, as `scripts/build-figures.mjs` draws them). */
+const STAND = -116;
+const headAt = (person: number, angle: FigureAngle, pose: FigurePose): number[] => {
+  const from = 2 + FIGURE_POSES.indexOf(pose) * 3;
+  return pose === 'leaving' ? [0, STAND, 0] : (FIGURES[`${person}-${angle}`]!.slice(from, from + 3) as number[]);
+};
+
+/**
+ * Carries one pose's head to where the shown pose has it. The pose going out travels to the new place while the pose
+ * coming in arrives from the old one, so the eye follows one head moving and never sees two.
+ */
+export function carryHead(person: number, angle: FigureAngle, pose: FigurePose, shown: FigurePose): { transform: string; transformOrigin: string } {
+  const own = headAt(person, angle, pose);
+  const [x, y, tilt] = headAt(person, angle, shown).map((value, index) => value - own[index]!) as [number, number, number];
+  // It turns about the head's own centre: half way across the frame and a third of the way down, as the build draws it.
+  return { transform: `translate(${(x / 6).toFixed(2)}%, ${(y / 8).toFixed(2)}%) rotate(${tilt}deg)`, transformOrigin: `${(50 + own[0]! / 6).toFixed(2)}% ${(33 + own[1]! / 8).toFixed(2)}%` };
+}
+
+/** A turned face cannot blend with one looking at you, so that change is cut fast, while the body moves quickest. */
+export const turnsHead = (person: number, angle: FigureAngle, from: FigurePose, to: FigurePose): boolean =>
+  [from, to].some((pose) => FIGURES[`${person}-${angle}`]![1].includes(String(FIGURE_POSES.indexOf(pose))));
 
 /** Mood first: a buyer who has gone cold stays cold while they talk, so the body never says less than the engine knows. */
 export function figurePose(posture: Posture, speaking: boolean): FigurePose {
@@ -39,7 +62,7 @@ const CALMER: Partial<Record<FigurePose, FigurePose>> = { 'leaning-in': 'listeni
 /** Nobody mirrors the person beside them: a second seat about to make the same gesture holds a quieter pose instead. */
 export function tableOfFigures(seats: FigureSeat[]): FigureSeat[] {
   const shown = new Set<string>();
-  const gesture = ({ person, slot }: FigureSeat, pose: FigurePose) => `${pose}:${FIGURES[`${person}-${figureAngle(slot)}`]?.[FIGURE_POSES.indexOf(pose)]}`;
+  const gesture = ({ person, slot }: FigureSeat, pose: FigurePose) => `${pose}:${FIGURES[`${person}-${figureAngle(slot)}`]?.[0][FIGURE_POSES.indexOf(pose)]}`;
   return seats.map((seat) => {
     let pose = seat.pose;
     while (shown.has(gesture(seat, pose)) && CALMER[pose]) pose = CALMER[pose]!;

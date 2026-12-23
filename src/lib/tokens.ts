@@ -291,6 +291,8 @@ export const MOTION = {
     settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
     /** Critically damped spring (~stiffness 420, damping 34) via Baseline 2026 CSS linear() — 0 KB JS. */
     spring: 'linear(0, 0.18 6%, 0.78 16%, 1.04 26%, 0.99 48%, 1)',
+    /** A body starts moving gently and comes to rest gently; `settle` is for screens, which start at once. */
+    body: 'cubic-bezier(0.45, 0.05, 0.2, 1)',
     /** Fades. */
     out: 'ease-out'
   },
@@ -312,7 +314,11 @@ export const MOTION = {
     /** Meeting and course bars. Longer than a pop so the fill reads as the deal moving. */
     bar: 500,
     /** A beat changing hands: the scene dims, the tray rises, a delta travels (UX teardown R1, section E). */
-    scene: 440
+    scene: 440,
+    /** A seated person changing pose: a body moves slower than a screen, and it starts gently. */
+    gesture: 640,
+    /** The cross-fade inside that move: short and in the middle, so two pairs of hands are seen together only briefly. */
+    dissolve: 360
   },
   beat: {
     /**

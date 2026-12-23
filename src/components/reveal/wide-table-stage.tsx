@@ -193,8 +193,11 @@ export function WideTableStage({
   );
   const figureFor = (idx: number) => {
     const turn = figureTable.findIndex((item) => item.slot === stageSlot(idx));
-    return turn < 0 ? null : <SeatFigure {...figureTable[turn]!} delay={turn * MOTION.beat.stagger} />;
+    return turn < 0 ? null : <SeatFigure {...figureTable[turn]!} delay={turn * 2 * MOTION.beat.stagger} />;
   };
+  // On a phone the last person who spoke stays in view while you answer them; a new speaker fades in over them.
+  const [phoneSeat, setPhoneSeat] = useState(Math.max(activeSeatIdx, 0));
+  if (isSeatedSpeaker && phoneSeat !== activeSeatIdx) setPhoneSeat(activeSeatIdx);
 
   const renderSeat = (seat: CastSeat, idx: number) => {
     const slot = slotForIndex(idx);
@@ -407,7 +410,9 @@ export function WideTableStage({
         right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
       }}
       figures={figureTable.length > 0 ? Object.fromEntries(visibleSeats.map((_, idx) => [stageSlot(idx), figureFor(idx)])) : undefined}
-      phoneFigure={isSeatedSpeaker ? figureFor(activeSeatIdx) : null}
+      phoneFigure={figureTable.map((item) => (
+        <SeatFigure key={item.slot} {...item} delay={0} hidden={item.slot !== stageSlot(phoneSeat)} />
+      ))}
       aside={asideOverlay}
       absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
     >

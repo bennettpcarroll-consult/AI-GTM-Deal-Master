@@ -76,7 +76,7 @@ export function BoardroomStage({
           </div>
         </div>
       )}
-      {phoneFigure && <div className="room-figure-phone lg:hidden">{phoneFigure}</div>}
+      {figures && <div className="room-figure-phone lg:hidden">{phoneFigure}</div>}
 
       {/* Seats stand at the room's chairs; the shared tabletop is drawn in front of them, so it grounds each card. */}
       <div className="room-art-frame room-art-seats hidden lg:block">
