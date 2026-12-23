@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is premium written below cost while we wait, not the vendor's fees.",
-        "strong": "So the real cost is premium written below cost while you wait, not the vendor's fees. Did I get that right?"
+        "strong": "So the real cost is premium written below cost while you wait, not the vendor's fees. Did I get that right?",
+        "reply": "Yes. Vendor fees I can see. Writing at last year's price is the part that hurts."
       },
       "commercial_insight": {
         "buyer_line": "We've filed rates in these states for decades. The process is slow because it's careful.",
-        "strong": "Insurers refiling in many states usually lose more to late effective dates than to engineering cost. Here is the split we see."
+        "strong": "Insurers refiling in many states usually lose more to late effective dates than to engineering cost. Here is the split we see.",
+        "reply": "Late dates cost more than engineers? We've never put the two in one report."
       },
       "value_messaging": {
-        "strong": "Today, one state takes six weeks. After, about one, with every rate matched to the filing before actuarial signs."
+        "strong": "Today, one state takes six weeks. After, about one, with every rate matched to the filing before actuarial signs.",
+        "buyer_line": "Actuaries don't trust code they didn't check. Why would AI code be any different?",
+        "reply": "One week a state, matched to the filing. Use one we've finished and I'll compare."
       },
       "answer_first": {
         "buyer_line": "The effective dates are set and we'll miss some of them. Which states do I save?",
-        "strong": "My recommendation: start with the states whose filings changed only base rates, not factors. Three reasons."
+        "strong": "My recommendation: start with the states whose filings changed only base rates, not factors. Three reasons.",
+        "reply": "Three, and tell me which states they save."
       },
       "identify_pain": {
         "strong": "What does each month of new rates not being live cost you in premium below cost?"
       },
       "champion": {
         "strong": "What would you need to take this to the CTO with the actuaries on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "I sign the rates, so nothing moves without me. What are you proposing?",
+        "reply": "Tuesday. I'll bring a filed rate and security can watch it being matched."
+      },
+      "objection_handling": {
+        "buyer_line": "We charge a wrong rate for six months. How much of that liability is yours?",
+        "reply": "The match to the filing. A state examiner will take one policy and work back."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say the states have always taken six weeks. Why pay to change it?",
+        "reply": "Every week at the old rate is premium we don't collect. I'd like it by state.",
+        "later": {
+          "buyer_line": "Homeowners is year one. Does auto come in after that?",
+          "reply": "Regulators delay us more than engineers do. You've counted that, so fine."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Let's give it an easy state and see whether the actuaries relax.",
+        "reply": "Base rate states, four weeks, matched to the cent. That would do it."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We budget by filing. How many credits does one state use?",
+        "reply": "Cost per state. We've thirty-eight, so I can finish that sum myself."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The policy system vendor will do the changes for 20 percent less.",
+        "reply": "Base rates only, not factors. I'll make the vendor quote the same states."
+      },
+      "usage_forecast": {
+        "buyer_line": "When one state approves, three more usually follow, and then it's quiet."
+      },
+      "ramp_commit": {
+        "buyer_line": "Some states won't file this year. What do we pay for in year one? Procurement asked."
+      },
+      "adoption_plan": {
+        "buyer_line": "We've run 30 percent of the states we planned through it. What's in the way?",
+        "reply": "The Texas and Ohio engineers. Their filings are simple, and they're behind."
       }
     },
     "tier_overrides": {

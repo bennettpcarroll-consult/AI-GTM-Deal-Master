@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Getting the rule right matters more to me than getting it fast.",
-        "strong": "So the real issue is getting the rule right before getting it fast. Did I get that right?"
+        "strong": "So the real issue is getting the rule right before getting it fast. Did I get that right?",
+        "reply": "Yes. If it's fast and wrong, I'm the one who writes to the regulator."
       },
       "commercial_insight": {
         "buyer_line": "Outside firms do good surveys. We've never been fined over one.",
-        "strong": "Health legal teams usually spend more on outside state surveys than on any single matter. Here is the split we see."
+        "strong": "Health legal teams usually spend more on outside state surveys than on any single matter. Here is the split we see.",
+        "reply": "Surveys cost more than our big matters? I approve them one at a time. Is that so?"
       },
       "value_messaging": {
-        "strong": "Today, three weeks for a state survey. After, a cited draft in three days that your lawyers check."
+        "strong": "Today, three weeks for a state survey. After, a cited draft in three days that your lawyers check.",
+        "buyer_line": "Every law firm we use now says it has AI. Why would I buy my own?",
+        "reply": "Three days, with citations we can check. Redo the pharmacy question for me."
       },
       "answer_first": {
         "buyer_line": "The new state rules are coming and corporate affairs wants answers faster. What's the plan?",
-        "strong": "My recommendation: start with state surveys for the regulatory group, then corporate affairs. Three reasons."
+        "strong": "My recommendation: start with state surveys for the regulatory group, then corporate affairs. Three reasons.",
+        "reply": "Three, and corporate affairs can stop calling me."
       },
       "identify_pain": {
         "strong": "What does a three-week wait for a state survey cost the business?"
       },
       "champion": {
         "strong": "What would you need to take this to the Chief Legal Officer with your lawyers on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "If patient data stays out, I can support this. What happens next?",
+        "reply": "Tuesday, with security. I'll want to see what gets kept after a search."
+      },
+      "objection_handling": {
+        "buyer_line": "It misses a change in one state's law and we break it. Whose liability is that?",
+        "reply": "Which source it read, and the date. A regulator will ask what we knew."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say outside firms are already in the budget. Why this too?",
+        "reply": "Surveys come round every spring. Show me what one more round costs us.",
+        "later": {
+          "buyer_line": "The regulatory group is year one. Who else needs it after that?",
+          "reply": "Lawyers will compare it with the firm for months first. That's sensible."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We thought two lawyers could use it on the side for now.",
+        "reply": "State surveys, four weeks, checked against the firm's. That's fair."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Thirty lawyers, some once a month. How do seats make sense for them?",
+        "reply": "Cost per survey beside cost per seat. That's how I'd explain it."
+      },
+      "cost_to_serve": {
+        "buyer_line": "One of our firms offers its own research tool for 20 percent less.",
+        "reply": "Regulatory group only. I'll ask the firm for a price on the same thing."
+      },
+      "usage_forecast": {
+        "buyer_line": "When the legislatures sit, we get a year of questions in ten weeks."
+      },
+      "ramp_commit": {
+        "buyer_line": "Can we add seats in year one without starting again with procurement?"
+      },
+      "adoption_plan": {
+        "buyer_line": "The group runs 30 percent of its surveys through it. The rest still go out.",
+        "reply": "The pharmacy lawyers. They cover all fifty states, so they'll use it by Friday."
       }
     },
     "tier_overrides": {

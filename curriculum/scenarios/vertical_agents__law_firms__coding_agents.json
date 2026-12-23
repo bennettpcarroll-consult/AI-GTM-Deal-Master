@@ -89,7 +89,7 @@
     ],
     "objection_answers": [
       {"by": "Head of Engineering", "moves": {"elite": "You would not, at full pace. How many changes can eight people review well in a week, and should that number set the speed?", "weak": "The agent explains each of its changes, so reviewing them is much quicker than writing them would be.", "trap": "Review the important ones and let the rest go through. Could your team decide which are which?"}, "replies": {"elite": "Twenty. After that we are only clicking approve.", "weak": "Quicker to read is not the same as understood.", "trap": "The one we let through is the one we would hear about."}, "heard": {"elite": "They let my team set the speed.", "weak": "It explains itself. So did the last contractor.", "trap": "They want us to look away."}, "why": "Set the pace by what people can review."},
-      {"by": "Firm General Counsel", "moves": {"elite": "It does, so a change near client files should fail unless a test proves the wall holds. Who would write that test with us?", "weak": "Access rules stay in place whichever code is written, so an agent should not be able to get round them. That is how it works with the other firms we serve.", "trap": "The agent never sees client files, so the bar would have no reason to ask. Is that enough comfort?"}, "replies": {"elite": "My conflicts lead. They know where the walls are thin.", "weak": "Should not be able to is not a test result.", "trap": "The code decides who sees them. That is the reason."}, "heard": {"elite": "A test that has to pass first.", "weak": "Rules stay in place. Until code moves them.", "trap": "They missed how it could happen."}, "why": "Prove the wall with a test on every change."},
+      {"by": "Firm General Counsel", "moves": {"elite": "It does, so a change near client files should fail unless a test proves the wall holds. Who would write that test with us?", "weak": "Access rules stay in place whichever code is written, so an agent should not be able to get round them. That is how it works with other firms too.", "trap": "The agent never sees client files, so the bar would have no reason to ask. Is that enough comfort?"}, "replies": {"elite": "My conflicts lead. They know where the walls are thin.", "weak": "Should not be able to is not a test result.", "trap": "The code decides who sees them. That is the reason."}, "heard": {"elite": "A test that has to pass first.", "weak": "Rules stay in place. Until code moves them.", "trap": "They missed how it could happen."}, "why": "Prove the wall with a test on every change."},
       {"by": "Chief Operating Officer", "moves": {"elite": "For knowing your lawyers, people win. If you hired four, how long until they shipped?", "weak": "Four engineers cost a lot more than this would, and good ones are very hard to find at the moment.", "trap": "Agents do not resign or ask for a raise. Would your partners rather pay salaries or a licence?"}, "replies": {"elite": "Nine months. And they would not touch the old billing code.", "weak": "I know what an engineer costs.", "trap": "My partners like people. So do I."}, "heard": {"elite": "They gave people their due.", "weak": "Expensive and scarce. I know.", "trap": "That is how they talk about staff."}, "why": "Compare on time and on the work no one wants."}
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
@@ -200,24 +200,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is lawyers doing by hand what our tools should do, not engineering cost.",
-        "strong": "So the real cost is lawyers doing by hand what your tools should do, not engineering cost. Did I get that right?"
+        "strong": "So the real cost is lawyers doing by hand what your tools should do, not engineering cost. Did I get that right?",
+        "reply": "Yes. Eight engineers cost what they cost. Four hundred lawyers retyping costs more."
       },
       "commercial_insight": {
         "buyer_line": "The firm has grown fivefold on the software we have. It can't be that bad.",
-        "strong": "Firms that build their own software usually lose more lawyer hours to missing tools than they spend on engineers. Here is the split we see."
+        "strong": "Firms that build their own software usually lose more lawyer hours to missing tools than they spend on engineers. Here is the split we see.",
+        "reply": "We've never counted what a missing tool costs. How would you even know?"
       },
       "value_messaging": {
-        "strong": "Today, a lawyer waits months for a tool. After, weeks, with your engineers reviewing and no client file in reach."
+        "strong": "Today, a lawyer waits months for a tool. After, weeks, with your engineers reviewing and no client file in reach.",
+        "buyer_line": "My engineers use AI every day. What would yours do that they can't?",
+        "reply": "Weeks, with my engineers reviewing. Build the form they've waited four months for."
       },
       "answer_first": {
         "buyer_line": "The practice heads have each sent me a wish list. What do we build first?",
-        "strong": "My recommendation: start with internal tools that hold no client documents. Three reasons."
+        "strong": "My recommendation: start with internal tools that hold no client documents. Three reasons.",
+        "reply": "Three, then I'll tell the practice heads who's first."
       },
       "identify_pain": {
         "strong": "What does each month of lawyers working around missing tools cost the firm?"
       },
       "champion": {
         "strong": "What would you need to take this to the managing partner with your engineers on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "No client files, or I walk out. If we agree on that, what's next?",
+        "reply": "Fine, Tuesday. I want security to show me what the agent could touch."
+      },
+      "objection_handling": {
+        "buyer_line": "A tool the agent built sends a filing late. Do you share the liability?",
+        "reply": "Who reviewed the change. A client would ask us that before anything else."
+      },
+      "business_case": {
+        "buyer_line": "Finance is one partner with strong views. Why should he pay for this now?",
+        "reply": "Lawyer hours lost to bad tools. He bills by the hour, so he'll get it.",
+        "later": {
+          "buyer_line": "The backlog's gone in a year, let's say. Why am I still paying in the third?",
+          "reply": "We always underestimate, so I'd plan on the slow one. It still works."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Let it pick up a few small requests and we'll see what lawyers notice.",
+        "reply": "Two internal tools, four weeks, my team merges. Yes."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "I hire engineers by the year. What does an agent cost me by the month?",
+        "reply": "Cost per request shipped. I can hold my own team to that as well."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A contractor would clear the backlog for 20 percent less, once.",
+        "reply": "Internal tools only. The contractor can price that list too."
+      },
+      "usage_forecast": {
+        "buyer_line": "Lawyers stopped asking because we're slow. Fix that and requests will triple."
+      },
+      "ramp_commit": {
+        "buyer_line": "We're growing quickly. If year one runs over, what happens? Procurement is me."
+      },
+      "adoption_plan": {
+        "buyer_line": "The agent takes 30 percent of requests. My team keeps the interesting ones.",
+        "reply": "The time entry tool's owners. Every lawyer uses it, so they'll all see it."
       }
     },
     "tier_overrides": {

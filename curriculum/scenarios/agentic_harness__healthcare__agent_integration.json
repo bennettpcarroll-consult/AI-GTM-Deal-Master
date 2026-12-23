@@ -199,24 +199,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Before you go on. Interfaces are a symptom. The real worry is agents seeing more of a chart than they should.",
-        "strong": "So the real worry is agents seeing more of a chart than they should, and interfaces are the symptom. Is that it?"
+        "strong": "So the real worry is agents seeing more of a chart than they should, and interfaces are the symptom. Is that it?",
+        "reply": "That's the worry, yes. An interface can be fixed. A chart that's been seen can't."
       },
       "commercial_insight": {
         "buyer_line": "Patients get an answer in the end, even if it's from a person. I can defend that.",
-        "strong": "Most health systems we see pay three vendors to build one EHR interface. Here is the bill for that duplication."
+        "strong": "Most health systems we see pay three vendors to build one EHR interface. Here is the bill for that duplication.",
+        "reply": "Three times for one interface? Nobody showed me those bills together. How did you?"
       },
       "value_messaging": {
-        "strong": "Today, each agent needs its own EHR interface. After, one governed set of APIs, with each agent seeing only what its task needs."
+        "strong": "Today, each agent needs its own EHR interface. After, one governed set of APIs, with each agent seeing only what its task needs.",
+        "buyer_line": "Each vendor's agent works in its demo. What does another AI layer fix?",
+        "reply": "Each agent seeing only its task is what I've been asking for. Show me scheduling."
       },
       "answer_first": {
         "buyer_line": "Two more vendors want access to the EHR this quarter. What's your recommendation?",
-        "strong": "My recommendation: put scheduling and messaging on first, and hold billing until the CMIO signs off. Three reasons."
+        "strong": "My recommendation: put scheduling and messaging on first, and hold billing until the CMIO signs off. Three reasons.",
+        "reply": "Three. The CMIO will want them in writing too."
       },
       "identify_pain": {
         "strong": "What did the two-day scheduling outage cost the contact centre?"
       },
       "champion": {
         "strong": "What would you need to take this to the CDO with the governance council on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "I still see patients, so be brief. What are the next steps?",
+        "reply": "Tuesday after clinic. Security will ask how an agent's access is taken away."
+      },
+      "objection_handling": {
+        "buyer_line": "An agent reads a record it shouldn't have. Who answers for that liability?",
+        "reply": "Who saw what. The privacy office will ask for each field and the time."
+      },
+      "business_case": {
+        "buyer_line": "Finance is going to ask why we don't wait for the EHR vendor to do it.",
+        "reply": "We'd pay twice for every interface we build while we wait. I'd like that as a figure.",
+        "later": {
+          "buyer_line": "One year of scheduling I can fund. What do I need for all of it?",
+          "reply": "Clinical sign-off takes longer than anyone says. Good, it's in there."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "What if we let one agent on and see how the interface team copes?",
+        "reply": "Scheduling, four weeks, with a way out. My team can support that."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Our interface engine is a flat fee. How would paying per call work out?",
+        "reply": "Per call and per agent. Then each vendor's cost is there to see."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The EHR vendor's own agent access costs 20 percent less than yours.",
+        "reply": "Scheduling and messages, no billing. I'll ask them to quote the same thing."
+      },
+      "usage_forecast": {
+        "buyer_line": "January's calls look like a mistake on the chart, so don't use the average."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement wants the year-one terms before the clinical review. Can they have them?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Agents make 30 percent of the calls we sized for. Two vendors never moved over.",
+        "reply": "The scheduling staff at our children's hospital. They asked to be first."
       }
     },
     "tier_overrides": {

@@ -199,24 +199,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Stop there. Connection time is not the worry. Agents nobody approved are.",
-        "strong": "So the worry is agents nobody approved, more than connection time. Is that right?"
+        "strong": "So the worry is agents nobody approved, more than connection time. Is that right?",
+        "reply": "Correct. A slow connection annoys someone. An unknown agent can change a contract."
       },
       "commercial_insight": {
         "buyer_line": "Teams move fast and nothing serious has happened. I'm wary of slowing them down.",
-        "strong": "SaaS companies usually find a third more agents than IT approved once they register them. Here is where they hide."
+        "strong": "SaaS companies usually find a third more agents than IT approved once they register them. Here is where they hide.",
+        "reply": "A third more than we approved? We found four. How many should I be looking for?"
       },
       "value_messaging": {
-        "strong": "Today, every team connects its own way. After, every agent has an owner, its own credential and governed APIs."
+        "strong": "Today, every team connects its own way. After, every agent has an owner, its own credential and governed APIs.",
+        "buyer_line": "Every platform we own now ships AI agents. Why buy something to manage them?",
+        "reply": "An owner and a credential for each one. Do it for the four we found."
       },
       "answer_first": {
         "buyer_line": "The audit committee has asked me for a plan on this. What's in it?",
-        "strong": "My recommendation: register sales and support agents first, and hold finance until the control test passes. Three reasons."
+        "strong": "My recommendation: register sales and support agents first, and hold finance until the control test passes. Three reasons.",
+        "reply": "Three will fit on the audit committee's page. Yes?"
       },
       "identify_pain": {
         "strong": "What did a support agent down in the last week of the quarter cost you?"
       },
       "champion": {
         "strong": "What would you need to take this to the CIO with the architecture council on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "My team found those agents, so I'm interested. What happens now?",
+        "reply": "You're looking at the security lead. Tuesday, and I'll have our four agents listed."
+      },
+      "objection_handling": {
+        "buyer_line": "An unapproved agent changes a customer's price. Is there any liability on your side?",
+        "reply": "Which agent did it, on whose authority. The auditors stop at that question."
+      },
+      "business_case": {
+        "buyer_line": "Our CFO will ask why a policy isn't enough for this year.",
+        "reply": "If audit findings get dearer by the quarter, I need to show how.",
+        "later": {
+          "buyer_line": "Year one covers what we found. What about the agents we haven't found?",
+          "reply": "Teams register late, if at all. I'm relieved it works with that."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We could register a few agents and see if teams cooperate.",
+        "reply": "Sales and support, four weeks, then we decide. Teams can handle a deadline."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Everything else I run is a yearly licence. How do calls become a cost?",
+        "reply": "Cost per call, by team. Now I can send each of them their share."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our integration vendor says 20 percent less, and we're already a customer.",
+        "reply": "Leave finance agents out and hold the rate. I can defend that."
+      },
+      "usage_forecast": {
+        "buyer_line": "Quarter close is four days that look like a month, so size for those."
+      },
+      "ramp_commit": {
+        "buyer_line": "Which parts of year one are fixed? Procurement will send it back if I guess."
+      },
+      "adoption_plan": {
+        "buyer_line": "Teams registered 30 percent of what we think is out there. How do I reach the others?",
+        "reply": "Sales operations. They built two of the four, so they owe me."
       }
     },
     "tier_overrides": {

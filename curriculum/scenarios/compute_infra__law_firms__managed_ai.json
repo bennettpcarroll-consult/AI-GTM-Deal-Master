@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. A retired precedent worries me more than a slow search.",
-        "strong": "So the real risk is a retired precedent, more than a slow search. Did I get that right?"
+        "strong": "So the real risk is a retired precedent, more than a slow search. Did I get that right?",
+        "reply": "Yes. Slow costs me an hour. A retired clause costs me a client."
       },
       "commercial_insight": {
         "buyer_line": "Associates find what they need by asking. It's how they learn.",
-        "strong": "Firms that build on their own cloud often spend less per lawyer than on seats, once usage is real. Here is the math we see."
+        "strong": "Firms that build on their own cloud often spend less per lawyer than on seats, once usage is real. Here is the math we see.",
+        "reply": "Cheaper than seats? Every seat vendor has told me the opposite. Show me the maths."
       },
       "value_messaging": {
-        "strong": "Today, two hours across three systems. After, a current precedent in minutes, inside your tenant, on the commit."
+        "strong": "Today, two hours across three systems. After, a current precedent in minutes, inside your tenant, on the commit.",
+        "buyer_line": "Lawyers have been offered five AI tools this year. Why one more?",
+        "reply": "Minutes, and it never leaves our tenant. Ask it for something obscure."
       },
       "answer_first": {
         "buyer_line": "The practice heads are lobbying me and IT finance wants one plan. Which one?",
-        "strong": "My recommendation: start with one practice group on the commit, then add practices each quarter. Three reasons."
+        "strong": "My recommendation: start with one practice group on the commit, then add practices each quarter. Three reasons.",
+        "reply": "Three. The practice heads can fight over the order."
       },
       "identify_pain": {
         "strong": "What do two hours per precedent cost across a practice group?"
       },
       "champion": {
         "strong": "What would partners need to see before you take this to the Chief Innovation Officer?"
+      },
+      "next_step_control": {
+        "buyer_line": "My answer is a cautious yes. What would you like to happen next?",
+        "reply": "Tuesday then, and security too. Client restrictions go at the top of the list."
+      },
+      "objection_handling": {
+        "buyer_line": "A lawyer relies on a precedent we'd withdrawn. Is any of that liability yours?",
+        "reply": "What it returned, and when. I'd need to show the precedent was current that day."
+      },
+      "business_case": {
+        "buyer_line": "The finance partner will ask why we don't just buy seats like everyone else.",
+        "reply": "Commit we don't use is wasted, and he knows it. Give me the figure.",
+        "later": {
+          "buyer_line": "Old money covers year one. Does it cover the firm in three?",
+          "reply": "Practices join when a partner tells them to. I'm glad that's priced in."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Could we open it to whoever asks and see how it spreads?",
+        "reply": "One practice group, four weeks, and they have to use it. Good."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Seats I can multiply. How do I work out tokens for four hundred lawyers?",
+        "reply": "Cost per lawyer, per month. Now I can put you beside the seat vendors."
+      },
+      "cost_to_serve": {
+        "buyer_line": "On paper you're 20 percent more than seats for the first group.",
+        "reply": "Precedents only, no drafting. That should bring you level with the seats."
+      },
+      "usage_forecast": {
+        "buyer_line": "Lawyers ask most the week before a deadline, and there's always a deadline."
+      },
+      "ramp_commit": {
+        "buyer_line": "Is year one new money or old money? Procurement will want to know."
+      },
+      "adoption_plan": {
+        "buyer_line": "The first group asks 30 percent of what we planned. They say they forget it's there.",
+        "reply": "The finance practice juniors. They search all day, so we'd know in a week."
       }
     },
     "tier_overrides": {

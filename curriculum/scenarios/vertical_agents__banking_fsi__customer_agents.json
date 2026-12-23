@@ -200,24 +200,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is collections in January, not the partner's rate.",
-        "strong": "So the real cost is collections in January, not the partner's rate. Did I get that right?"
+        "strong": "So the real cost is collections in January, not the partner's rate. Did I get that right?",
+        "reply": "Yes. January is when people can't pay, and that's when we sound cold."
       },
       "commercial_insight": {
         "buyer_line": "The partner answers the phones and the price per minute is fair. I've got bigger problems.",
-        "strong": "Banks closing branches usually see calls rise faster than they plan for. Here is the split we see."
+        "strong": "Banks closing branches usually see calls rise faster than they plan for. Here is the split we see.",
+        "reply": "Calls rise when branches close? We planned for the opposite. What did other banks see?"
       },
       "value_messaging": {
-        "strong": "Today, a card block waits eleven minutes. After, under one, and collections calls follow your conduct script every time."
+        "strong": "Today, a card block waits eleven minutes. After, under one, and collections calls follow your conduct script every time.",
+        "buyer_line": "Customers shout at our phone menu now. Why would an AI voice go better?",
+        "reply": "Under a minute for a stolen card. Call it yourself and time it."
       },
       "answer_first": {
         "buyer_line": "The outsourced contract needs a decision and collections wants out of it. What do you suggest?",
-        "strong": "My recommendation: start with card blocks and balances, and leave collections until compliance signs. Three reasons."
+        "strong": "My recommendation: start with card blocks and balances, and leave collections until compliance signs. Three reasons.",
+        "reply": "Three, and compliance will check each of them."
       },
       "identify_pain": {
         "strong": "What does each January of eleven-minute waits cost you in complaints?"
       },
       "champion": {
         "strong": "What would you need to take this to the COO with your team leaders on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "I listened for what you left out, and it wasn't much. What's next?",
+        "reply": "Tuesday. Security and I will want to hear call recordings, not read about them."
+      },
+      "objection_handling": {
+        "buyer_line": "It tells someone in debt to skip a payment. Whose liability is that?",
+        "reply": "What was said, word for word. The ombudsman asks for the recording first."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say the partner's contract still has time to run. Why now?",
+        "reply": "We pay the partner more with every closure. That's the cost I'd show them.",
+        "later": {
+          "buyer_line": "Year one replaces some of the partner. When does it replace the rest?",
+          "reply": "Collections will be late because compliance will take its time. Good, so did you."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We'd rather start by letting it take overflow and see who complains.",
+        "reply": "Card blocks for four weeks, and any complaint gets read. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "The partner bills by the minute. If the agent is quick, do I pay less?",
+        "reply": "One price per solved call, quick or slow. Finance will like that."
+      },
+      "cost_to_serve": {
+        "buyer_line": "The partner has its own voice agent, and it's 20 percent cheaper.",
+        "reply": "Cards and balances only. Collections stays with people. Ask me again on that."
+      },
+      "usage_forecast": {
+        "buyer_line": "Every branch we close adds calls, and there's a list of closures coming."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement will compare year one with the partner's contract. What's in yours?"
+      },
+      "adoption_plan": {
+        "buyer_line": "The agent takes 30 percent of card calls. People press zero before it speaks.",
+        "reply": "Lost and stolen cards. Those callers want speed more than they want a person."
       }
     },
     "tier_overrides": {

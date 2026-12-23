@@ -29,7 +29,7 @@
       "heard": {
         "elite": "Finally, a number I can put in a budget.",
         "weak": "A rate card. So the maths is my problem.",
-        "trap": "Do not worry? That is what vendors say before the bill."
+        "trap": "Do not worry? That is what vendors say before the invoice."
       },
       "curveball": {
         "speaker": "CFO",
@@ -254,7 +254,7 @@
         "proof": "Buyer names users and a usage target"
       },
       "rep": {
-        "buyer_line": "Usage is at 30 percent of what we forecast. What now?",
+        "buyer_line": "We are at 30 percent of what we forecast. What now?",
         "off_move": "That is normal early on. Usage usually catches up by the second quarter, once habits form.",
         "replies": {
           "elite": "The senior team leads would go first. Week one is a stretch, but we can name them.",
@@ -299,7 +299,7 @@
         "proof": "Buyer agrees a trade for any concession"
       },
       "rep": {
-        "buyer_line": "Your price is 20 percent higher than the other vendor.",
+        "buyer_line": "You are 20 percent higher than the other vendor.",
         "off_move": "If that is what it takes, I will match their price to get this done.",
         "replies": {
           "elite": "That is reasonable. Show me the narrower scope and I will compare like for like.",

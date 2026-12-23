@@ -199,24 +199,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is senior review time, not engineer headcount.",
-        "strong": "So the real cost is senior review time, not engineer headcount. Did I get that right?"
+        "strong": "So the real cost is senior review time, not engineer headcount. Did I get that right?",
+        "reply": "It is. I can hire engineers. I can't hire people who know this system."
       },
       "commercial_insight": {
         "buyer_line": "Migrations take as long as they take. We've never lost data on one.",
-        "strong": "Software companies your size spend more senior time reviewing contractor code than the contractors cost. Here is the number."
+        "strong": "Software companies your size spend more senior time reviewing contractor code than the contractors cost. Here is the number.",
+        "reply": "Reviewing costs more than the contractors? I've never put those side by side."
       },
       "value_messaging": {
-        "strong": "Today, a framework migration takes a contractor team a quarter. After, three weeks, every change through your own review."
+        "strong": "Today, a framework migration takes a contractor team a quarter. After, three weeks, every change through your own review.",
+        "buyer_line": "Every engineer here already has an AI assistant. Why pay for an agent too?",
+        "reply": "Three weeks a migration, through our own review. Pick a small service and do it."
       },
       "answer_first": {
         "buyer_line": "The vendor's support date is fixed and my plan isn't. What would you change first?",
-        "strong": "My recommendation: start with the database migration, where the deadline is fixed. Three reasons."
+        "strong": "My recommendation: start with the database migration, where the deadline is fixed. Three reasons.",
+        "reply": "Three, and one of them had better be the date."
       },
       "identify_pain": {
         "strong": "What does maintenance work cost you each year in delayed launches?"
       },
       "champion": {
         "strong": "What would you need to take this to the staff engineers before quarterly planning?"
+      },
+      "next_step_control": {
+        "buyer_line": "Engineering seems happier than I expected. What are you going to ask me for?",
+        "reply": "Tuesday, fine. Security wants to talk about what the agent can merge."
+      },
+      "objection_handling": {
+        "buyer_line": "The agent's change takes production down. Does your contract accept any liability?",
+        "reply": "Who approved it. The incident review will want the change, the test and the name."
+      },
+      "business_case": {
+        "buyer_line": "Our CFO will say contractors are a known cost. Why change that this year?",
+        "reply": "The support date makes waiting expensive. Put it in dollars for the CFO.",
+        "later": {
+          "buyer_line": "One migration pays for year one. What pays for the others?",
+          "reply": "Migrations always overrun. If it clears with that built in, I believe it."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We can hand it a few tickets and see what the reviews look like.",
+        "reply": "Four weeks, one migration, and it stops if reviews get slower. Good."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Agent credits sound like arcade tokens. What do they come to per month?",
+        "reply": "Cost per merged change. That I can hold up against the contractors' rate."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Another coding agent came in 20 percent lower, and two teams already use it.",
+        "reply": "Migration work only, no new features. Same test for both of you."
+      },
+      "usage_forecast": {
+        "buyer_line": "The backlog grows each time we close a ticket, so give me a range."
+      },
+      "ramp_commit": {
+        "buyer_line": "Before procurement asks, what's committed in year one and what isn't?"
+      },
+      "adoption_plan": {
+        "buyer_line": "We've used 30 percent of the credits, and half of that was one engineer.",
+        "reply": "The database team. They own the deadline, so they'll use anything that helps."
       }
     },
     "tier_overrides": {

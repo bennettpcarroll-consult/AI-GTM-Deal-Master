@@ -196,18 +196,61 @@
       },
       "commercial_insight": {
         "buyer_line": "Our investigators close their cases. The regulator hasn't said otherwise.",
-        "strong": "Banks like yours lose more investigator time to repeat searches than to missing data. Here is the number."
+        "strong": "Banks like yours lose more investigator time to repeat searches than to missing data. Here is the number.",
+        "reply": "Repeat searches? We only track closed cases. How do you know that?"
       },
       "value_messaging": {
-        "strong": "Today, nine days per case across five systems. After, four days, proven at a bank your size."
+        "strong": "Today, nine days per case across five systems. After, four days, proven at a bank your size.",
+        "buyer_line": "Compliance has bought a lot of AI that found nothing. Why is yours worth a look?",
+        "reply": "Four days off a case is worth testing. Use cases we've already closed."
       },
       "answer_first": {
         "buyer_line": "The architecture board wants one recommendation from me, not a list. What is it?",
-        "strong": "My recommendation: index the AML case files where they already sit. Three reasons."
+        "strong": "My recommendation: index the AML case files where they already sit. Three reasons.",
+        "reply": "Three is what the board allows me. Which are they?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is stale records, not slow search.",
-        "strong": "So the real cost is stale records, not slow search. Did I get that right?"
+        "strong": "So the real cost is stale records, not slow search. Did I get that right?",
+        "reply": "Yes. They find the file fast. Then it turns out to be last month's."
+      },
+      "next_step_control": {
+        "buyer_line": "Governance has questions, but not objections. Where do we go now?",
+        "reply": "Tuesday's possible. Security and I will look at who can see which case."
+      },
+      "objection_handling": {
+        "buyer_line": "An investigator clears someone your search missed. Who carries that liability?",
+        "reply": "What was searched. The regulator will ask what we could've seen that day."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say the backlog's always been there. Why fix it this year?",
+        "reply": "Investigator hours lost to waiting will get their attention. Break it down for me.",
+        "later": {
+          "buyer_line": "A year I can fund. What do I ask for over three?",
+          "reply": "Data owners will be late, I promise you. Is it still worth it then? Good."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Could a couple of investigators use it on the side for now?",
+        "reply": "Four weeks, one case type, one number to hit. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Our budget is headcount. What do credits turn into each month?",
+        "reply": "A cost per case. My finance partner can follow that without me in the room."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our current search vendor will do it for 20 percent less.",
+        "reply": "Case files only, leave email for later. Send that and I'll compare."
+      },
+      "usage_forecast": {
+        "buyer_line": "Agents search as well as people now, so our count isn't what you'd expect."
+      },
+      "ramp_commit": {
+        "buyer_line": "What does year one lock in? Procurement won't let that stay vague."
+      },
+      "adoption_plan": {
+        "buyer_line": "Searches are at 30 percent of what we bought credits for. Now what?",
+        "reply": "The sanctions team. They search the most, and they complain to me directly."
       }
     },
     "tier_overrides": {

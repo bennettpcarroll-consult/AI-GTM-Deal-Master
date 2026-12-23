@@ -196,18 +196,61 @@
       },
       "commercial_insight": {
         "buyer_line": "Shoppers see products and shoppers buy. Nobody has ever complained about the recommendations.",
-        "strong": "Retailers like yours lose more on fallback nights than they spend on GPUs all year. Here is the number."
+        "strong": "Retailers like yours lose more on fallback nights than they spend on GPUs all year. Here is the number.",
+        "reply": "Fallback nights never show up in my reports. How did you count them?"
       },
       "value_messaging": {
-        "strong": "Today, three hours of bestsellers on Black Friday. After, under fifty milliseconds all week."
+        "strong": "Today, three hours of bestsellers on Black Friday. After, under fifty milliseconds all week.",
+        "buyer_line": "We already have a recommendation engine. What does another AI product add?",
+        "reply": "All week under fifty milliseconds is a claim I can test. Use last year's traffic."
       },
       "answer_first": {
         "buyer_line": "The sale plan locks soon and the CFO wants a line from me. What goes in it?",
-        "strong": "My recommendation: burst only Black Friday week first. Three reasons."
+        "strong": "My recommendation: burst only Black Friday week first. Three reasons.",
+        "reply": "Three fits on the slide I've got. What are they?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is flash sales, not Black Friday.",
-        "strong": "So the real cost is flash sales, not Black Friday. Did I get that right?"
+        "strong": "So the real cost is flash sales, not Black Friday. Did I get that right?",
+        "reply": "It is. Black Friday gets planned for. A flash sale just arrives."
+      },
+      "next_step_control": {
+        "buyer_line": "I can see where the money goes now. What do you need from finance?",
+        "reply": "Tuesday's open. I'll make sure security brings the shopper data questions."
+      },
+      "objection_handling": {
+        "buyer_line": "Say it recommends something we've recalled. Who's liable, us or you?",
+        "reply": "The record. I'd have to show which model picked it and when we pulled it."
+      },
+      "business_case": {
+        "buyer_line": "The CFO is going to ask why we'd spend before the holidays, not after.",
+        "reply": "Put the cost of another fallback night in front of finance and they'll listen.",
+        "later": {
+          "buyer_line": "I follow the first holiday. What do the next two do to the bill?",
+          "reply": "A slow start that still pays back is what I'd bet on here. Show me that one."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Could we turn it on for some shoppers and just watch?",
+        "reply": "Four weeks and a cutoff. That's the only kind of test my team finishes."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "I know calls per second. I've no idea what that is in dollars a month.",
+        "reply": "Per thousand calls, by month. Good, I can forecast from that."
+      },
+      "cost_to_serve": {
+        "buyer_line": "You're 20 percent dearer than the cloud we already use. Why?",
+        "reply": "So we keep checkout out of it for now. Send me that quote."
+      },
+      "usage_forecast": {
+        "buyer_line": "Our traffic is ten times normal in one week of November. Keep that in mind."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement has asked me what year one looks like in writing. What do I send?"
+      },
+      "adoption_plan": {
+        "buyer_line": "We forecast a lot of traffic through this and we're at 30 percent. What next?",
+        "reply": "Home page and search teams first. They've the most to lose if it goes quiet."
       }
     },
     "tier_overrides": {

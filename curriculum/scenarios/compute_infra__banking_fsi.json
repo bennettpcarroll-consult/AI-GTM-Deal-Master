@@ -195,18 +195,61 @@
       },
       "commercial_insight": {
         "buyer_line": "The grid gets through eleven months of the year without a complaint. I'd call that working.",
-        "strong": "Banks like yours spend more on idle GPUs nine months a year than on the March peak. Here is the number."
+        "strong": "Banks like yours spend more on idle GPUs nine months a year than on the March peak. Here is the number.",
+        "reply": "Nobody has shown me idle months next to March before. Where does that come from?"
       },
       "value_messaging": {
-        "strong": "Today, a full backtest takes two days in March. After, six hours, proven at a bank your size."
+        "strong": "Today, a full backtest takes two days in March. After, six hours, proven at a bank your size.",
+        "buyer_line": "I've paid for cloud tools that promised to fix the grid. Why is this AI pitch any different?",
+        "reply": "Six hours in March would change my quarter. Show me on one of our backtests."
       },
       "answer_first": {
         "buyer_line": "The capital committee paper is due and my name is on it. What do I ask them for?",
-        "strong": "My recommendation: move only the March overflow first. Three reasons."
+        "strong": "My recommendation: move only the March overflow first. Three reasons.",
+        "reply": "Three I can hold in my head. Go."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is the March queue, not run speed.",
-        "strong": "So the real cost is the March queue, not run speed. Did I get that right?"
+        "strong": "So the real cost is the March queue, not run speed. Did I get that right?",
+        "reply": "Yes. March is the month I get called upstairs to explain."
+      },
+      "next_step_control": {
+        "buyer_line": "That covers what I came to hear. What do you want from model risk now?",
+        "reply": "Tuesday works for security. I'll have the validation calendar ready too."
+      },
+      "objection_handling": {
+        "buyer_line": "Suppose a burst run gives us a bad capital number. Is the liability yours or ours?",
+        "reply": "The trail. An examiner will ask which machine ran it and on what data."
+      },
+      "business_case": {
+        "buyer_line": "The CFO will ask why this can't wait until after the next capital filing.",
+        "reply": "Another March on the old grid has a price, then. Send me how you got to it.",
+        "later": {
+          "buyer_line": "The first year adds up. What does the grid look like in year three?",
+          "reply": "Slipping a quarter is what usually happens here. Send me that version first."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Could we just move a few backtests over and see what happens?",
+        "reply": "Agreed. Four weeks fits between filings, and I like that it can stop."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "My team thinks in grid hours. How does any of this become a monthly invoice?",
+        "reply": "One page, per run. I can put that beside what the grid costs me."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Procurement has you 20 percent above the other cloud on the same hours.",
+        "reply": "Fewer workloads at a fair rate I can explain. Mark which ones drop out."
+      },
+      "usage_forecast": {
+        "buyer_line": "You should know we run a lot of backtests before you quote me anything."
+      },
+      "ramp_commit": {
+        "buyer_line": "Our procurement people will go through year one line by line. What are we signing?"
+      },
+      "adoption_plan": {
+        "buyer_line": "We're using 30 percent of the GPU hours we planned for. What would you do?",
+        "reply": "The validation leads for market risk. They'll complain in week one, then they'll use it."
       }
     },
     "tier_overrides": {

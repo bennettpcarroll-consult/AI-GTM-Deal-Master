@@ -195,18 +195,61 @@
       },
       "commercial_insight": {
         "buyer_line": "The forecast has been about as good as anyone's. Weather does the rest.",
-        "strong": "Brands like yours lose more to forecasts on late feeds than to weak models. Here is the number."
+        "strong": "Brands like yours lose more to forecasts on late feeds than to weak models. Here is the number.",
+        "reply": "We've spent years tuning the model. You're telling me it's the feeds?"
       },
       "value_messaging": {
-        "strong": "Today, forecasts on data up to two weeks old. After, every feed in by Monday morning."
+        "strong": "Today, forecasts on data up to two weeks old. After, every feed in by Monday morning.",
+        "buyer_line": "The last AI forecast lasted one season. Why should planners trust another?",
+        "reply": "Every feed by Monday would change the buy. Run last summer and show me."
       },
       "answer_first": {
         "buyer_line": "The summer buy has to be placed and I sign it. What do I change?",
-        "strong": "My recommendation: start with beauty before the summer buy. Three reasons."
+        "strong": "My recommendation: start with beauty before the summer buy. Three reasons.",
+        "reply": "Three I can use in the buying meeting. What are they?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is late retailer feeds, not the forecast model.",
-        "strong": "So the real cost is late retailer feeds, not the forecast model. Did I get that right?"
+        "strong": "So the real cost is late retailer feeds, not the forecast model. Did I get that right?",
+        "reply": "Spot on. A good model on old data gives me a confident wrong answer."
+      },
+      "next_step_control": {
+        "buyer_line": "The merchants are listening, for once. What happens after this?",
+        "reply": "Tuesday, before the merchandise review. Security can join from the other office."
+      },
+      "objection_handling": {
+        "buyer_line": "It over-forecasts and we're stuck with the stock. Is that your liability or ours?",
+        "reply": "The inputs. I'd have to show which feed was late when we placed the order."
+      },
+      "business_case": {
+        "buyer_line": "Finance has already funded a forecast tool. Why would they pay for this too?",
+        "reply": "Markdowns from one more late season, that they'll read. Where are your numbers?",
+        "later": {
+          "buyer_line": "Good for year one. What about two more summers?",
+          "reply": "Retailers will send feeds late. If it works with that, it works."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Suppose we plug in one retailer and see how it goes?",
+        "reply": "One category for four weeks, against our current forecast. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "I can't tell the CFO we buy credits. What does a month actually cost?",
+        "reply": "Cost per forecast, by category. That's language the CFO already uses."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Another data platform quoted 20 percent under you.",
+        "reply": "Beauty on its own, at your rate. That's a comparison I can make."
+      },
+      "usage_forecast": {
+        "buyer_line": "We forecast every item in every store each week, so it adds up quickly."
+      },
+      "ramp_commit": {
+        "buyer_line": "What are we tied into for year one? Procurement will ask before I finish the sentence."
+      },
+      "adoption_plan": {
+        "buyer_line": "Planners use it for 30 percent of items. The rest is still spreadsheets.",
+        "reply": "The beauty planners. They had the worst summer, so they'll give it a fair go."
       }
     },
     "tier_overrides": {

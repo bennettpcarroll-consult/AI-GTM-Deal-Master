@@ -196,24 +196,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Hold on. Speed is not the problem. Nobody trusts the bed count.",
-        "strong": "So the problem is trust in the bed count, more than speed. Is that fair?"
+        "strong": "So the problem is trust in the bed count, more than speed. Is that fair?",
+        "reply": "That's fair. We'd move faster if anyone believed the number on the board."
       },
       "commercial_insight": {
         "buyer_line": "Every hospital has corridors in winter. Ours recover by spring.",
-        "strong": "Health systems that run capacity from one live picture usually find the bed exists, just across town. Here is the pattern."
+        "strong": "Health systems that run capacity from one live picture usually find the bed exists, just across town. Here is the pattern.",
+        "reply": "Across town? Every hospital tells me it's full. How would you know that?"
       },
       "value_messaging": {
-        "strong": "Today, the huddle works from a whiteboard. After, it sees all twelve hospitals, and a clinician approves each move."
+        "strong": "Today, the huddle works from a whiteboard. After, it sees all twelve hospitals, and a clinician approves each move.",
+        "buyer_line": "Nurses have been given screens that didn't help before. Why trust this AI?",
+        "reply": "Twelve hospitals on one view, and a clinician still decides. Show me last February."
       },
       "answer_first": {
         "buyer_line": "Winter planning starts now and nursing wants to see something real. What do we do?",
-        "strong": "My recommendation: run the bootcamp on last winter's placements, and let the CMIO set the rules first. Three reasons."
+        "strong": "My recommendation: run the bootcamp on last winter's placements, and let the CMIO set the rules first. Three reasons.",
+        "reply": "Three. Nursing will hold you to all of them."
       },
       "identify_pain": {
         "strong": "What did forty days of diversion cost you last winter?"
       },
       "champion": {
         "strong": "What would you need to take this to the COO with the CMIO on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Clinicians have to trust this before I do. What would the next step be?",
+        "reply": "Tuesday, once rounds are done. Security will ask who can move a patient."
+      },
+      "objection_handling": {
+        "buyer_line": "A patient is moved on its advice and gets worse. Whose liability is that?",
+        "reply": "Who approved the move. We'd need the clinician's name and what they saw."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say winter passes. Why pay for it in the spring?",
+        "reply": "Patients in corridors cost us staff and income. I'd use that if it's sound.",
+        "later": {
+          "buyer_line": "One winter will prove it or not. What are we paying for after that?",
+          "reply": "Hospitals won't all join by winter. Then I'd plan on that version."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We could show one hospital's huddle and see if they take to it.",
+        "reply": "Last winter's placements for four weeks, clinical rules first. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We have twelve hospitals and one budget. How does your price work across them?",
+        "reply": "Cost by use case, shared across twelve. The hospitals will accept that."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A bed board came with our records system. It's 20 percent less than you.",
+        "reply": "Placement alone, no staffing. Then we can see who does it better."
+      },
+      "usage_forecast": {
+        "buyer_line": "A bad flu week fills every bed we've got, and that's the week to plan for."
+      },
+      "ramp_commit": {
+        "buyer_line": "Before the board sees it, procurement needs year one. What are we agreeing?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Bed managers place 30 percent of patients through it. The others go by phone.",
+        "reply": "The bed managers on the late shift at our two largest hospitals. They have nobody to ring."
       }
     },
     "tier_overrides": {

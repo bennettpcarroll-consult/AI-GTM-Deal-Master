@@ -198,24 +198,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "Hold on. Speed is not the real issue. Investigators do not trust what the screens tell them.",
-        "strong": "So the issue is investigators not trusting the screens, more than speed. Have I got that?"
+        "strong": "So the issue is investigators not trusting the screens, more than speed. Have I got that?",
+        "reply": "You have. They gather from six screens because they don't believe any one of them."
       },
       "commercial_insight": {
         "buyer_line": "Fraud losses are inside our limits. The team copes.",
-        "strong": "Banks that put investigators on one operational picture usually find most of each alert is gathering, not deciding. Here is the split."
+        "strong": "Banks that put investigators on one operational picture usually find most of each alert is gathering, not deciding. Here is the split.",
+        "reply": "We've always said investigators need to be faster at deciding. Is that wrong?"
       },
       "value_messaging": {
-        "strong": "Today, investigators gather from six screens. After, they decide in one place, and every decision shows its reason."
+        "strong": "Today, investigators gather from six screens. After, they decide in one place, and every decision shows its reason.",
+        "buyer_line": "We have models that score fraud already. What does your AI add to them?",
+        "reply": "One place, with the reason shown. Use alerts from a bad week last year."
       },
       "answer_first": {
         "buyer_line": "Model risk and mortgage operations both want conditions on this. What do I agree to?",
-        "strong": "My recommendation: run the bootcamp on application fraud, on your own data, and let model risk set the bar first. Three reasons."
+        "strong": "My recommendation: run the bootcamp on application fraud, on your own data, and let model risk set the bar first. Three reasons.",
+        "reply": "Three, and model risk gets to hear them first."
       },
       "identify_pain": {
         "strong": "What did the fraud that funded before anyone decided cost you last year?"
       },
       "champion": {
         "strong": "What would you need to take this to the COO with model risk on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "I'm not here to block it, but I have to approve it. What comes next?",
+        "reply": "Tuesday. Security and I will go through who can change a decision."
+      },
+      "objection_handling": {
+        "buyer_line": "It clears a mortgage that turns out to be fraud. Who's carrying the liability?",
+        "reply": "The reason for each decision. I'd be asked who made it and on what."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say losses are within limits. Why move now?",
+        "reply": "Gathering costs us every day, limits or no limits. I'd like to see it added up.",
+        "later": {
+          "buyer_line": "If application fraud pays for year one, what do the next use cases pay for?",
+          "reply": "Validation will slow us, so a late start is the likely case. Good."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "What if a couple of investigators worked beside it for a time?",
+        "reply": "Four weeks on application fraud, our data, our bar. Then we talk."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "You don't charge by user or by search. So what makes the bill go up?",
+        "reply": "A price per use case, by month. I can explain that without a diagram."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A fraud vendor will do the alerts alone for 20 percent less.",
+        "reply": "Application fraud and nothing more. On that scope I'd compare you both."
+      },
+      "usage_forecast": {
+        "buyer_line": "Alerts climb whenever rates fall, so this year may not look like last."
+      },
+      "ramp_commit": {
+        "buyer_line": "What exactly is year one, if the bootcamp isn't it? Procurement asked me."
+      },
+      "adoption_plan": {
+        "buyer_line": "Investigators close 30 percent of alerts in it. They've still got six screens open.",
+        "reply": "The application fraud investigators in one site. They helped set the rules."
       }
     },
     "tier_overrides": {

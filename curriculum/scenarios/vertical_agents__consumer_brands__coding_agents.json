@@ -199,24 +199,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is the roadmap stuck behind the upgrade, not the contractors' rate.",
-        "strong": "So the real cost is the roadmap stuck behind the upgrade, not the contractors' rate. Did I get that right?"
+        "strong": "So the real cost is the roadmap stuck behind the upgrade, not the contractors' rate. Did I get that right?",
+        "reply": "Yes. Contractors I can argue down. A lost season of features I can't get back."
       },
       "commercial_insight": {
         "buyer_line": "The site is up and sales are fine. Upgrades are just the cost of doing business.",
-        "strong": "Retailers your size lose more feature time to framework upgrades than to new builds. Here is the split we see."
+        "strong": "Retailers your size lose more feature time to framework upgrades than to new builds. Here is the split we see.",
+        "reply": "More time on upgrades than on features? Product has been telling me that for a year."
       },
       "value_messaging": {
-        "strong": "Today, one service takes two sprints to upgrade. After, days, through your review and outside card-data scope."
+        "strong": "Today, one service takes two sprints to upgrade. After, days, through your review and outside card-data scope.",
+        "buyer_line": "The contractors use AI already and bill me the same. Why buy it directly?",
+        "reply": "Days for one service, outside card scope. Take one from the middle of the pile."
       },
       "answer_first": {
         "buyer_line": "The code freeze is coming and I can't finish everything before it. What goes first?",
-        "strong": "My recommendation: upgrade browse and search pages first, and leave checkout until security signs. Three reasons."
+        "strong": "My recommendation: upgrade browse and search pages first, and leave checkout until security signs. Three reasons.",
+        "reply": "Three, and the freeze date is one, I assume."
       },
       "identify_pain": {
         "strong": "What does losing a third of every sprint to upgrades cost your roadmap each quarter?"
       },
       "champion": {
         "strong": "What would you need to take this to the CTO with your staff engineers on side?"
+      },
+      "next_step_control": {
+        "buyer_line": "Keep it away from card data and we can keep talking. What's the next step?",
+        "reply": "Tuesday, if it's early. I'll show you where the card boundary sits."
+      },
+      "objection_handling": {
+        "buyer_line": "The agent's upgrade breaks checkout on a Saturday. How much liability do you take?",
+        "reply": "Which change did it. We'd roll back first and then want the full record."
+      },
+      "business_case": {
+        "buyer_line": "Finance will say customers can't see a framework. Why pay for it this year?",
+        "reply": "Features we didn't ship cost us sales. Put a figure beside each quarter.",
+        "later": {
+          "buyer_line": "After the upgrade's done, what am I paying for in years two and three?",
+          "reply": "The freeze costs us a quarter every year. That's the case I'd have asked for."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "We could throw it the easy services and see how far it gets.",
+        "reply": "Browse and search, four weeks, before the freeze. I'll clear the reviewers."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "I budget in sprints. How many credits is a sprint?",
+        "reply": "Cost per upgraded service, and we've three hundred. That's easy to multiply."
+      },
+      "cost_to_serve": {
+        "buyer_line": "A contractor firm has offered a fixed price that's 20 percent lower.",
+        "reply": "Everything except checkout. I'll ask the contractors to quote that too."
+      },
+      "usage_forecast": {
+        "buyer_line": "Each new brand arrives with its own storefronts, so three hundred won't last."
+      },
+      "ramp_commit": {
+        "buyer_line": "We freeze in November. What does procurement pay for in year one while we're frozen?"
+      },
+      "adoption_plan": {
+        "buyer_line": "We've upgraded 30 percent of the services we planned by now. How do we catch up?",
+        "reply": "The search squad. They finished theirs, so let them help the next team."
       }
     },
     "tier_overrides": {

@@ -196,24 +196,67 @@
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is reading every finding twice, not review speed.",
-        "strong": "So the real cost is reading every finding twice, not review speed. Did I get that right?"
+        "strong": "So the real cost is reading every finding twice, not review speed. Did I get that right?",
+        "reply": "Yes. We pay someone to read it and then pay ourselves to read it again."
       },
       "commercial_insight": {
         "buyer_line": "We get diligence done, and clients come back. That's my measure.",
-        "strong": "Firms like yours pay more for associates re-reading provider work than for the provider itself. Here is the number."
+        "strong": "Firms like yours pay more for associates re-reading provider work than for the provider itself. Here is the number.",
+        "reply": "Re-reading costs more than the provider? Our partners won't like that. Is it solid?"
       },
       "value_messaging": {
-        "strong": "Today, two weeks of diligence on a mid-size deal. After, three days, with every finding beside its clause."
+        "strong": "Today, two weeks of diligence on a mid-size deal. After, three days, with every finding beside its clause.",
+        "buyer_line": "Associates tried an AI reviewer and still read everything. Why would yours save time?",
+        "reply": "Three days, with the clause next to it, I'd stand behind. Use a deal we've closed."
       },
       "answer_first": {
         "buyer_line": "I have a fixed-fee deal starting and the managing partner is watching the margin. What do you recommend?",
-        "strong": "My recommendation: start with M&A diligence on fixed-fee deals. Three reasons."
+        "strong": "My recommendation: start with M&A diligence on fixed-fee deals. Three reasons.",
+        "reply": "Three, then I've a client call. What are they?"
       },
       "identify_pain": {
         "strong": "What do associate hours spent re-reading provider findings cost the firm on each deal?"
       },
       "champion": {
         "strong": "What would you need to take this to the M&A partners before the next deal?"
+      },
+      "next_step_control": {
+        "buyer_line": "I sign the risk forms, so I'd like to know what comes next.",
+        "reply": "Tuesday, with security in the room. Client consent will be the long part."
+      },
+      "objection_handling": {
+        "buyer_line": "It misses a change of control clause and the deal goes wrong. Who's liable?",
+        "reply": "Who read what. Our insurers will ask which lawyer checked that finding."
+      },
+      "business_case": {
+        "buyer_line": "The managing partner will ask why margin gets fixed with software this year.",
+        "reply": "Fixed fees we lose on while we wait. Yes, put a number to that.",
+        "later": {
+          "buyer_line": "Year one pays on fixed-fee work. Does it pay when we run out of that?",
+          "reply": "Partners will hold back at first. I trust it more now you've shown that."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Perhaps one deal team could use it and tell the rest of us?",
+        "reply": "One deal, four weeks, and we count the findings. Agreed."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "We price a deal, not a document. How does your charge turn into a deal cost?",
+        "reply": "Cost per contract, times the data room. That I can put in a fee quote."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Our review provider matched the scope and came in 20 percent cheaper.",
+        "reply": "Diligence only, no litigation. Then it's a straight comparison."
+      },
+      "usage_forecast": {
+        "buyer_line": "A big data room is ten thousand contracts in a week, so averages mislead."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement here is me and a spreadsheet. What goes in the year-one column?"
+      },
+      "adoption_plan": {
+        "buyer_line": "Deal teams put 30 percent of contracts through it. The rest they read by hand.",
+        "reply": "The mid-market deal team. They run two diligences at once and never sleep."
       }
     },
     "tier_overrides": {

@@ -195,18 +195,61 @@
       },
       "commercial_insight": {
         "buyer_line": "We've written credit memos this way for years and our loss record is good.",
-        "strong": "Banks like yours lose more mid-market deals to memo rework than to pricing. Here is the number."
+        "strong": "Banks like yours lose more mid-market deals to memo rework than to pricing. Here is the number.",
+        "reply": "We blame pricing every time we lose one of those. What are you seeing?"
       },
       "value_messaging": {
-        "strong": "Today, three days to a reviewed memo. After, one day, proven at a lender your size."
+        "strong": "Today, three days to a reviewed memo. After, one day, proven at a lender your size.",
+        "buyer_line": "Everyone here has tried an AI assistant. What would make bankers use this one?",
+        "reply": "A day would win us deals we lose now. Use our own memos, though."
       },
       "answer_first": {
         "buyer_line": "Relationship heads want a date and model risk wants a limit. What do I put in front of the committee?",
-        "strong": "My recommendation: start with renewals, where memos follow a pattern. Three reasons."
+        "strong": "My recommendation: start with renewals, where memos follow a pattern. Three reasons.",
+        "reply": "Three reasons the committee can argue with. What are they?"
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is wrong figures, not slow drafts.",
-        "strong": "So the real cost is wrong figures, not slow drafts. Did I get that right?"
+        "strong": "So the real cost is wrong figures, not slow drafts. Did I get that right?",
+        "reply": "Yes. A slow memo is annoying. A wrong figure ends up in front of an auditor."
+      },
+      "next_step_control": {
+        "buyer_line": "My validators will have a view on this. What's the next move?",
+        "reply": "Tuesday suits us. I'll bring the questions validation always asks first."
+      },
+      "objection_handling": {
+        "buyer_line": "If a memo gets the debt ratio wrong and we lend on it, who's liable?",
+        "reply": "Tracing it back. We must show the figure, the page it came from and who approved it."
+      },
+      "business_case": {
+        "buyer_line": "Finance will ask what's wrong with next year. What's my answer?",
+        "reply": "Deals lost while we wait is a number they'll argue about. Good. Send it over.",
+        "later": {
+          "buyer_line": "Year one is fine by me. Walk me into year three.",
+          "reply": "Bankers adopt slowly. If it clears even then, the committee can say yes."
+        }
+      },
+      "bounded_pov": {
+        "buyer_line": "Can we let a few bankers play with it and take it from there?",
+        "reply": "Four weeks on renewals. If the figures aren't right, we stop. Fine."
+      },
+      "pricing_unit_fluency": {
+        "buyer_line": "Tokens mean nothing to my finance partner. What's a month of memos going to cost?",
+        "reply": "Cost per memo. Finally, something I can put next to an analyst's hours."
+      },
+      "cost_to_serve": {
+        "buyer_line": "Another lab quoted us 20 percent less for what looks like the same thing.",
+        "reply": "Renewals only, at that rate. Let me put the two side by side."
+      },
+      "usage_forecast": {
+        "buyer_line": "Quarter end is a flood of memos, so please don't average us out."
+      },
+      "ramp_commit": {
+        "buyer_line": "Procurement wants year one spelled out before they'll book a call. What's in it?"
+      },
+      "adoption_plan": {
+        "buyer_line": "We planned for every banker and we're at 30 percent. Where did we go wrong?",
+        "reply": "Mid-market lenders in two regions. Their memos are the ones that get sent back."
       }
     },
     "tier_overrides": {
