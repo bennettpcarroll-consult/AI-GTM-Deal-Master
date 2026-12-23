@@ -77,9 +77,12 @@ describe('front door v2', () => {
     expect(page).toContain('promise={copy.promise}');
     expect(copy.promise).toMatch(/graded/i);
     expect(copy.promise).toMatch(/free, no login/i);
-    // Nothing opens or slides under a reader: floors wait for a tap, the split line for a press.
+    // Nothing opens or slides under a reader: floors and the two sentences wait for a tap.
     expect(read('src/components/home/stack-building.tsx')).not.toMatch(/setTimeout|setInterval/);
-    expect(read('src/components/home/one-sentence.tsx')).toContain("event.type === 'pointermove' && !event.buttons");
+    // One sentence apart is a choice of two buttons, never a drag (Benney, 2026-12-23), and neither is marked as the better one.
+    const sentence = read('src/components/home/one-sentence.tsx');
+    expect(sentence).not.toMatch(/onPointer|type="range"|setTimeout|requestAnimationFrame/);
+    expect(sentence).toContain('aria-pressed={now === side}');
     // Only what a buyer said reaches the record, so pitching earns nothing.
     expect(copy.behaviours.ways.map((way) => Boolean('proven' in way && way.proven))).toEqual([false, true, true]);
   });
@@ -90,7 +93,7 @@ describe('front door v2', () => {
     const room = copy.room.people;
     table([room.elena.person, room.malcolm.person, room.denise.person, room.hiroshi.person], ['listening', 'speaking', 'leaning-in', 'guarded', 'checking-out', 'leaving']);
     for (const layer of Object.values(copy.stack.layers)) table(layer.people, ['listening', 'speaking', 'leaning-in']);
-    table(copy.sentence.people, ['checking-out', 'leaving', 'leaning-in', 'speaking']);
+    table(copy.sentence.people, ['listening', 'checking-out', 'leaving', 'leaning-in', 'speaking']);
     table(copy.close.people, ['checking-out', 'listening', 'leaning-in']);
     for (const person of copy.behaviours.people) wanted.push([person, 'front', copy.behaviours.ways.map(({ pose }) => pose as FigurePose)]);
     const missing = wanted.flatMap(([person, angle, poses]) => poses.map((pose) => figureSrc(person, angle, pose))).filter((src) => !existsSync(join(ROOT, 'public', src)));
