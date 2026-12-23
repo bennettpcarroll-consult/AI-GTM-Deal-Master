@@ -1410,20 +1410,20 @@
       "name": "Northwestern Medicine",
       "facts": [
         {
-          "text": "Northwestern built its own generative AI for radiology and used it on nearly 24,000 reports.",
+          "text": "Its own generative AI made radiograph reporting 15.5% more efficient, measured on 23,960 radiographs.",
           "date": "2025-06-05",
           "source": {
-            "name": "Northwestern",
-            "url": "https://news.feinberg.northwestern.edu/2025/06/05/new-ai-transforms-radiology-with-speed-accuracy-never-seen-before"
+            "name": "JAMA Network Open",
+            "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2834943"
           },
           "checked": "2026-12-23"
         },
         {
-          "text": "Report efficiency rose 15.5% on average across an 11-hospital network.",
-          "date": "2025-06-05",
+          "text": "It runs generative AI on premises, on four Dell servers with eight NVIDIA H100 GPUs each.",
+          "date": "2026-07-16",
           "source": {
-            "name": "Northwestern",
-            "url": "https://news.feinberg.northwestern.edu/2025/06/05/new-ai-transforms-radiology-with-speed-accuracy-never-seen-before"
+            "name": "Dell Technologies",
+            "url": "https://www.dell.com/en-us/dt/case-studies-customer-stories/northwestern-medicine.htm"
           },
           "checked": "2026-12-23"
         }
