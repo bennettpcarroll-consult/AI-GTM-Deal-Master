@@ -42,7 +42,7 @@ function room(input: Partial<RoomInput> & { tier: Tier; mode: 'drill' | 'boss' }
 
 describe('authored arc content', () => {
   it('has the reference arc for Agentic Harness x Banking', () => {
-    expect(curriculum.arcs.agentic_harness__banking_fsi?.account.name).toBe('Northbridge');
+    expect(curriculum.arcs.agentic_harness__banking_fsi?.account.name).toBe('National Australia Bank');
   });
 
   it('plays a company arc only on that company path, which every gate then iterates (Mistral ANZ, 2026-12-05)', () => {

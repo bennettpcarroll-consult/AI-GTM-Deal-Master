@@ -175,7 +175,7 @@ describe('reveal: skip, dwell and verdict', () => {
       }
       rs = next.state;
     }
-    expect(chained, 'the Northbridge account has a turn where more than one buyer speaks').toBe(true);
+    expect(chained, 'the NAB account has a turn where more than one buyer speaks').toBe(true);
     // Every reply line takes the table on its own: one spot per line, in the order spoken.
     const { plan } = planMove(rc, state, 'elite');
     const replyIds = plan.added.replies.map((turn) => turn.id);

@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about how our legal function works?",
-        "strong": "I read your legal team handles regulatory responses in forty markets. Which ones carry the heaviest load?",
+        "strong": "I hear your legal team handles regulatory responses in forty markets. Which ones carry the heaviest load?",
         "reply": "The European ones. Four languages, short deadlines, and the same three lawyers every time."
       },
       "discovery_questioning": {

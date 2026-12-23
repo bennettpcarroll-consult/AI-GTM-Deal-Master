@@ -182,7 +182,7 @@
     "rep_overrides": {
       "account_research": {
         "buyer_line": "Before we start, what do you know about how our claims agents work?",
-        "strong": "I read your claims, broker and underwriting teams each picked a different agent this year. Who connects them?"
+        "strong": "I hear your claims, broker and underwriting teams each picked a different agent this year. Who connects them?"
       },
       "discovery_questioning": {
         "strong": "Walk me through a claim after a storm, from first notice to settlement, and where a handler steps in."

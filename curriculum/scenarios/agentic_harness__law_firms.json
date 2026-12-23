@@ -190,7 +190,7 @@
       },
       "account_research": {
         "buyer_line": "Research Services checks what those agents write. What do you know about us?",
-        "strong": "I saw your litigation group started disclosing AI research use to courts this year. What prompted that?",
+        "strong": "I hear your litigation group started disclosing AI research use to courts this year. What prompted that?",
         "reply": "Two judges in one circuit asked for it. Then a client put it in their guidelines, and that settled it."
       },
       "discovery_questioning": {

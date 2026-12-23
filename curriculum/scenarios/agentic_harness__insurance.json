@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "My engineers run those agents. What do you know about them?",
-        "strong": "I read that claims technology took over the triage agents from the innovation team this year. What prompted that?",
+        "strong": "I hear claims technology took over the triage agents from the innovation team this year. What prompted that?",
         "reply": "The innovation team built it and moved on. Someone had to answer the phone when it misrouted a claim."
       },
       "discovery_questioning": {

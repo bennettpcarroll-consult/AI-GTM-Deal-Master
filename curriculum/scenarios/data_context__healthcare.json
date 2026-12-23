@@ -188,7 +188,7 @@
       },
       "account_research": {
         "buyer_line": "The research warehouse is mine. What do you know about it?",
-        "strong": "I saw the cancer center opened twelve new oncology trials this year. What prompted the push?",
+        "strong": "I hear the cancer center opened twelve new oncology trials this year. What prompted the push?",
         "reply": "A donor gift, and a chief who said yes to every sponsor. We opened the trials before we had the coordinators."
       },
       "discovery_questioning": {

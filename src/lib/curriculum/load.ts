@@ -37,7 +37,7 @@ import plays from '../../../curriculum/plays.json';
 import competitionRegistry from '../../../curriculum/competition.json';
 import { FAMILY_IDS, type ClusterId, type Tier, type VerticalId } from './ids';
 import { dealVertical } from './deal-vertical';
-import type { Arc, Cluster, DealVertical, Diagnostic, FailureMode, Framework, Interrupt, Interrupts, PlaysFile, RoomRules, Rubric, Scenario, SeatDeal, SignalDefinition, Skill, SkillFamily, Vertical } from './schema';
+import type { Account, Arc, Cluster, DealVertical, Diagnostic, FailureMode, Framework, Interrupt, Interrupts, PlaysFile, RoomRules, Rubric, Scenario, SeatDeal, SignalDefinition, Skill, SkillFamily, Vertical } from './schema';
 
 /**
  * What the browser loads (rigor audit 2026-12-21, wave 3): the platform (layers, industries, skills, room copy) plus a
@@ -62,6 +62,10 @@ export interface Curriculum {
   interrupts: Record<string, Record<'1' | '2' | '3' | '4', Interrupt>>;
   /** The seller's side of a path as one company plays it, by <cluster>__<vertical>__<seat>. */
   seatDeals: Record<string, SeatDeal>;
+  /** The real company behind each scenario, by scenario id then seat (`any`: every other company). Names only: in the index, so a picker can say who it is. */
+  accountNames: Record<string, Record<string, string>>;
+  /** Those companies' public records and simulated setups (curriculum/accounts.json), by id. Fetched with the first deal opened. */
+  accounts: Record<string, Account>;
   /** What each company really sells (plays), how it charges and where it runs (curriculum/plays.json). */
   plays: PlaysFile;
 }
@@ -71,13 +75,14 @@ export interface DealPack {
   scenarios?: Scenario[];
   arcs?: Arc[];
   seatDeals?: SeatDeal[];
+  accounts?: Account[];
   /** What buyers say in any deal's room (curriculum/room_lines.json): fetched with the first deal opened. */
   roomLines?: Partial<RoomRules>;
 }
 
 const byId = <T extends { id: string }>(list: readonly unknown[]): Record<string, T> => Object.fromEntries((list as T[]).map((item) => [item.id, item]));
 
-/** Which deal files are in: `room_lines`, `scenarios/<id>`, `arcs/<id>`, `seat_deals/<id>`. */
+/** Which deal files are in: `room_lines`, `scenarios/<id>`, `arcs/<id>`, `seat_deals/<id>`, `accounts`. */
 const loaded = new Set<string>();
 
 function browserCurriculum(): Curriculum {
@@ -91,9 +96,11 @@ function browserCurriculum(): Curriculum {
     families: ordered,
     skills: ordered.flatMap((family) => family.skills),
     // Cards until the deal is opened: a picker reads the account, the veto and the size, never a line.
-    scenarios: byId<Scenario>(dealIndex.scenarios),
+    scenarios: byId<Scenario>(dealIndex.scenarios.map((card) => ({ ...card, cluster_id: card.id.split('__')[0], vertical_id: card.id.split('__')[1] }))),
     arcs: byId<Arc>(dealIndex.arcs),
     seatDeals: byId<SeatDeal>(dealIndex.seat_deals),
+    accountNames: Object.fromEntries(dealIndex.scenarios.map((card) => [card.id, (card as { accounts?: Record<string, string> }).accounts ?? {}])),
+    accounts: {},
     interrupts: {},
     diagnostic: diagnostic as Diagnostic,
     room: room as unknown as RoomRules,
@@ -118,18 +125,21 @@ export function registerDeal(pack: DealPack): void {
     scenarios: { ...now.scenarios, ...byId<Scenario>(pack.scenarios ?? []) },
     arcs: { ...now.arcs, ...byId<Arc>(pack.arcs ?? []) },
     seatDeals: { ...now.seatDeals, ...byId<SeatDeal>(pack.seatDeals ?? []) },
+    accounts: { ...now.accounts, ...byId<Account>(pack.accounts ?? []) },
     interrupts: { ...now.interrupts, ...Object.fromEntries([...(pack.scenarios ?? []).map((item) => [item.id, item.interrupts] as const), ...(pack.arcs ?? []).map((item) => [arcInterrupts(item), item.interrupts] as const)].filter((entry): entry is readonly [string, Interrupts] => entry[1] !== undefined)) }
   };
   if (pack.roomLines) loaded.add('room_lines');
   for (const item of pack.scenarios ?? []) loaded.add(`scenarios/${item.id}`);
   for (const item of pack.arcs ?? []) loaded.add(`arcs/${item.id}`);
   for (const item of pack.seatDeals ?? []) loaded.add(`seat_deals/${item.id}`);
+  if (pack.accounts) loaded.add('accounts');
 }
 
 /** Node reads everything at once (`./full.ts`). */
 export function registerCurriculum(full: Curriculum): void {
   cached = full;
   loaded.add('room_lines');
+  loaded.add('accounts');
   for (const file of allDealFiles(full)) loaded.add(file);
 }
 
@@ -153,7 +163,7 @@ export function missingDealFiles(deal: { clusterId: ClusterId; verticalId: Verti
   const scenario = scenarioFor(curriculum, deal.clusterId, deal.verticalId, deal.seatId);
   const arc = arcFor(curriculum, deal.clusterId, deal.verticalId, deal.seatId);
   const seat = seatDealFor(curriculum, deal.clusterId, deal.verticalId, deal.seatId);
-  return ['room_lines', `scenarios/${scenario.id}`, ...(arc ? [`arcs/${arc.id}`] : []), ...(seat ? [`seat_deals/${seat.id}`] : [])].filter((file) => !loaded.has(file));
+  return ['room_lines', 'accounts', `scenarios/${scenario.id}`, ...(arc ? [`arcs/${arc.id}`] : []), ...(seat ? [`seat_deals/${seat.id}`] : [])].filter((file) => !loaded.has(file));
 }
 
 export function signalDefinitions(curriculum: Curriculum): SignalDefinition[] {
@@ -215,6 +225,19 @@ export function seatArcPlays(plays: PlaysFile | null, scenarioId: string, pathId
   return (plays?.seats[seatId ?? '']?.plays ?? []).some((play) => scenarioId === `${pathId}__${play}`);
 }
 
+/** An account's id is its name: "Itaú Unibanco" is itau_unibanco. */
+export function accountId(name: string): string {
+  return name.normalize('NFD').replace(/[\u0300-\u036f']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+}
+
+function registeredName(curriculum: Curriculum, scenarioId: string, seatId?: string): string | undefined {
+  const names = curriculum.accountNames[scenarioId];
+  return names?.[seatId ?? 'any'] ?? names?.any;
+}
+
+/** Said wherever an account is played: which part is public and which part is not. */
+export const SIMULATED = 'Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.';
+
 /** The account a path plays: a company's own arc carries its own name, intel and veto, else the layer scenario's. */
 export function dealAccount(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string) {
   const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
@@ -222,14 +245,20 @@ export function dealAccount(curriculum: Curriculum, clusterId: ClusterId, vertic
   // An arc is its own account, a company's or not: its people, its veto and its position, never the scenario's underneath.
   const own = arc;
   const vetoMember = own?.account.veto ? own.pillars.flatMap((pillar) => pillar.cast).find((member) => member.id === own.account.veto) : undefined;
+  const name = own?.account.name ?? registeredName(curriculum, scenario.id, seatId) ?? null;
+  const record = name ? curriculum.accounts[accountId(name)] : undefined;
+  const deals = record?.deals.filter((deal) => deal.scenario === scenario.id) ?? [];
+  const played = deals.find((deal) => seatId && deal.seats?.includes(seatId)) ?? deals.find((deal) => !deal.seats);
   return {
-    name: own?.account.name ?? null,
+    name,
     summary: own?.account.summary ?? null,
     badge: own?.account.badge ?? null,
-    disclosure: own?.account.disclosure ?? null,
+    disclosure: own?.account.disclosure ?? (name ? SIMULATED : null),
+    /** The company's public record: cited, dated facts. Empty until the deal is loaded, or where a case file carries them. */
+    facts: record?.facts ?? [],
     intel: own?.account.intel ?? null,
     value: own?.account.value ?? null,
-    situation: own?.account.situation ?? null,
+    situation: own?.account.situation ?? played?.premise ?? null,
     signing: own?.account.signing ?? null,
     veto: vetoMember ? { name: vetoMember.name, role: vetoMember.role } : { name: null, role: scenario.deal.veto_holder.role },
     scenario

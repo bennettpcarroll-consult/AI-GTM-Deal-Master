@@ -5,8 +5,8 @@
   "seat": "mistral",
   "account": {
     "signing": {"limit_k": 500, "co_signer": "CFO", "volume_holder": "Grace Liu, Director, ICT Finance", "volume": "12,000 reviews a month", "year_one_share_pct": 40, "growth_pct": 10},
-    "name": "Federal agency",
-    "summary": "A federal service-delivery agency: GovAI and GovAI Chat for every officer, its own GPUs coming online, and review summaries stuck in pilot.",
+    "name": "Services Australia",
+    "summary": "GovAI Chat is for every APS officer. In this simulation, Services Australia has its own GPUs coming online and review summaries stuck in pilot.",
     "intel": [
       "GovAI runs an onshore instance of OpenAI's GPT models for the APS",
       "Every in-scope AI use case needs an accountable owner and an impact assessment",
@@ -16,7 +16,7 @@
     "veto": "owen",
     "veto_reason": "Every model change lands on their desk as a fresh impact assessment.",
     "badge": "Federal case",
-    "disclosure": "Simulation. Public facts are cited; the agency, its people, internal numbers and dialogue are invented.",
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
     "value": {
       "amount": "About A$0.8M a year",
       "basis": "Simulated: about $5 a review at full volume, licence plus the agency's own GPUs."

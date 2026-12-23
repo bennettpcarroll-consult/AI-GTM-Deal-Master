@@ -6,7 +6,8 @@ import { checked } from './curriculum/checked';
 /**
  * The region pack (Round 13, T7: Benney 2026-12-14, "systematically across all of the verticals"). Each industry's own
  * rules in the region the deal is sold in, named, dated and sourced. Australia ships first; the region field lets a US
- * or EU pack join without touching the industries.
+ * or EU pack join without touching the industries. Each rule was read at its source on the checked date; a rule whose
+ * primary page refused a fetch cites the published summary that was read.
  */
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 

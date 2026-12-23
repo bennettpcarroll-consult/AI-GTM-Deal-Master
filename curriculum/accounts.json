@@ -1,0 +1,2332 @@
+{
+  "id": "accounts",
+  "note": "The real company every deal is played on: its public record (cited, dated, re-checked) and, in each premise, the simulated setup in its name.",
+  "accounts": [
+    {
+      "id": "aig",
+      "name": "AIG",
+      "facts": [
+        {
+          "text": "AIG cut underwriting submission review time by more than 90% with Claude.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/aig-case-study"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "AIG serves clients in 200+ countries and jurisdictions.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/aig-case-study"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__insurance",
+          "premise": "In this simulation, AIG wants a frontier model to summarize broker submissions, from schedules of values to loss runs, before underwriters quote. Submissions run to hundreds of pages, so the deal turns on extraction accuracy, long-document cost and which model version underwriters can rely on."
+        }
+      ]
+    },
+    {
+      "id": "allianz_uk",
+      "name": "Allianz UK",
+      "facts": [
+        {
+          "text": "Allianz UK personal lines cut data refresh from four hours to minutes.",
+          "date": "2026-01-28",
+          "source": {
+            "name": "Databricks",
+            "url": "https://www.databricks.com/customers/allianz-uk-personal-lines"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It saves £80,000 a month on Databricks.",
+          "date": "2026-01-28",
+          "source": {
+            "name": "Databricks",
+            "url": "https://www.databricks.com/customers/allianz-uk-personal-lines"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__insurance",
+          "seats": [
+            "databricks"
+          ],
+          "premise": "In this simulation, Allianz UK wants claims handlers and coverage counsel to search thirty years of policy forms and endorsements during coverage disputes. The wordings sit in a legacy policy system and a document archive, so the deal turns on finding the exact wording in force on the date of loss."
+        }
+      ]
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian",
+      "facts": [
+        {
+          "text": "Atlassian employees built close to 14,000 agents; about a third were used in the past month.",
+          "date": "2026-02-19",
+          "source": {
+            "name": "diginomica",
+            "url": "https://diginomica.com/julia-child-method-how-atlassian-taught-14000-non-developers-build-ai-agents"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Atlassian serves 350,000+ customers.",
+          "date": "2026-11-05",
+          "source": {
+            "name": "Atlassian",
+            "url": "https://www.atlassian.com/blog/company-news/shareholder-letter-q1fy27"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Atlassian shares customer data through Databricks Delta Sharing.",
+          "date": "2025-05-05",
+          "source": {
+            "name": "Databricks",
+            "url": "https://www.databricks.com/blog/atlassian-databricks-unlocking-data-insights-delta-sharing"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__software_tech__agent_integration",
+          "premise": "In this simulation, Atlassian has thirty internal agents that touch customer systems: a sales agent inside its CRM, a support agent from its helpdesk vendor, a finance agent its own team built, and a dozen more each team bought on a card. Each connects straight into the CRM, billing and the ERP with its own service account, and IT found four last quarter it had never approved. An agent integration layer would register every internal agent and connect it through governed APIs, if no agent touches customer contracts or billing outside what its owner approved."
+        },
+        {
+          "scenario": "data_context__software_tech__governed_data_ai",
+          "seats": [
+            "databricks"
+          ],
+          "premise": "In this simulation, Atlassian's customer success, finance and product teams wait on a twelve-person data team for every question on usage, renewals and churn, and each answer takes days. AI that answers in plain English on the governed warehouse would clear that queue, if every answer respects tenant-level access and matches finance's definition of revenue."
+        }
+      ]
+    },
+    {
+      "id": "axa",
+      "name": "AXA",
+      "facts": [
+        {
+          "text": "AXA builds its Secure GPT on Mistral models.",
+          "date": "2026-12",
+          "source": {
+            "name": "Mistral AI",
+            "url": "https://mistral.ai/customers/axa/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "AXA's Global AI Hub is live in five entities.",
+          "date": "2026-09-08",
+          "source": {
+            "name": "Insurance Business",
+            "url": "https://insurancebusinessmag.com/asia/news/technology/axa-scales-governed-ai-infrastructure-across-global-operations-589000.aspx"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__insurance",
+          "seats": [
+            "mistral"
+          ],
+          "premise": "In this simulation, AXA wants a frontier model to summarize broker submissions, from schedules of values to loss runs, before underwriters quote. Submissions run to hundreds of pages, so the deal turns on extraction accuracy, long-document cost and which model version underwriters can rely on."
+        }
+      ]
+    },
+    {
+      "id": "banner_health",
+      "name": "Banner Health",
+      "facts": [
+        {
+          "text": "Banner Health runs 33 acute-care hospitals and 400 clinics, with 55,000+ employees.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/banner-health"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its health plan covers 1.2 million members.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/banner-health"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "85% of BannerWise users report time savings.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/banner-health"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__healthcare",
+          "premise": "In this simulation, Banner Health runs its own prior authorization agents that read the chart, pick the payer rule and submit requests. Engineers can see what was sent but not why, and volume spikes every January when payer rules reset."
+        },
+        {
+          "scenario": "vertical_agents__healthcare",
+          "premise": "In this simulation, Banner Health pays a scribe service by the hour so physicians can chart during visits. An ambient documentation agent priced per documented encounter would draft the note from the visit recording, if every statement in the note can be traced to what was said."
+        },
+        {
+          "scenario": "vertical_agents__healthcare__customer_agents",
+          "seats": [
+            "sierra"
+          ],
+          "premise": "In this simulation, Banner Health answers 40,000 member calls a day for appointments, prescription renewals and test results, and a third of callers hang up before reaching anyone. A customer agent would book, move and confirm appointments by phone and chat, if it never gives medical advice and sends anyone reporting urgent symptoms straight to a nurse."
+        }
+      ]
+    },
+    {
+      "id": "bbva",
+      "name": "BBVA",
+      "facts": [
+        {
+          "text": "BBVA is rolling out ChatGPT Enterprise to all 120,000 employees in 25 countries.",
+          "date": "2025-12-12",
+          "source": {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/bbva-collaboration-expansion/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "BBVA chose AWS for data and put 1,000+ data scientists on SageMaker.",
+          "date": "2023-06-15",
+          "source": {
+            "name": "Amazon",
+            "url": "https://press.aboutamazon.com/2023/6/bbva-selects-aws-to-accelerate-its-data-driven-transformation"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__banking_fsi__managed_ai",
+          "seats": [
+            "aws"
+          ],
+          "premise": "In this simulation, BBVA signed a five-year cloud commit two years ago and has drawn less than half of it. Its branch and service staff answer 40,000 product and policy questions a month by searching a dozen intranets. A managed AI platform on the same cloud would run an assistant for staff, drawn against the commit, if model risk validates every model version and no data leaves the EU region."
+        },
+        {
+          "scenario": "foundation_models__banking_fsi",
+          "premise": "In this simulation, BBVA wants a frontier model to draft commercial credit memos from borrower financials. Model risk must validate the exact model version, so every provider is judged on accuracy with figures, version stability and cost per memo."
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "facts": [
+        {
+          "text": "More than 100,000 enterprises use Box.",
+          "date": "2026-06-12",
+          "source": {
+            "name": "LangChain",
+            "url": "https://www.langchain.com/blog/building-box-ai-how-an-enterprise-content-platform-went-ai-native-with-deep-agents"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Box gained 3x iteration speed building its agent on Deep Agents.",
+          "date": "2026-06-12",
+          "source": {
+            "name": "LangChain",
+            "url": "https://www.langchain.com/blog/building-box-ai-how-an-enterprise-content-platform-went-ai-native-with-deep-agents"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__software_tech",
+          "premise": "In this simulation, Box runs AI agents in its product and tests every new model release on them, which spikes agent runs. Engineers can see that runs happened but not why answers got worse, and staff engineers believe they could build tracing on open-source tools."
+        }
+      ]
+    },
+    {
+      "id": "bunnings",
+      "name": "Bunnings",
+      "facts": [
+        {
+          "text": "Bunnings' Buddy shopping assistant, built on Gemini, more than doubled online conversion.",
+          "date": "2026-11",
+          "source": {
+            "name": "Google Cloud",
+            "url": "https://cloud.google.com/customers/bunnings"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Buddy launched in six weeks and is expanding to New Zealand.",
+          "date": "2026-11",
+          "source": {
+            "name": "Google Cloud",
+            "url": "https://cloud.google.com/customers/bunnings"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__consumer_brands",
+          "premise": "In this simulation, Bunnings' shopping assistant agents answer product questions, build baskets and apply promotions on its site and app. Engineers can see the conversations but not why an agent quoted a price or picked a product, and runs spike on every promotion day."
+        }
+      ]
+    },
+    {
+      "id": "bupa",
+      "name": "Bupa",
+      "facts": [
+        {
+          "text": "A court ordered Bupa to pay $35M for misleading members about benefits on partly covered claims.",
+          "date": "2025-12-11",
+          "source": {
+            "name": "ACCC",
+            "url": "https://www.accc.gov.au/media-release/bupa-ordered-to-pay-35-million-for-unconscionable-conduct-and-making-misleading-representations-about-members-health-insurance-entitlements"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Bupa has remediated more than 4,100 claims, paying back over $14.3M.",
+          "date": "2025-12-11",
+          "source": {
+            "name": "ACCC",
+            "url": "https://www.accc.gov.au/media-release/bupa-ordered-to-pay-35-million-for-unconscionable-conduct-and-making-misleading-representations-about-members-health-insurance-entitlements"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__insurance__customer_agents",
+          "premise": "In this simulation, Bupa's authorisation line takes 9,000 calls a day from members and clinics asking whether a test or procedure is covered, and members wait two days for routine answers. A customer agent would answer and approve routine authorisations against the plan's written rules, if it never denies a request and sends anything outside the rules to a nurse reviewer."
+        }
+      ]
+    },
+    {
+      "id": "defence_casg",
+      "name": "Defence CASG",
+      "facts": [
+        {
+          "text": "Defence is folding its Capability Acquisition and Sustainment Group into a new Defence Delivery Agency.",
+          "date": "2026-07-02",
+          "source": {
+            "name": "Minister for Defence",
+            "url": "https://www.minister.defence.gov.au/media-releases/2026-07-02/rebuilding-defence-capability-keep-australians-safe"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "The Defence Delivery Agency is due on 1 July 2027.",
+          "date": "2026-07-02",
+          "source": {
+            "name": "Minister for Defence",
+            "url": "https://www.minister.defence.gov.au/media-releases/2026-07-02/rebuilding-defence-capability-keep-australians-safe"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__defence",
+          "premise": "In this simulation, the Capability Acquisition and Sustainment Group wants a model on its own air-gapped network to draft defect reports from maintenance manuals that an engineer signs."
+        }
+      ]
+    },
+    {
+      "id": "carvana",
+      "name": "Carvana",
+      "facts": [
+        {
+          "text": "Carvana grew from 19 to 70+ Harvey users and cut drafting time 80%.",
+          "date": "2026-12",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/carvana"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Carvana turned 26 templates into playbooks.",
+          "date": "2026-12",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/carvana"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__consumer_brands__legal_ai",
+          "premise": "In this simulation, Carvana's legal team, 45 lawyers and contract managers, drafts every supplier, marketing and influencer agreement by hand from old templates, and business teams wait two weeks for a first draft. A legal AI platform would draft from the team's own playbooks in minutes, if every clause traces back to an approved position and shopper data in any agreement stays in the company's tenant."
+        }
+      ]
+    },
+    {
+      "id": "clayton_utz",
+      "name": "Clayton Utz",
+      "facts": [
+        {
+          "text": "Clayton Utz has 170+ partners and 1,700+ people in six offices.",
+          "date": "2026-10-29",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/clayton-utz"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It built a five-stage due diligence agent.",
+          "date": "2026-10-29",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/clayton-utz"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__law_firms",
+          "premise": "In this simulation, Clayton Utz runs diligence on thousands of contracts per M&A deal and pays a review provider per document. A contract review agent would replace that, if partners trust its findings enough to sign the diligence report."
+        }
+      ]
+    },
+    {
+      "id": "clifford_chance",
+      "name": "Clifford Chance",
+      "facts": [
+        {
+          "text": "Clifford Chance built its own assistant on Azure OpenAI.",
+          "date": "2024-02-28",
+          "source": {
+            "name": "Clifford Chance",
+            "url": "https://www.cliffordchance.com/news/news/2024/02/clifford-chance-generative-ai-microsoft.html"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "1,800+ of its people trialled Microsoft and Azure OpenAI tools before the firmwide roll-out.",
+          "date": "2024-02-28",
+          "source": {
+            "name": "Clifford Chance",
+            "url": "https://www.cliffordchance.com/news/news/2024/02/clifford-chance-generative-ai-microsoft.html"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__law_firms__managed_ai",
+          "seats": [
+            "azure"
+          ],
+          "premise": "In this simulation, Clifford Chance, with 2,500 lawyers in scope, signed a cloud commit for its document system move, and a quarter of it is still undrawn. Partners want an AI assistant for firm knowledge and first drafts, and the firm wants to build its own rather than buy seats. A managed AI platform on the same cloud would run the models inside the firm's tenant, drawn against the commit, if ethical walls carry into every answer and client data never leaves the tenant."
+        }
+      ]
+    },
+    {
+      "id": "comarch",
+      "name": "Comarch",
+      "facts": [
+        {
+          "text": "Comarch is using Devin to rebuild its 20-year-old ERP XL system in 18 months.",
+          "date": "2026-11-16",
+          "source": {
+            "name": "TNW",
+            "url": "https://thenextweb.com/news/cognition-mckinsey-alliance-devin-ai-software-engineering"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Comarch employs about 5,000 professionals.",
+          "date": "2026-12",
+          "source": {
+            "name": "Comarch",
+            "url": "https://www.comarch.com/company/comarch-at-a-glance/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__software_tech",
+          "premise": "In this simulation, Comarch pays a contractor for framework and database migrations, and its staff engineers review every change. Coding agents priced per ticket would take on migrations and bug fixes, if their changes pass the same tests and code-owner review as an engineer's."
+        }
+      ]
+    },
+    {
+      "id": "commerzbank",
+      "name": "Commerzbank",
+      "facts": [
+        {
+          "text": "Commerzbank's Ava handles 30,000+ conversations a month and resolves about 75% itself.",
+          "date": "2025-11-18",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/25676-commerzbank-ag-azure-ai-foundry-agent-service"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its chatbot handled 2 million+ chats, resolving 70% of inquiries.",
+          "date": "2026-04-22",
+          "source": {
+            "name": "Google",
+            "url": "https://blog.google/products/google-cloud/gen-ai-business-use-cases/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__banking_fsi__managed_ai",
+          "premise": "In this simulation, Commerzbank signed a five-year cloud commit two years ago and has drawn less than half of it. Its branch and service staff answer 40,000 product and policy questions a month by searching a dozen intranets. A managed AI platform on the same cloud would run an assistant for staff, drawn against the commit, if model risk validates every model version and no data leaves the EU region."
+        }
+      ]
+    },
+    {
+      "id": "commonwealth_bank",
+      "name": "Commonwealth Bank",
+      "facts": [
+        {
+          "text": "CBA rolled out ChatGPT Enterprise to more than 50,000 employees.",
+          "date": "2025-12-09",
+          "source": {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/commonwealth-bank-of-australia"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "CBA expanded its partnership with Anthropic and invested in the company.",
+          "date": "2025-03-14",
+          "source": {
+            "name": "CommBank",
+            "url": "https://commbank.com.au/articles/newsroom/2025/03/anthropic.html"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__banking_fsi",
+          "seats": [
+            "anthropic"
+          ],
+          "premise": "In this simulation, CBA wants a frontier model to draft commercial credit memos from borrower financials. Model risk must validate the exact model version, so every provider is judged on accuracy with figures, version stability and cost per memo."
+        }
+      ]
+    },
+    {
+      "id": "crosby",
+      "name": "Crosby",
+      "facts": [
+        {
+          "text": "About 12 Crosby engineers support 50+ attorneys.",
+          "date": "2026-11",
+          "source": {
+            "name": "Cognition",
+            "url": "https://devin.ai/customers/crosby"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Crosby kept on-call at one engineer as its legal staff grew fivefold.",
+          "date": "2026-11",
+          "source": {
+            "name": "Cognition",
+            "url": "https://devin.ai/customers/crosby"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__law_firms__coding_agents",
+          "premise": "In this simulation, Crosby runs on its own software: intake, drafting tools and the client portal. Its legal staff grew fivefold in two years while its engineering team stayed at twelve, and lawyers wait months for the tools they ask for. Coding agents would build and maintain that software, if no client document ever reaches an agent and the firm's engineers review every change."
+        }
+      ]
+    },
+    {
+      "id": "cvs_health",
+      "name": "CVS Health",
+      "facts": [
+        {
+          "text": "CVS Health took Harvey from a pilot across Corporate Affairs.",
+          "date": "2026-10-21",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/blog/cvs-health-deploys-harvey-across-its-corporate-affairs-functions"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "CVS Health cut ad hoc forecast turnaround with Databricks Genie.",
+          "date": "2026-11-03",
+          "source": {
+            "name": "Databricks",
+            "url": "https://www.databricks.com/customers/cvs-health/genie"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__healthcare__legal_ai",
+          "premise": "In this simulation, CVS Health's legal team, 120 lawyers and policy staff, answers rule questions for its pharmacies, clinics and corporate affairs. Each new state rule means a fifty-state survey that outside firms take three weeks to run. A legal AI platform would draft cited surveys in hours, if patient information in legal files stays in the company's tenant and every answer cites the rule text."
+        }
+      ]
+    },
+    {
+      "id": "danone",
+      "name": "Danone",
+      "facts": [
+        {
+          "text": "2025 sales were €27.3B, up 4.5% like-for-like.",
+          "date": "2026-02-20",
+          "source": {
+            "name": "Danone via Nasdaq",
+            "url": "https://www.nasdaq.com/press-release/danone-2025-another-year-strong-delivery-2026-02-20"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Danone speeds decisions by up to 30% with Databricks.",
+          "date": "2025-07-09",
+          "source": {
+            "name": "Databricks",
+            "url": "https://databricks.com/blog/data-intelligence-action-100-data-and-ai-use-cases-databricks-customers"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__consumer_brands",
+          "seats": [
+            "databricks"
+          ],
+          "premise": "In this simulation, Danone wants planners to forecast demand by item and store from retailer sales feeds, its own shipments and the promotions calendar. Retailer feeds land late and in different formats, and the summer inventory buy rides on the forecast."
+        }
+      ]
+    },
+    {
+      "id": "deutsche_bank",
+      "name": "Deutsche Bank",
+      "facts": [
+        {
+          "text": "Deutsche Bank is helping shape Google Cloud's AI for financial services.",
+          "date": "2026-08-25",
+          "source": {
+            "name": "Deutsche Bank",
+            "url": "https://www.db.com/news/detail/20260825-deutsche-bank-helps-shape-google-cloud-s-new-ai-solution-for-financial-services?language_id=1"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its DB Lumina research tool turns hours or days of work into minutes.",
+          "date": "2026-04-22",
+          "source": {
+            "name": "Google",
+            "url": "https://cloud.google.com/transform/101-real-world-generative-AI-use-cases-from-industry-leaders"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__banking_fsi",
+          "seats": [
+            "google"
+          ],
+          "premise": "In this simulation, Deutsche Bank wants a frontier model to draft commercial credit memos from borrower financials. Model risk must validate the exact model version, so every provider is judged on accuracy with figures, version stability and cost per memo."
+        }
+      ]
+    },
+    {
+      "id": "docusign",
+      "name": "Docusign",
+      "facts": [
+        {
+          "text": "Docusign serves 1.9 million+ customers in 180 countries.",
+          "date": "2026-09-15",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/27299-docusign-microsoft-foundry"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It cut AI processing costs 90% on Microsoft Foundry.",
+          "date": "2026-09-15",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/27299-docusign-microsoft-foundry"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__software_tech__managed_ai",
+          "seats": [
+            "azure"
+          ],
+          "premise": "In this simulation, Docusign wants AI summaries and answers inside its product, starting with 9,000 business customers, and its gross margin target leaves little room for AI costs. It has a cloud commit with a quarter still undrawn. A managed AI platform on the same cloud would serve the features, drawn against the commit, if customer data stays in each customer's contracted region and cost per active account keeps gross margin on target."
+        }
+      ]
+    },
+    {
+      "id": "drata",
+      "name": "Drata",
+      "facts": [
+        {
+          "text": "Drata serves 8,000+ customers in 80+ countries.",
+          "date": "2026-02-10",
+          "source": {
+            "name": "Drata",
+            "url": "https://drata.com/blog/five-year-anniversary"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Customer onboarding fell from weeks to minutes on Snowflake Cortex.",
+          "date": "2025-02-05",
+          "source": {
+            "name": "Snowflake",
+            "url": "https://www.snowflake.com/en/blog/genai-in-action-cortex-ai-customer-use-cases"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__software_tech__governed_data_ai",
+          "premise": "In this simulation, Drata's customer success, finance and product teams wait on a twelve-person data team for every question on usage, renewals and churn, and each answer takes days. AI that answers in plain English on the governed warehouse would clear that queue, if every answer respects tenant-level access and matches finance's definition of revenue."
+        }
+      ]
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "facts": [
+        {
+          "text": "Dropbox gates every AI merge on 150 smoke tests, from a suite of 10,000+.",
+          "date": "2026-11",
+          "source": {
+            "name": "Braintrust",
+            "url": "https://braintrust.dev/customers/dropbox"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Dropbox has 700M+ registered users.",
+          "date": "2026-11",
+          "source": {
+            "name": "Braintrust",
+            "url": "https://braintrust.dev/customers/dropbox"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__software_tech",
+          "seats": [
+            "braintrust"
+          ],
+          "premise": "In this simulation, Dropbox runs AI agents in its product and tests every new model release on them, which spikes agent runs. Engineers can see that runs happened but not why answers got worse, and staff engineers believe they could build tracing on open-source tools."
+        }
+      ]
+    },
+    {
+      "id": "evinova",
+      "name": "Evinova",
+      "facts": [
+        {
+          "text": "Evinova writes GxP documentation eight times faster with Devin.",
+          "date": "2026-11",
+          "source": {
+            "name": "Cognition",
+            "url": "https://devin.ai/customers/evinova"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "More than 60% of its tickets go through Devin.",
+          "date": "2026-11",
+          "source": {
+            "name": "Cognition",
+            "url": "https://devin.ai/customers/evinova"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__healthcare__coding_agents",
+          "premise": "In this simulation, Evinova, AstraZeneca's digital health unit, builds the software that runs its clinical trials: patient apps, eConsent and trial data capture. Every change to a validated system needs GxP validation documents, and writing them now takes longer than the code. Coding agents in the company's own cloud would write the change, its tests and the validation evidence, if Quality Assurance approves every release."
+        }
+      ]
+    },
+    {
+      "id": "freshfields",
+      "name": "Freshfields",
+      "facts": [
+        {
+          "text": "Freshfields gave Claude to 5,700 employees across 33 offices.",
+          "date": "2026-04-23",
+          "source": {
+            "name": "Freshfields",
+            "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2026/04/freshfields-and-anthropic-team-up-to-co-build-ai-legal-workflows-deploying-claude-across-the-firm-globally"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "5,000+ of its professionals use AI tools built on Gemini.",
+          "date": "2026-04-15",
+          "source": {
+            "name": "Freshfields",
+            "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2026/04/freshfields-reports-google-cloud-collaboration-delivering-transformation-at-scale"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__law_firms__managed_ai",
+          "premise": "In this simulation, Freshfields, with 2,500 lawyers in scope, signed a cloud commit for its document system move, and a quarter of it is still undrawn. Partners want an AI assistant for firm knowledge and first drafts, and the firm wants to build its own rather than buy seats. A managed AI platform on the same cloud would run the models inside the firm's tenant, drawn against the commit, if ethical walls carry into every answer and client data never leaves the tenant."
+        },
+        {
+          "scenario": "foundation_models__law_firms",
+          "premise": "In this simulation, Freshfields wants a frontier model to produce first drafts of transactional agreements from its own precedent bank. Partners judge it on defined terms and cross-references that hold, client confidentiality in every prompt, and whether the cost fits fixed-fee deals."
+        }
+      ]
+    },
+    {
+      "id": "gap_inc",
+      "name": "Gap Inc.",
+      "facts": [
+        {
+          "text": "Fiscal 2025 net sales were $15.4B, 39% of them online.",
+          "date": "2026-03-05",
+          "source": {
+            "name": "Gap Inc.",
+            "url": "https://gapinc.com/en-us/articles/2026/03/gap-inc-reports-fourth-quarter-and-fiscal-2025-res"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Gap Inc. has nearly 3,500 stores in about 35 countries.",
+          "date": "2026-03-05",
+          "source": {
+            "name": "Gap Inc.",
+            "url": "https://gapinc.com/en-us/articles/2026/03/gap-inc-reports-fourth-quarter-and-fiscal-2025-res"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__consumer_brands",
+          "premise": "In this simulation, Gap Inc.'s contact center triples over the holidays, staffed by a BPO that bills temps by the hour. A customer service agent would answer questions and issue refunds, if refunds stay inside the returns policy."
+        }
+      ]
+    },
+    {
+      "id": "generali",
+      "name": "Generali",
+      "facts": [
+        {
+          "text": "Generali serves 71 million+ customers in 50+ countries.",
+          "date": "2026-11",
+          "source": {
+            "name": "AWS",
+            "url": "https://aws.amazon.com/solutions/case-studies/generali/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It grew from 5 to 50+ AI applications in three years.",
+          "date": "2026-11",
+          "source": {
+            "name": "AWS",
+            "url": "https://aws.amazon.com/solutions/case-studies/generali/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__insurance__managed_ai",
+          "seats": [
+            "aws"
+          ],
+          "premise": "In this simulation, Generali's commercial underwriters receive 6,000 broker submissions a month as emails and PDFs, and re-key each for half a day before they can quote. It has three years left on a cloud commit, a fifth of it undrawn. A managed AI platform on the same cloud would read and summarise submissions, drawn against the commit, if AI governance can show which model touched each quote and brokers' client data stays in the region."
+        }
+      ]
+    },
+    {
+      "id": "gilbert_tobin",
+      "name": "Gilbert + Tobin",
+      "facts": [
+        {
+          "text": "87% of the ChatGPT seats Gilbert + Tobin enabled are active.",
+          "date": "2026-09-01",
+          "source": {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/gilbert-tobin"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "The firm writes 400 to 500 pitches a year.",
+          "date": "2026-09-01",
+          "source": {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/gilbert-tobin"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__law_firms",
+          "seats": [
+            "openai"
+          ],
+          "premise": "In this simulation, Gilbert + Tobin wants a frontier model to produce first drafts of transactional agreements from its own precedent bank. Partners judge it on defined terms and cross-references that hold, client confidentiality in every prompt, and whether the cost fits fixed-fee deals."
+        }
+      ]
+    },
+    {
+      "id": "gnp_seguros",
+      "name": "GNP Seguros",
+      "facts": [
+        {
+          "text": "GNP is described as Mexico's largest insurer.",
+          "date": "2026-07-07",
+          "source": {
+            "name": "FinTech Global",
+            "url": "https://fintech.global/2026/07/07/gnp-seguros-expands-ai-partnership-with-palantir/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It is scaling Palantir for fraud, underwriting and claims.",
+          "date": "2026-07-07",
+          "source": {
+            "name": "FinTech Global",
+            "url": "https://fintech.global/2026/07/07/gnp-seguros-expands-ai-partnership-with-palantir/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__insurance__operational_ontology",
+          "premise": "In this simulation, GNP Seguros handles each hurricane season with spreadsheets: claims, adjusters, policies and weather feeds sit in separate systems, and managers assign adjusters by phone. A transformation programme produced reports but no change in how claims get routed. The insurer wants a live claims operation on its own data, where AI proposes routing and handlers decide, proven in a five-day bootcamp before an enterprise agreement."
+        }
+      ]
+    },
+    {
+      "id": "hippo",
+      "name": "Hippo",
+      "facts": [
+        {
+          "text": "Hippo deployed Devin across its engineering team.",
+          "date": "2026-06",
+          "source": {
+            "name": "Nasdaq",
+            "url": "https://www.nasdaq.com/press-release/hippo-deploys-devin-cognitions-ai-software-engineer-drive-faster-software-development"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Hippo cites the regulatory complexity of building insurance software for fifty states.",
+          "date": "2026-06",
+          "source": {
+            "name": "Nasdaq",
+            "url": "https://www.nasdaq.com/press-release/hippo-deploys-devin-cognitions-ai-software-engineer-drive-faster-software-development"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__insurance__coding_agents",
+          "premise": "In this simulation, Hippo must put new rates live in fourteen states after reinsurance costs jumped, and each state's filing means changing the rating engine and testing it against the filed rate tables. Its engineers take six weeks per state. Coding agents would build each state's rate change and its tests, if every change reproduces the filed rates exactly and the Chief Actuary signs off."
+        }
+      ]
+    },
+    {
+      "id": "hiscox",
+      "name": "Hiscox",
+      "facts": [
+        {
+          "text": "Hiscox built an AI underwriting model with Google Cloud, a first in the London market.",
+          "date": "2023-12-12",
+          "source": {
+            "name": "Insurance Journal",
+            "url": "https://www.insurancejournal.com/news/international/2023/12/12/751635.htm"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Complex-risk quoting fell from three days to minutes.",
+          "date": "2024-09-24",
+          "source": {
+            "name": "Google",
+            "url": "https://blog.google/products/google-cloud/gemini-at-work-ai-agents/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__insurance__managed_ai",
+          "premise": "In this simulation, Hiscox's commercial underwriters receive 6,000 broker submissions a month as emails and PDFs, and re-key each for half a day before they can quote. It has three years left on a cloud commit, a fifth of it undrawn. A managed AI platform on the same cloud would read and summarise submissions, drawn against the commit, if AI governance can show which model touched each quote and brokers' client data stays in the region."
+        },
+        {
+          "scenario": "foundation_models__insurance",
+          "seats": [
+            "google"
+          ],
+          "premise": "In this simulation, Hiscox wants a frontier model to summarize broker submissions, from schedules of values to loss runs, before underwriters quote. Submissions run to hundreds of pages, so the deal turns on extraction accuracy, long-document cost and which model version underwriters can rely on."
+        }
+      ]
+    },
+    {
+      "id": "hsbc",
+      "name": "HSBC",
+      "facts": [
+        {
+          "text": "HSBC brought Harvey into Global Legal.",
+          "date": "2026-01-20",
+          "source": {
+            "name": "HSBC",
+            "url": "https://www.hsbc.com/news-and-views/news/media-releases/2026/hsbc-announces-harvey-ai-for-their-legal-platform"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "HSBC operates in 57 countries and territories.",
+          "date": "2026-01-20",
+          "source": {
+            "name": "HSBC",
+            "url": "https://www.hsbc.com/news-and-views/news/media-releases/2026/hsbc-announces-harvey-ai-for-their-legal-platform"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__banking_fsi__legal_ai",
+          "premise": "In this simulation, HSBC's legal function, 1,400 lawyers in forty markets, drafts and negotiates thousands of ISDAs, supplier contracts and regulatory responses a year, and sends the overflow to outside counsel. A legal AI platform on every lawyer's desk would bring routine drafting and research back in-house, if every answer cites its source and no client data leaves the bank's controls."
+        }
+      ]
+    },
+    {
+      "id": "ing",
+      "name": "ING",
+      "facts": [
+        {
+          "text": "ING says AI could answer 70 to 80 of its 100 due-diligence questions.",
+          "date": "2025-07-01",
+          "source": {
+            "name": "Computer Weekly",
+            "url": "https://www.computerweekly.com/news/366626743/ING-Bank-transforming-operations-through-agentic-AI"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "ING planned agentic AI for mortgages from 2026.",
+          "date": "2025-07-01",
+          "source": {
+            "name": "Computer Weekly",
+            "url": "https://www.computerweekly.com/news/366626743/ING-Bank-transforming-operations-through-agentic-AI"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__banking_fsi",
+          "premise": "In this simulation, ING wants investigators to search KYC and AML case files across its warehouse, document store and case system in one place. The data already lives in an incumbent warehouse, so every new copy, index or egress bill gets challenged."
+        }
+      ]
+    },
+    {
+      "id": "instacart",
+      "name": "Instacart",
+      "facts": [
+        {
+          "text": "Instacart moved search from Elasticsearch to Postgres, with vectors in pgvector.",
+          "date": "2025-05-29",
+          "source": {
+            "name": "Instacart",
+            "url": "https://company.instacart.com/tech-innovation/how-instacart-built-a-modern-search-infrastructure-on-postgres"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Searches with no results fell 6% after the move.",
+          "date": "2025-05-29",
+          "source": {
+            "name": "Instacart",
+            "url": "https://company.instacart.com/tech-innovation/how-instacart-built-a-modern-search-infrastructure-on-postgres"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__consumer_brands__vector_retrieval",
+          "premise": "In this simulation, Instacart wants search that understands requests like a quick vegetarian dinner for four, across 400,000 recipes and products whose prices and stock change every night. Results must come back in under 100 milliseconds at the dinner-time peak, and shopper queries must never be stored outside the region."
+        }
+      ]
+    },
+    {
+      "id": "itau_unibanco",
+      "name": "Itaú Unibanco",
+      "facts": [
+        {
+          "text": "75%+ of Itaú's tech teams use Devin.",
+          "date": "2026-09-22",
+          "source": {
+            "name": "Cognition",
+            "url": "https://cognition.com/blog/devin-comes-to-sao-paulo"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Itaú moves .NET to Java six times faster and has documented 300,000+ repositories.",
+          "date": "2026-09-22",
+          "source": {
+            "name": "Cognition",
+            "url": "https://cognition.com/blog/devin-comes-to-sao-paulo"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__banking_fsi__coding_agents",
+          "premise": "In this simulation, Itaú pays a systems integrator to move its card platform off a legacy .NET monolith onto Java, and the rewrite is a year behind. Coding agents running inside the bank's own cloud would take the migration ticket by ticket, if every change clears the bank's tests, code-owner review and technology risk sign-off."
+        }
+      ]
+    },
+    {
+      "id": "kirkland_ellis",
+      "name": "Kirkland & Ellis",
+      "facts": [
+        {
+          "text": "Kirkland is putting about $500M into its own AI platform over three to four years.",
+          "date": "2026-05-28",
+          "source": {
+            "name": "City AM",
+            "url": "https://www.cityam.com/elite-law-firm-to-splash-370m-on-building-own-ai-tool/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It is building a fund formation platform on Palantir AIP.",
+          "date": "2026-06-04",
+          "source": {
+            "name": "Artificial Lawyer",
+            "url": "https://www.artificiallawyer.com/2026/06/04/kirkland-palantir-partner-for-pe-platform/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__law_firms__managed_ai",
+          "seats": [
+            "aws"
+          ],
+          "premise": "In this simulation, Kirkland, with 2,500 lawyers in scope, signed a cloud commit for its document system move, and a quarter of it is still undrawn. Partners want an AI assistant for firm knowledge and first drafts, and the firm wants to build its own rather than buy seats. A managed AI platform on the same cloud would run the models inside the firm's tenant, drawn against the commit, if ethical walls carry into every answer and client data never leaves the tenant."
+        }
+      ]
+    },
+    {
+      "id": "kraft_heinz",
+      "name": "Kraft Heinz",
+      "facts": [
+        {
+          "text": "Kraft Heinz replaced legacy systems with Snowflake to share data with retailers.",
+          "date": "2022-08-17",
+          "source": {
+            "name": "Snowflake",
+            "url": "https://snowflake.com/blog/kraft-heinz-fosters-collaboration-retail-partners"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Monthly forecast accuracy rose 8% and excess inventory fell 25% on o9.",
+          "date": "2025-03-24",
+          "source": {
+            "name": "o9 Solutions",
+            "url": "https://o9solutions.com/articles/kraft-heinzs-demand-forecast-accuracy"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__consumer_brands",
+          "premise": "In this simulation, Kraft Heinz wants planners to forecast demand by item and store from retailer sales feeds, its own shipments and the promotions calendar. Retailer feeds land late and in different formats, and the summer inventory buy rides on the forecast."
+        }
+      ]
+    },
+    {
+      "id": "lowes",
+      "name": "Lowe's",
+      "facts": [
+        {
+          "text": "Lowe's runs digital twins of all 1,750+ of its stores.",
+          "date": "2026-12",
+          "source": {
+            "name": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/case-studies/lowes/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Associates in 1,700+ stores use its OpenAI-built Mylow Companion.",
+          "date": "2025-11-05",
+          "source": {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/1-million-businesses-putting-ai-to-work/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__consumer_brands",
+          "premise": "In this simulation, Lowe's serves product recommendations on every page from GPUs in its cloud account, and Black Friday week triples the calls. It is weighing burst capacity against its cloud commit, and slow recommendations quietly fall back to bestsellers."
+        }
+      ]
+    },
+    {
+      "id": "maccabi",
+      "name": "Maccabi",
+      "facts": [
+        {
+          "text": "Maccabi's agent handles 45,000 calls a day.",
+          "date": "2026-11",
+          "source": {
+            "name": "Wonderful",
+            "url": "https://wonderful.ai/customers/maccabi"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It books 1,400 appointments a day.",
+          "date": "2026-11",
+          "source": {
+            "name": "Wonderful",
+            "url": "https://wonderful.ai/customers/maccabi"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__healthcare__customer_agents",
+          "premise": "In this simulation, Maccabi answers 40,000 member calls a day for appointments, prescription renewals and test results, and a third of callers hang up before reaching anyone. A customer agent would book, move and confirm appointments by phone and chat, if it never gives medical advice and sends anyone reporting urgent symptoms straight to a nurse."
+        }
+      ]
+    },
+    {
+      "id": "mass_general_brigham",
+      "name": "Mass General Brigham",
+      "facts": [
+        {
+          "text": "AI screening found 458 eligible trial patients; manual screening found 284.",
+          "date": "2025-02-17",
+          "source": {
+            "name": "Mass General Brigham",
+            "url": "https://news.massgeneralbrigham.org/en/ai-screening-for-clinical-trial-speeds-up-enrollment"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "35 patients enrolled through AI screening, against 19 through manual.",
+          "date": "2025-02-17",
+          "source": {
+            "name": "Mass General Brigham",
+            "url": "https://news.massgeneralbrigham.org/en/ai-screening-for-clinical-trial-speeds-up-enrollment"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__healthcare",
+          "premise": "In this simulation, Mass General Brigham wants research coordinators to match patients to clinical trials by searching their records, including pathology and imaging notes. Notes load into the research warehouse weekly, and searches spike each quarter when new oncology trials open."
+        }
+      ]
+    },
+    {
+      "id": "mercado_libre",
+      "name": "Mercado Libre",
+      "facts": [
+        {
+          "text": "Mercado Libre agents resolve about 99% of conversations without a person.",
+          "date": "2026-11",
+          "source": {
+            "name": "Wonderful",
+            "url": "https://wonderful.ai/customers/mercado-libre-and-wonderful-built-an-ai-native-operation"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its agents review 500,000+ code submissions with Claude.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/mercado-libre"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__consumer_brands",
+          "seats": [
+            "wonderful"
+          ],
+          "premise": "In this simulation, Mercado Libre's contact center triples over the holidays, staffed by a BPO that bills temps by the hour. A customer service agent would answer questions and issue refunds, if refunds stay inside the returns policy."
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "facts": [
+        {
+          "text": "MongoDB has 71,900+ customers; Q3 revenue rose 24% to $781.7M.",
+          "date": "2026-12-01",
+          "source": {
+            "name": "MongoDB via Finviz",
+            "url": "https://finviz.com/news/428783/mongodb-inc-announces-third-quarter-fiscal-2027-financial-results"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Factory names MongoDB as a customer.",
+          "date": "2025-09-25",
+          "source": {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2025/09/25/factory-unleashes-droids-software-agents-50m-fresh-funding/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__software_tech",
+          "seats": [
+            "factory"
+          ],
+          "premise": "In this simulation, MongoDB pays a contractor for framework and database migrations, and its staff engineers review every change. Coding agents priced per ticket would take on migrations and bug fixes, if their changes pass the same tests and code-owner review as an engineer's."
+        }
+      ]
+    },
+    {
+      "id": "national_australia_bank",
+      "name": "National Australia Bank",
+      "facts": [
+        {
+          "text": "6,000+ NAB developers have standardised on Cursor.",
+          "date": "2026-04-23",
+          "source": {
+            "name": "Cursor",
+            "url": "https://cursor.com/blog/nab"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "NAB moved 456 use cases onto Databricks.",
+          "date": "2025-07-09",
+          "source": {
+            "name": "Databricks",
+            "url": "https://databricks.com/blog/data-intelligence-action-100-data-and-ai-use-cases-databricks-customers"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Revenue rose 5.8% and Business & Private Banking lending rose 10.5% in FY26.",
+          "date": "2026-11-05",
+          "source": {
+            "name": "NAB",
+            "url": "https://www.nab.com.au/news/nab-updates/nab-announces-its-2026-full-year-results"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__banking_fsi",
+          "premise": "In this simulation, NAB has forty-one agent prototypes and three in production. Thirty-seven wait fourteen weeks each for model risk, and the examiners arrive in the third quarter."
+        },
+        {
+          "scenario": "agentic_harness__banking_fsi__agent_integration",
+          "premise": "In this simulation, NAB runs forty agents from three vendors, a CRM agent, a contact-centre agent and its own lending agent, each wired straight into core banking APIs. Nobody holds one list of which agent can call which API, and every new agent takes a quarter of integration work. An agent integration layer would register, govern and connect them all, if no agent reaches a core API outside the bank's own gateway."
+        },
+        {
+          "scenario": "vertical_agents__banking_fsi__coding_agents",
+          "seats": [
+            "factory"
+          ],
+          "premise": "In this simulation, NAB pays a systems integrator to move its card platform off a legacy .NET monolith onto Java, and the rewrite is a year behind. Coding agents running inside the bank's own cloud would take the migration ticket by ticket, if every change clears the bank's tests, code-owner review and technology risk sign-off."
+        }
+      ]
+    },
+    {
+      "id": "northwestern_medicine",
+      "name": "Northwestern Medicine",
+      "facts": [
+        {
+          "text": "Northwestern built its own generative AI for radiology and used it on nearly 24,000 reports.",
+          "date": "2025-06-05",
+          "source": {
+            "name": "Northwestern",
+            "url": "https://news.feinberg.northwestern.edu/2025/06/05/new-ai-transforms-radiology-with-speed-accuracy-never-seen-before"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Report efficiency rose 15.5% on average across an 11-hospital network.",
+          "date": "2025-06-05",
+          "source": {
+            "name": "Northwestern",
+            "url": "https://news.feinberg.northwestern.edu/2025/06/05/new-ai-transforms-radiology-with-speed-accuracy-never-seen-before"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__healthcare",
+          "premise": "In this simulation, Northwestern Medicine runs AI reads on CT and MRI studies next to its PACS, and volume peaks in the fourth quarter as patients use up deductibles. It is weighing burst GPUs in the cloud against more servers in its own data center, and stroke scans cannot wait."
+        }
+      ]
+    },
+    {
+      "id": "pagerduty",
+      "name": "PagerDuty",
+      "facts": [
+        {
+          "text": "PagerDuty made its Paige SRE agent generally available.",
+          "date": "2026-11-03",
+          "source": {
+            "name": "PagerDuty",
+            "url": "https://www.pagerduty.com/newsroom/pagerduty-2026-fall-launch/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "PagerDuty runs real-time online evals on its agents with Arize.",
+          "date": "2026-11",
+          "source": {
+            "name": "Arize",
+            "url": "https://arize.com/customers"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__software_tech",
+          "seats": [
+            "arize"
+          ],
+          "premise": "In this simulation, PagerDuty runs AI agents in its product and tests every new model release on them, which spikes agent runs. Engineers can see that runs happened but not why answers got worse, and staff engineers believe they could build tracing on open-source tools."
+        }
+      ]
+    },
+    {
+      "id": "qbe",
+      "name": "QBE",
+      "facts": [
+        {
+          "text": "QBE's cyber underwriting assistant cut submission review time 65%.",
+          "date": "2024-07-31",
+          "source": {
+            "name": "QBE",
+            "url": "https://www.qbe.com/newsroom/news/qbe-scales-gen-ai-solutions-across-operations"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its 1 January 2026 catastrophe cover attaches at $250M in the US and Australia.",
+          "date": "2026-02-20",
+          "source": {
+            "name": "Reinsurance News",
+            "url": "https://www.reinsurancene.ws/qbe-sees-strong-sustainable-outcome-at-jan-1-as-retentions-fall-again"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__insurance",
+          "premise": "In this simulation, QBE runs catastrophe models on an on-prem cluster that cannot finish every scenario before the January reinsurance renewals. It is weighing burst GPU capacity against its primary cloud commit, and the modeling vendor's license decides where the models may run."
+        }
+      ]
+    },
+    {
+      "id": "quinn_emanuel",
+      "name": "Quinn Emanuel",
+      "facts": [
+        {
+          "text": "Quinn Emanuel built its own litigation AI, Kerch Bench, with a Claude project for each case.",
+          "date": "2026-08-18",
+          "source": {
+            "name": "Law, disrupted",
+            "url": "https://law-disrupted.fm/?p=3057"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its Baby Kerch tool gives an early case assessment within 48 hours.",
+          "date": "2026-08-18",
+          "source": {
+            "name": "Law, disrupted",
+            "url": "https://law-disrupted.fm/?p=3057"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__law_firms",
+          "premise": "In this simulation, Quinn Emanuel's research agents pull case law and draft the memos behind its briefs. Engineers can see that an agent ran, but not which sources it opened, and runs climb sharply during trial preparation."
+        },
+        {
+          "scenario": "compute_infra__law_firms",
+          "premise": "In this simulation, Quinn Emanuel runs AI-assisted document review for discovery on its own servers, and a big case can land nine million documents in a month. It is weighing burst GPU capacity against its litigation support vendor's per-gigabyte pricing, and each client's guidelines limit where documents may go."
+        }
+      ]
+    },
+    {
+      "id": "royal_bank_of_canada",
+      "name": "Royal Bank of Canada",
+      "facts": [
+        {
+          "text": "RBC's Aiden assistant reached 8,000+ users within five months.",
+          "date": "2026-11",
+          "source": {
+            "name": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/case-studies/rbc-capital-markets/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "RBC targets C$700M to C$1B of enterprise value from AI.",
+          "date": "2026-11",
+          "source": {
+            "name": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/case-studies/rbc-capital-markets/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__banking_fsi",
+          "premise": "In this simulation, RBC runs model validation and stress-test backtests on an on-prem grid that overruns every March and idles the rest of the year. It is weighing reserved cloud GPUs against its existing primary cloud commit, and every critical workload needs a tested exit plan."
+        }
+      ]
+    },
+    {
+      "id": "rush_university_system_for_health",
+      "name": "Rush University System for Health",
+      "facts": [
+        {
+          "text": "Rush signed on to govern its agents with MuleSoft Agent Fabric.",
+          "date": "2025-09-25",
+          "source": {
+            "name": "Salesforce",
+            "url": "https://www.salesforce.com/news/stories/mulesoft-agent-fabric-announcement/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Routine patient calls fell 15% and 25% more patients use its digital tools.",
+          "date": "2026-01-30",
+          "source": {
+            "name": "PwC",
+            "url": "https://pwc.com/us/en/library/case-studies/rush-university-health-ai-patient-access.html"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__healthcare__agent_integration",
+          "premise": "In this simulation, Rush runs fifteen patient-facing agents: a scheduling agent from its EHR vendor, a messaging agent from its patient engagement vendor, and its own referral agent. Each reaches the EHR, scheduling and billing through its own interface, and patients calling the contact centre still wait while staff look things up. An agent integration layer would expose those systems once as governed APIs for every agent, if no agent sees more patient information than its task needs or writes to the clinical record."
+        }
+      ]
+    },
+    {
+      "id": "services_australia",
+      "name": "Services Australia",
+      "facts": [
+        {
+          "text": "Services Australia says it does not use AI to process claims; people make final decisions.",
+          "date": "2025-10-10",
+          "source": {
+            "name": "Services Australia",
+            "url": "https://www.servicesaustralia.gov.au/automation-and-artificial-intelligence-transparency-statement"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It handles 1.1 billion+ online interactions a year and published its first automation and AI strategy.",
+          "date": "2025-05-27",
+          "source": {
+            "name": "ACS Information Age",
+            "url": "https://ia.acs.org.au/article/2025/services-australia-releases-ai-and-automation-strategy.html"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__government",
+          "premise": "In this simulation, Services Australia wants a model it hosts itself to summarise PROTECTED review files and draft decision letters a delegate signs."
+        }
+      ]
+    },
+    {
+      "id": "shelter_insurance",
+      "name": "Shelter Insurance",
+      "facts": [
+        {
+          "text": "Shelter runs eight AI agents in production on Snowflake.",
+          "date": "2026-12",
+          "source": {
+            "name": "Snowflake",
+            "url": "https://www.snowflake.com/en/customers/all-customers/snapshot/shelter-mutual/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Shelter Mutual is based in Columbia, Missouri.",
+          "date": "2026-12",
+          "source": {
+            "name": "Snowflake",
+            "url": "https://www.snowflake.com/en/customers/all-customers/snapshot/shelter-mutual/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__insurance",
+          "premise": "In this simulation, Shelter wants claims handlers and coverage counsel to search thirty years of policy forms and endorsements during coverage disputes. The wordings sit in a legacy policy system and a document archive, so the deal turns on finding the exact wording in force on the date of loss."
+        }
+      ]
+    },
+    {
+      "id": "sofi",
+      "name": "SoFi",
+      "facts": [
+        {
+          "text": "SoFi has 13.7 million+ members.",
+          "date": "2026-02",
+          "source": {
+            "name": "Sierra",
+            "url": "https://sierra.ai/customers/sofi"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "SoFi's agent handles 50,000+ conversations a week and contains 61%.",
+          "date": "2026-02",
+          "source": {
+            "name": "Sierra",
+            "url": "https://sierra.ai/customers/sofi"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__banking_fsi__customer_agents",
+          "premise": "In this simulation, SoFi's contact centre takes 1.4 million calls a month on card blocks, balances and early missed payments, handled by an outsourced partner billed by the minute. A customer agent would resolve those calls in the bank's voice, if every collections call follows the conduct rules for vulnerable customers and nothing moves money without strong authentication."
+        }
+      ]
+    },
+    {
+      "id": "suse",
+      "name": "SUSE",
+      "facts": [
+        {
+          "text": "SUSE projects 50% less spend on outside counsel.",
+          "date": "2026-12",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/suse"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It took deal diligence in-house in a month and saved £80,000 on one deal.",
+          "date": "2026-12",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/suse"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__software_tech__legal_ai",
+          "premise": "In this simulation, SUSE's legal team, 60 lawyers, runs acquisitions, customer contracts and open source licence questions, and sends most acquisition diligence to outside firms. Legal is trialling two legal AI tools head to head for six weeks. A legal AI platform would bring first-pass diligence in-house, if deal documents stay in the company's own cloud region with access for its own staff only and every answer cites the source document."
+        }
+      ]
+    },
+    {
+      "id": "talanx",
+      "name": "Talanx",
+      "facts": [
+        {
+          "text": "Talanx cut DORA contract reviews from two hours to 15 minutes.",
+          "date": "2026-12",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/talanx"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Talanx has 28,000 employees and clients in 175 countries.",
+          "date": "2026-12",
+          "source": {
+            "name": "Harvey",
+            "url": "https://www.harvey.ai/customers/talanx"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__insurance__legal_ai",
+          "premise": "In this simulation, Talanx's legal department, 300 lawyers, must check every ICT supplier contract against DORA and pays external consultants to clear the backlog. A legal AI platform for the in-house team would review each contract against the group's DORA checklist in minutes, if every flagged gap links to the clause and no policyholder data leaves the EU."
+        }
+      ]
+    },
+    {
+      "id": "tampa_general_hospital",
+      "name": "Tampa General Hospital",
+      "facts": [
+        {
+          "text": "Tampa General cut patient placement time 83% with Palantir.",
+          "date": "2025-12-03",
+          "source": {
+            "name": "Tampa General",
+            "url": "https://www.tgh.org/news/tgh-press-releases/2025/december/tampa-general-hospital-and-palantir-technologies-honored-with-inno-award-for-partnership"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Tampa General has 1,354 licensed beds.",
+          "date": "2025-09",
+          "source": {
+            "name": "Tampa General",
+            "url": "https://tgh.org/news/tgh-fact-sheet"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It became a six-hospital system with TGH North.",
+          "date": "2023-12-01",
+          "source": {
+            "name": "Tampa General",
+            "url": "https://www.tgh.org/news/tgh-press-releases/2023/december/tgh-completes-acquisition-bravera-introduces-tgh-north"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__healthcare__operational_ontology",
+          "premise": "In this simulation, Tampa General runs bed management from a morning huddle and a whiteboard: admissions, discharges, staffing and transfers sit in separate systems. Emergency patients board in corridors for hours while beds sit empty waiting for discharge paperwork. The system wants a live capacity operation on its own data, where AI proposes bed and transfer moves and clinicians decide, proven in a five-day bootcamp before an enterprise agreement."
+        }
+      ]
+    },
+    {
+      "id": "td_bank_group",
+      "name": "TD Bank Group",
+      "facts": [
+        {
+          "text": "TD committed up to $25M over three years to Cohere.",
+          "date": "2026-09-22",
+          "source": {
+            "name": "Cision",
+            "url": "https://www.newswire.ca/news-releases/td-announces-25-million-strategic-relationship-with-cohere-to-support-ai-adoption-891167672.html"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "TD has $2.1T in assets and 28 million+ clients.",
+          "date": "2026-09-22",
+          "source": {
+            "name": "Cision",
+            "url": "https://www.newswire.ca/news-releases/td-announces-25-million-strategic-relationship-with-cohere-to-support-ai-adoption-891167672.html"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__banking_fsi",
+          "seats": [
+            "cohere"
+          ],
+          "premise": "In this simulation, TD wants a frontier model to draft commercial credit memos from borrower financials. Model risk must validate the exact model version, so every provider is judged on accuracy with figures, version stability and cost per memo."
+        }
+      ]
+    },
+    {
+      "id": "temple_webster",
+      "name": "Temple & Webster",
+      "facts": [
+        {
+          "text": "FY26 revenue rose 11% to A$665M.",
+          "date": "2026-08-19",
+          "source": {
+            "name": "Inside Retail",
+            "url": "https://insideretail.com.au/business/temple-webster-posts-record-sales-as-profit-lifts-202608"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "AI or technology handles about 80% of customer care interactions, partly or fully.",
+          "date": "2025-08-14",
+          "source": {
+            "name": "Inside Retail",
+            "url": "https://insideretail.com.au/business/how-ai-is-driving-temple-websters-growth-in-homewares-and-beyond-202508"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "It sells 200,000+ products from 500+ suppliers.",
+          "date": "2026-12",
+          "source": {
+            "name": "Money magazine",
+            "url": "https://www.moneymag.com.au/temple-and-webster-shares-buy-hold-or-sell"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__consumer_brands__managed_ai",
+          "premise": "In this simulation, Temple & Webster sells 200,000 products online, and a third of its product pages miss key attributes, so shoppers' filters and search skip them. Its cloud commit runs three more years and AI barely draws on it. A managed AI platform on the same cloud would fill attributes and write descriptions from supplier sheets, drawn against the commit, if every safety or materials claim matches the supplier's own certified data."
+        }
+      ]
+    },
+    {
+      "id": "travelers",
+      "name": "Travelers",
+      "facts": [
+        {
+          "text": "Travelers expanded Claude access to nearly 25,000 employees.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/travelers"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Travelers launched an agentic claim assistant built with OpenAI.",
+          "date": "2026-02-18",
+          "source": {
+            "name": "Travelers",
+            "url": "https://investor.travelers.com/newsroom/press-releases/news-details/2026/Travelers-Launches-Industry-Leading-Agentic-AI-Claim-Assistant-Developed-with-OpenAI/default.aspx"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__insurance",
+          "premise": "In this simulation, Travelers runs claims triage agents that read first notice of loss, set severity and route claims to adjusters. Its engineers can see that agents ran but not why they chose a route, and volume jumps tenfold after every catastrophe event."
+        },
+        {
+          "scenario": "agentic_harness__insurance__agent_integration",
+          "premise": "In this simulation, Travelers runs twenty-six agents: a first notice of loss agent from its claims platform vendor, a broker quoting agent from a startup, and its own underwriting assistant. Each reaches the policy admin and claims systems through its own custom integration, and a claims handler still rekeys what agents cannot reach. An agent integration layer would expose those systems once as governed APIs for every agent, if no agent reads policyholder data it was not approved for."
+        },
+        {
+          "scenario": "foundation_models__insurance",
+          "seats": [
+            "openai"
+          ],
+          "premise": "In this simulation, Travelers wants a frontier model to summarize broker submissions, from schedules of values to loss runs, before underwriters quote. Submissions run to hundreds of pages, so the deal turns on extraction accuracy, long-document cost and which model version underwriters can rely on."
+        },
+        {
+          "scenario": "vertical_agents__insurance",
+          "premise": "In this simulation, Travelers wants a claims agent to process claims documents end to end, from repair estimates to medical bills. The deal turns on adjuster trust, explainable denials and a cost per claim that holds when volume doubles after a storm."
+        }
+      ]
+    },
+    {
+      "id": "u_s_bank",
+      "name": "U.S. Bank",
+      "facts": [
+        {
+          "text": "U.S. Bank is moving hundreds of mission-critical applications to AWS.",
+          "date": "2026-05-07",
+          "source": {
+            "name": "Amazon",
+            "url": "https://press.aboutamazon.com/aws/2026/5/u-s-bank-expands-collaboration-with-aws-to-accelerate-progressive-technology-transformation-and-ai-driven-customer-experience-innovation"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "U.S. Bank serves 15 million clients with nearly 70,000 people.",
+          "date": "2026-05-07",
+          "source": {
+            "name": "Amazon",
+            "url": "https://press.aboutamazon.com/aws/2026/5/u-s-bank-expands-collaboration-with-aws-to-accelerate-progressive-technology-transformation-and-ai-driven-customer-experience-innovation"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__banking_fsi__operational_ontology",
+          "premise": "In this simulation, U.S. Bank's fraud investigators work alerts from six systems: loan origination, servicing, appraisals, payments, a credit bureau feed and a watchlist. A consultancy built dashboards two years ago that nobody acts on, and investigators still copy data between screens before they can decide anything. The bank wants a working fraud operation on its own data, with each decision traceable, and a five-day bootcamp to prove it before any multi-year agreement."
+        },
+        {
+          "scenario": "vertical_agents__banking_fsi",
+          "premise": "In this simulation, U.S. Bank sends most first-level fraud alert reviews to an offshore BPO. A vertical agent would clear alerts end to end and bill per resolved alert, so the deal turns on who owns a wrong closure and whether the price beats the BPO's."
+        }
+      ]
+    },
+    {
+      "id": "uc_san_diego_health",
+      "name": "UC San Diego Health",
+      "facts": [
+        {
+          "text": "AI-drafted replies did not cut response time, but gave physicians an empathetic draft to start from.",
+          "date": "2024-04-15",
+          "source": {
+            "name": "UC San Diego",
+            "url": "https://today.ucsd.edu/story/study-reveals-ai-enhances-physician-patient-communication"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "UC San Diego Health runs four hospitals with 1,101 beds.",
+          "date": "2026-12",
+          "source": {
+            "name": "UC San Diego Health",
+            "url": "https://health.ucsd.edu/about-us/facts-glance/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__healthcare",
+          "premise": "In this simulation, UC San Diego Health wants a frontier model to draft replies to patient portal messages, for clinicians to review and sign. Messages have doubled in three years, nurses answer most of them between patients, and winter respiratory season floods the inbox."
+        }
+      ]
+    },
+    {
+      "id": "ucb",
+      "name": "UCB",
+      "facts": [
+        {
+          "text": "UCB runs SKAI, its own generative AI platform, on Microsoft Foundry.",
+          "date": "2025-11",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/25625-ucb-azure"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Its pipeline lists 17 indications across 10 molecules.",
+          "date": "2026-07",
+          "source": {
+            "name": "UCB",
+            "url": "https://www.ucb.com/sites/default/files/2026-07/H1%20Pipeline%20Overview.pdf"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__healthcare__managed_ai",
+          "premise": "In this simulation, UCB runs 60 clinical trials, and its study teams spend days searching protocols, study reports and past regulator letters to answer a single regulator question. It signed a cloud commit for its data platform, and a third is still undrawn. A managed AI platform on the same cloud would run an assistant over the trial documents, drawn against the commit, if GxP quality can validate it and patient-level trial data never leaves the validated environment."
+        }
+      ]
+    },
+    {
+      "id": "unilever",
+      "name": "Unilever",
+      "facts": [
+        {
+          "text": "Unilever signed a five-year partnership with Google Cloud.",
+          "date": "2026-02-17",
+          "source": {
+            "name": "Unilever",
+            "url": "https://www.unilever.com/news/press-and-media/press-releases/2026/google-cloud-partnership-pioneers-next-generation-of-consumer-goods-technologies/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "2025 turnover was €50.5B.",
+          "date": "2026-02-12",
+          "source": {
+            "name": "Unilever",
+            "url": "https://www.unilever.com/news/press-and-media/press-releases/2026/sharper-focus-and-disciplined-execution-driving-competitive-performance/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__consumer_brands",
+          "premise": "In this simulation, Unilever wants a frontier model to write product pages and campaign copy in fourteen markets. Every line has to sound like the brand and make only claims the claims team approved, and launch season doubles the volume."
+        }
+      ]
+    },
+    {
+      "id": "wayfair",
+      "name": "Wayfair",
+      "facts": [
+        {
+          "text": "Wayfair's 1,600+ engineers have merged 40,000+ pull requests written with Devin.",
+          "date": "2026-11",
+          "source": {
+            "name": "Cognition",
+            "url": "https://devin.ai/customers/wayfair"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Database migrations run 8 to 12 times faster.",
+          "date": "2026-11",
+          "source": {
+            "name": "Cognition",
+            "url": "https://devin.ai/customers/wayfair"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "vertical_agents__consumer_brands__coding_agents",
+          "premise": "In this simulation, Wayfair runs its storefront on a frontend framework that loses support next year, and its 1,600 engineers spend a third of every sprint on upgrades instead of features. Coding agents would take the upgrade service by service, if every change clears the retailer's tests, code review and checkout's card-data rules before the holiday code freeze."
+        }
+      ]
+    },
+    {
+      "id": "wendys",
+      "name": "Wendy's",
+      "facts": [
+        {
+          "text": "Wendy's supply co-op serves 6,400+ restaurants, with nearly $4B of buying power.",
+          "date": "2024-08-07",
+          "source": {
+            "name": "Business Wire",
+            "url": "https://www.businesswire.com/news/home/20240807171687/en/From-the-Farm-to-the-Frosty-Palantir-and-Wendys-Partner-on-AI-and-Supply-Chain-Digitalization"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "The co-op is moving its supply chain onto Palantir AIP.",
+          "date": "2024-08-07",
+          "source": {
+            "name": "Business Wire",
+            "url": "https://www.businesswire.com/news/home/20240807171687/en/From-the-Farm-to-the-Frosty-Palantir-and-Wendys-Partner-on-AI-and-Supply-Chain-Digitalization"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__consumer_brands__operational_ontology",
+          "premise": "In this simulation, Wendy's and its supply co-op plan supply from weekly spreadsheets: sales, distributor stock, supplier lead times and promotions sit in separate systems. When a supplier misses a delivery, planners phone distributors one by one, and restaurants run out of menu items. The chain wants a live supply operation on its own data, where AI proposes reallocations and planners decide, proven in a five-day bootcamp before an enterprise agreement."
+        }
+      ]
+    },
+    {
+      "id": "willkie_farr_gallagher",
+      "name": "Willkie Farr & Gallagher",
+      "facts": [
+        {
+          "text": "Willkie has about 1,300 attorneys in 16 offices.",
+          "date": "2026-11-12",
+          "source": {
+            "name": "Willkie",
+            "url": "https://www.willkie.com/news/2026/11/willkie-selects-snowflake-to-power-ai-driven-insights-for-faster-more-informed-client-counsel"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Willkie selected Snowflake for AI insights in client counsel.",
+          "date": "2026-11-12",
+          "source": {
+            "name": "Willkie",
+            "url": "https://www.willkie.com/news/2026/11/willkie-selects-snowflake-to-power-ai-driven-insights-for-faster-more-informed-client-counsel"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__law_firms",
+          "premise": "In this simulation, Willkie wants lawyers to search its precedent and know-how across the document management system, where decades of signed deals sit behind matter-level security. The deal turns on ethical walls carrying into search, finding the version that was actually signed, and the document system vendor's own AI search."
+        }
+      ]
+    },
+    {
+      "id": "workday",
+      "name": "Workday",
+      "facts": [
+        {
+          "text": "More than 11,500 organisations use Workday; it expanded its Google Cloud partnership.",
+          "date": "2026-05-28",
+          "source": {
+            "name": "Workday",
+            "url": "https://newsroom.workday.com/2026-05-28-Workday-and-Google-Cloud-Expand-Strategic-Partnership-to-Bring-AI-Agents-for-HR-and-Finance-into-Employees-Daily-Workflows"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Workday announced zero-copy access between its Data Cloud and AWS.",
+          "date": "2026-06-02",
+          "source": {
+            "name": "Workday",
+            "url": "https://newsroom.workday.com/2026-06-02-Workday-Announces-Workday-Data-Cloud-Integration-with-AWS-Giving-Developers-Direct-Access-to-Workdays-Governed-Data-Layer"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__software_tech__managed_ai",
+          "premise": "In this simulation, Workday wants AI summaries and answers inside its product, starting with 9,000 business customers, and its gross margin target leaves little room for AI costs. It has a cloud commit with a quarter still undrawn. A managed AI platform on the same cloud would serve the features, drawn against the commit, if customer data stays in each customer's contracted region and cost per active account keeps gross margin on target."
+        }
+      ]
+    },
+    {
+      "id": "wynn_las_vegas",
+      "name": "Wynn Las Vegas",
+      "facts": [
+        {
+          "text": "Wynn uses MuleSoft Agent Fabric to scale agents while keeping control of its infrastructure.",
+          "date": "2025-09-25",
+          "source": {
+            "name": "Salesforce",
+            "url": "https://www.salesforce.com/news/stories/mulesoft-agent-fabric-announcement/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Wynn redesigned 2,674 guest rooms and suites.",
+          "date": "2022-06",
+          "source": {
+            "name": "Wynn Las Vegas",
+            "url": "https://www.wynnlasvegas.com/meetings/resort-facts"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "agentic_harness__consumer_brands__agent_integration",
+          "premise": "In this simulation, Wynn Las Vegas runs eighteen agents across hotels, dining and its loyalty club: a concierge agent from its guest messaging vendor, a booking agent from its reservations vendor, and its own loyalty agent. Each one connects separately into reservations, loyalty and the property systems, and the group wants its infrastructure kept under its own control. An agent integration layer would connect every agent through one governed set of APIs, if no agent touches guest payment cards or loyalty balances outside what it was approved for."
+        }
+      ]
+    },
+    {
+      "id": "xero",
+      "name": "Xero",
+      "facts": [
+        {
+          "text": "Xero launched JAX, its AI financial superagent, and works with OpenAI on deep research.",
+          "date": "2025-09-03",
+          "source": {
+            "name": "Xero",
+            "url": "https://www.xero.com/media-releases/xeros-ai-financial-superagent-jax-launches-powerful-new-features/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "73% of Xero customers used AI on the platform between March and September 2025.",
+          "date": "2025-09-03",
+          "source": {
+            "name": "Xero",
+            "url": "https://www.xero.com/media-releases/xeros-ai-financial-superagent-jax-launches-powerful-new-features/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__software_tech",
+          "premise": "In this simulation, Xero wants a frontier model to answer customer questions inside its product, from docs that change with every release. Wrong answers reach paying customers, token cost lands in gross margin, and questions double for two weeks after each major release."
+        }
+      ]
+    },
+    {
+      "id": "zendesk",
+      "name": "Zendesk",
+      "facts": [
+        {
+          "text": "Zendesk reached 1 million custom agent executions in seven weeks.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/zendesk"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Zendesk runs Claude through Amazon Bedrock.",
+          "date": "2026-11",
+          "source": {
+            "name": "Anthropic",
+            "url": "https://claude.com/customers/zendesk"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "foundation_models__software_tech",
+          "seats": [
+            "anthropic"
+          ],
+          "premise": "In this simulation, Zendesk wants a frontier model to answer customer questions inside its product, from docs that change with every release. Wrong answers reach paying customers, token cost lands in gross margin, and questions double for two weeks after each major release."
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "facts": [
+        {
+          "text": "Zoom runs NVIDIA Nemotron models in AI Companion 3.0.",
+          "date": "2025-10-28",
+          "source": {
+            "name": "Zoom",
+            "url": "https://investors.zoom.us/news-releases/news-release-details/zoom-pioneers-next-era-custom-enterprise-ai-nvidia"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Zoom built its own 49-billion-parameter model with NVIDIA NeMo.",
+          "date": "2025-10-28",
+          "source": {
+            "name": "Zoom",
+            "url": "https://investors.zoom.us/news-releases/news-release-details/zoom-pioneers-next-era-custom-enterprise-ai-nvidia"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__software_tech",
+          "premise": "In this simulation, Zoom serves AI features inside its product from GPUs on its cloud commit, and requests peak on US weekday mornings. Inference sits in cost of revenue, and EU customers contracted for EU processing."
+        }
+      ]
+    },
+    {
+      "id": "zoominfo",
+      "name": "ZoomInfo",
+      "facts": [
+        {
+          "text": "ZoomInfo searches 390 million+ contact embeddings.",
+          "date": "2026-11",
+          "source": {
+            "name": "Pinecone",
+            "url": "https://pinecone.io/customers/zoominfo/"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Recommendations on Pinecone raised engagement over 50%.",
+          "date": "2026-11",
+          "source": {
+            "name": "Pinecone",
+            "url": "https://pinecone.io/customers/zoominfo/"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "data_context__software_tech",
+          "premise": "In this simulation, ZoomInfo wants engineers and its coding agents to search code, design docs and runbooks across thousands of repositories. The CISO will not let source code leave its own cloud account, and searches jump during quarterly planning and large migrations."
+        }
+      ]
+    },
+    {
+      "id": "zurich_insurance",
+      "name": "Zurich Insurance",
+      "facts": [
+        {
+          "text": "Zurich has deployed 200+ AI tools.",
+          "date": "2024-11-15",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/19760-zurich-insurance-azure-open-ai-service"
+          },
+          "checked": "2026-12-23"
+        },
+        {
+          "text": "Zurich uses Azure OpenAI in underwriting.",
+          "date": "2024-11-15",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/19760-zurich-insurance-azure-open-ai-service"
+          },
+          "checked": "2026-12-23"
+        }
+      ],
+      "deals": [
+        {
+          "scenario": "compute_infra__insurance__managed_ai",
+          "seats": [
+            "azure"
+          ],
+          "premise": "In this simulation, Zurich's commercial underwriters receive 6,000 broker submissions a month as emails and PDFs, and re-key each for half a day before they can quote. It has three years left on a cloud commit, a fifth of it undrawn. A managed AI platform on the same cloud would read and summarise submissions, drawn against the commit, if AI governance can show which model touched each quote and brokers' client data stays in the region."
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import plays from '../../curriculum/plays.json';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/ids';
 import { loadFieldSignals, monthsBetween, newestFirst, type FieldSignal } from './field-signals';
 import { checked } from './curriculum/checked';
+import { citedFactSchema, type CitedFact } from './curriculum/cited-fact';
 
 /**
  * Competition: the competitive map for each layer of the AI stack (Benney, 2026-11-30).
@@ -15,19 +16,8 @@ import { checked } from './curriculum/checked';
  * ask) are positioning, kept short and never shared across players.
  */
 
-const isoMonth = z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, 'date is YYYY-MM or YYYY-MM-DD');
-
-export const competitionFactSchema = z
-  .object({
-    /** The verifiable claim, 14 words at most, figures exactly as the source states them. */
-    text: z.string().min(1),
-    date: isoMonth,
-    source: z.object({ name: z.string().min(1), url: z.string().url().startsWith('https://') }),
-    /** When a person last opened the source and confirmed the claim. */
-    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
-  })
-  .strict();
-export type CompetitionFact = z.infer<typeof competitionFactSchema>;
+export const competitionFactSchema = citedFactSchema;
+export type CompetitionFact = CitedFact;
 
 export const playerSchema = z
   .object({

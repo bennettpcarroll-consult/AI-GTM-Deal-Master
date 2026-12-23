@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about how our legal and corporate affairs teams work?",
-        "strong": "I read that your regulatory lawyers run state surveys for corporate affairs. Which kind waits longest?",
+        "strong": "I hear your regulatory lawyers run state surveys for corporate affairs. Which kind waits longest?",
         "reply": "Pharmacy rules. They change most often, and a survey is out of date the month it lands."
       },
       "discovery_questioning": {

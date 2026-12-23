@@ -1,7 +1,7 @@
 {
   "region": "AU",
   "label": "Australia",
-  "note": "Round 13 (Benney 2026-12-14): every industry's own Australian rules, named, dated and sourced. Each rule was read at its source on the checked date; a rule whose primary page refused a fetch cites the published summary that was read.",
+  "note": "Rules by industry. See region.ts.",
   "rules": [
     {
       "id": "apra_cps230",

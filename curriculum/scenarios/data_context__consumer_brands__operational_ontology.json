@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about how we handle a supplier miss?",
-        "strong": "I read your planners work from weekly spreadsheets. What happens on the day a supplier misses?",
+        "strong": "I hear your planners work from weekly spreadsheets. What happens on the day a supplier misses?",
         "reply": "Phones. My planners start at the top of the distributor list and work down."
       },
       "discovery_questioning": {

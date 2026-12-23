@@ -2,11 +2,11 @@
   "id": "compute_infra__consumer_brands__managed_ai",
   "cluster_id": "compute_infra",
   "vertical_id": "consumer_brands",
-  "situation": "A home goods retailer sells 400,000 products online, and a third of its product pages miss key attributes, so shoppers' filters and search skip them. Its cloud commit runs three more years and AI barely draws on it. A managed AI platform on the same cloud would fill attributes and write descriptions from supplier sheets, drawn against the commit, if every safety or materials claim matches the supplier's own certified data.",
+  "situation": "A home goods retailer sells 200,000 products online, and a third of its product pages miss key attributes, so shoppers' filters and search skip them. Its cloud commit runs three more years and AI barely draws on it. A managed AI platform on the same cloud would fill attributes and write descriptions from supplier sheets, drawn against the commit, if every safety or materials claim matches the supplier's own certified data.",
   "workload": "catalog attributes and descriptions drawn against the cloud commit",
   "consumption_profile": {
     "unit": "tokens drawn against the cloud commit",
-    "current_volume": "400,000 products, 60,000 in furniture first",
+    "current_volume": "200,000 products, 60,000 in furniture first",
     "growth": "8,000 new products arrive each month, and a shopping assistant would multiply usage",
     "seasonality": "new ranges land in spring and before the holiday season",
     "year_one_share_pct": 15,
@@ -18,7 +18,7 @@
       "forecast": {
         "speaker": "VP Merchandising",
         "partial": "Tens of thousands of products in furniture alone, and thousands more each month. I would need the supplier feed counts.",
-        "verbatim": "Sixty thousand furniture products now, all four hundred thousand within a year, plus eight thousand new ones a month."
+        "verbatim": "Sixty thousand furniture products now, all two hundred thousand within a year, plus eight thousand new ones a month."
       },
       "ramp": {
         "speaker": "Director of Cloud Economics",
@@ -191,7 +191,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about how our product pages get written?",
-        "strong": "I read that your catalog has four hundred thousand products and a third miss key attributes. Which category hurts most?",
+        "strong": "I hear your catalog has two hundred thousand products and a third miss key attributes. Which category hurts most?",
         "reply": "Furniture. Size and material decide the sale, and half the sheets have them in the wrong place."
       },
       "discovery_questioning": {

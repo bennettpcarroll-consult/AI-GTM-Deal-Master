@@ -220,14 +220,14 @@ describe('talk tracks the coach teaches', () => {
 });
 
 describe('credit follows what the learner played', () => {
-  const northbridge = { clusterId: 'agentic_harness', verticalId: 'banking_fsi' } as const;
+  const nab = { clusterId: 'agentic_harness', verticalId: 'banking_fsi' } as const;
 
   it('credits an authored drill with the skills its scenes play, never a rubric skill it skips', () => {
     const arcDrill = curriculum.arcs.agentic_harness__banking_fsi!.pillars[0]!.drills[0]!;
-    expect(pathDrillSkillIds(curriculum, northbridge, 1, 0)).toEqual([...new Set(arcDrill.beats.map((beat) => beat.skill))]);
-    // The rubric's drill 1 lists economic buyer and up-front contract; the Northbridge first meeting plays neither.
-    expect(pathDrillSkillIds(curriculum, northbridge, 1, 0)).not.toContain('economic_buyer');
-    expect(pathDrillSkillIds(curriculum, northbridge, 1, 0)).not.toContain('upfront_contract');
+    expect(pathDrillSkillIds(curriculum, nab, 1, 0)).toEqual([...new Set(arcDrill.beats.map((beat) => beat.skill))]);
+    // The rubric's drill 1 lists economic buyer and up-front contract; the NAB first meeting plays neither.
+    expect(pathDrillSkillIds(curriculum, nab, 1, 0)).not.toContain('economic_buyer');
+    expect(pathDrillSkillIds(curriculum, nab, 1, 0)).not.toContain('upfront_contract');
   });
 
   it('marks a skill proven only after a drill that played it', () => {

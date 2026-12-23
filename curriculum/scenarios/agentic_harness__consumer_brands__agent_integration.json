@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "So, what do you already know about how our properties run agents?",
-        "strong": "I saw your hotels, dining and loyalty club each launched a guest agent with a different vendor. Who decides how they connect?",
+        "strong": "I hear your hotels, dining and loyalty club each launched a guest agent with a different vendor. Who decides how they connect?",
         "reply": "Right now, nobody. Each property picked its own, and my architects found out when something broke."
       },
       "discovery_questioning": {

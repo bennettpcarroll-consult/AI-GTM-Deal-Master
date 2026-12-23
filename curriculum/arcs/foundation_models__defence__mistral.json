@@ -5,8 +5,8 @@
   "seat": "mistral",
   "account": {
     "signing": {"limit_k": 600, "co_signer": "CFO", "volume_holder": "Jisoo Park, Director, ICT Finance", "volume": "9,000 defect reports a month", "year_one_share_pct": 40, "growth_pct": 8},
-    "name": "Defence sustainment group",
-    "summary": "A defence sustainment group: engineers search thousands of manual pages on an air-gapped network, defect reports close late, and every model change goes back through accreditation.",
+    "name": "Defence CASG",
+    "summary": "Defence's Capability Acquisition and Sustainment Group. In this simulation, engineers search thousands of manual pages on an air-gapped network, defect reports close late, and every model change goes back through accreditation.",
     "intel": [
       "AI is one of six priorities in the 2026 Defence Innovation, Science and Technology Strategy",
       "Mistral models run on-premises and air-gapped, including through Cloudera",
@@ -16,7 +16,7 @@
     "veto": "owen",
     "veto_reason": "Every model change is a new accreditation and a new transfer onto the network.",
     "badge": "Defence case",
-    "disclosure": "Simulation. Public facts are cited; the group, its people, internal numbers and dialogue are invented.",
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
     "value": {
       "amount": "About A$1.2M a year",
       "basis": "Simulated: about $11 a defect report at full volume, licence plus integrator support."

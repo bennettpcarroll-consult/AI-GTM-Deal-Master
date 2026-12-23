@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about how our lawyers find precedents?",
-        "strong": "I read that your associates search three systems for firm precedents before they draft. Which practice waits longest?",
+        "strong": "I hear your associates search three systems for firm precedents before they draft. Which practice waits longest?",
         "reply": "Finance. The precedents are good, but they're spread over three systems and half of them are drafts."
       },
       "discovery_questioning": {

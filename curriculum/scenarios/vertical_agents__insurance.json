@@ -188,7 +188,7 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about how we run claims here?",
-        "strong": "I saw your simple auto claims now route through a new triage desk. What prompted that?",
+        "strong": "I hear your simple auto claims now route through a new triage desk. What prompted that?",
         "reply": "Adjusters were choosing the easy ones first. The desk decides now, and the simple claims still pile up."
       },
       "discovery_questioning": {

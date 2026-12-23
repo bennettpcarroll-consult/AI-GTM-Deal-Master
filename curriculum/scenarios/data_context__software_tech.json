@@ -187,7 +187,7 @@
       },
       "account_research": {
         "buyer_line": "I'm the one who says no to things like this. What do you know about us?",
-        "strong": "I saw you announced a data center exit and a four-hundred-service migration this year. What prompted that?",
+        "strong": "I hear you announced a data center exit and a four-hundred-service migration this year. What prompted that?",
         "reply": "The lease ends and we aren't renewing. So the date is real, whatever the plan says."
       },
       "discovery_questioning": {

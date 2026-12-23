@@ -1,6 +1,6 @@
 {
   "id": "cases",
-  "note": "Case files: a company's bespoke deals, each built from cited public facts. Fictional accounts say what they are modelled on; their people are invented.",
+  "note": "Case files. See cases.ts.",
   "cases": [
     {
       "id": "cba",
@@ -81,11 +81,11 @@
       "cluster": "foundation_models",
       "region": "ANZ",
       "label": "Federal",
-      "title": "Federal agency",
+      "title": "Services Australia",
       "subtitle": "Review summaries on PROTECTED files",
       "status": "live",
-      "modelled_on": "An archetype built from the federal AI policy, the APS AI Plan and Mistral's public government wins. The agency, its people, internal numbers and dialogue are simulated.",
-      "situation": "GovAI runs an onshore GPT for the whole APS, but review files are PROTECTED and every model change re-opens the agency's impact assessment, so summaries stay in pilot.",
+      "modelled_on": "Built on Services Australia's public statements and the federal AI policy. The people, internal numbers and dialogue are simulated.",
+      "situation": "GovAI runs an onshore GPT for the whole APS. In this simulation, review files are PROTECTED and every model change re-opens the agency's impact assessment, so summaries stay in pilot.",
       "play": "Sell control the agency can evidence: models on its own or disconnected infrastructure, with the register entry and impact assessment written into the pilot.",
       "moves": [
         "Find the use case blocked by the impact assessment, not by budget",
@@ -122,26 +122,26 @@
           "checked": "2026-12-05"
         },
         {
-          "text": "Mistral launched Forge; Singapore's HTX is among the first named customers.",
-          "date": "2026-03-17",
+          "text": "Services Australia says it does not use AI to process claims; people make final decisions.",
+          "date": "2025-10-10",
           "source": {
-            "name": "Mistral AI",
-            "url": "https://mistral.ai/news/forge"
+            "name": "Services Australia",
+            "url": "https://www.servicesaustralia.gov.au/automation-and-artificial-intelligence-transparency-statement"
           },
-          "checked": "2026-12-05"
+          "checked": "2026-12-23"
         },
         {
-          "text": "Frontier AI companies operating in Australia will face mandatory safety and incident-notification rules.",
-          "date": "2026-11-10",
+          "text": "It handles 1.1 billion+ online interactions a year and published its first automation and AI strategy.",
+          "date": "2025-05-27",
           "source": {
-            "name": "Minister for Defence",
-            "url": "https://www.minister.defence.gov.au/media-releases/2026-11-10/new-australian-ai-safety-security-protections"
+            "name": "ACS Information Age",
+            "url": "https://ia.acs.org.au/article/2025/services-australia-releases-ai-and-automation-strategy.html"
           },
-          "checked": "2026-12-05"
+          "checked": "2026-12-23"
         }
       ],
       "track": "Public Sector",
-      "tag": "Federal agency case",
+      "tag": "Services Australia case",
       "vertical": "government"
     },
     {
@@ -150,11 +150,11 @@
       "cluster": "foundation_models",
       "region": "ANZ",
       "label": "Defence",
-      "title": "Defence sustainment group",
+      "title": "Defence CASG",
       "subtitle": "Defect reports on an air-gapped network",
       "status": "live",
-      "modelled_on": "An archetype built from Defence's public strategy and Mistral's public defence wins. The group, its people, internal numbers and dialogue are simulated.",
-      "situation": "Engineers draft defect reports by hand from manuals on an air-gapped network. The integrator offers to tune open weights, but every model change re-opens accreditation, so the trial never ends.",
+      "modelled_on": "Built on the public record of Defence's Capability Acquisition and Sustainment Group and Mistral's public defence wins. The people, internal numbers and dialogue are simulated.",
+      "situation": "In this simulation, engineers draft defect reports by hand from manuals on an air-gapped network. The integrator offers to tune open weights, but every model change re-opens accreditation, so the trial never ends.",
       "play": "Sell weights that run air-gapped, tuned on the customer's own knowledge, delivered through a partner the department already accredits.",
       "moves": [
         "Start with one air-gapped workload and its accreditation path",
@@ -182,13 +182,13 @@
           "checked": "2026-12-05"
         },
         {
-          "text": "Singapore's DSO National Laboratories is a named Forge customer.",
-          "date": "2026-03-17",
+          "text": "Defence is folding its Capability Acquisition and Sustainment Group into a new Defence Delivery Agency.",
+          "date": "2026-07-02",
           "source": {
-            "name": "Mistral AI",
-            "url": "https://mistral.ai/news/forge"
+            "name": "Minister for Defence",
+            "url": "https://www.minister.defence.gov.au/media-releases/2026-07-02/rebuilding-defence-capability-keep-australians-safe"
           },
-          "checked": "2026-12-05"
+          "checked": "2026-12-23"
         },
         {
           "text": "Cloudera and Mistral partnered to run Mistral on-premises and air-gapped.",

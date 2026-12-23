@@ -1,13 +1,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
-import { arcInterrupts, pickScenario, registerCurriculum, seatArcPlays, type Curriculum } from './load';
+import { accountId, arcInterrupts, pickScenario, registerCurriculum, seatArcPlays, type Curriculum } from './load';
 import {
   CLUSTER_IDS,
   FAMILY_IDS,
   SIGNAL_IDS,
   TIERS,
   VERTICAL_IDS,
+  accountsFileSchema,
   arcSchema,
   clusterSchema,
   diagnosticSchema,
@@ -20,6 +21,7 @@ import {
   seatDealSchema,
   skillFamilySchema,
   verticalSchema,
+  type Account,
   type Arc,
   type Cluster,
   type ClusterId,
@@ -50,7 +52,7 @@ export interface CurriculumSource {
 
 const ROOT = join(process.cwd(), 'curriculum');
 const FOLDERS = ['clusters', 'verticals', 'frameworks', 'rubrics', 'skills', 'arcs', 'scenarios', 'seat_deals'] as const;
-const FILES = ['diagnostic.json', 'room.json', 'room_lines.json', 'failure_modes.json', 'plays.json'] as const;
+const FILES = ['diagnostic.json', 'room.json', 'room_lines.json', 'failure_modes.json', 'plays.json', 'accounts.json'] as const;
 const source = (file: string): CurriculumSource => ({ file, data: JSON.parse(readFileSync(join(ROOT, file), 'utf8')) });
 
 export const CURRICULUM_SOURCES: CurriculumSource[] = [
@@ -113,6 +115,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   const arcs: Record<string, Arc> = {};
   const interruptPack: Curriculum['interrupts'] = {};
   const seatDeals: Record<string, SeatDeal> = {};
+  const accounts: Record<string, Account> = {};
+  const accountNames: Curriculum['accountNames'] = {};
   let playsPack: PlaysFile | null = null;
 
   for (const source of sources) {
@@ -176,6 +180,19 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       if (!seat) continue;
       if (seat.id !== stem || seat.id !== `${seat.cluster_id}__${seat.vertical_id}__${seat.seat_id}`) issues.push(`${source.file}: id must be <cluster>__<vertical>__<seat> and match the file name`);
       seatDeals[seat.id] = seat;
+    } else if (source.file === 'accounts.json') {
+      for (const account of parseSource(source, accountsFileSchema, issues)?.accounts ?? []) {
+        if (account.id !== accountId(account.name)) issues.push(`${source.file}: ${account.id} must be the account's name (${accountId(account.name)})`);
+        if (accounts[account.id]) issues.push(`${source.file}: ${account.id} is listed twice`);
+        accounts[account.id] = account;
+        for (const deal of account.deals) {
+          for (const seat of deal.seats ?? ['any']) {
+            const names = (accountNames[deal.scenario] ??= {});
+            if (names[seat]) issues.push(`${source.file}: ${deal.scenario} already plays ${names[seat]} for ${seat}`);
+            names[seat] = account.name;
+          }
+        }
+      }
     } else if (folder === 'arcs') {
       const arc = parseSource(source, arcSchema, issues);
       if (!arc) continue;
@@ -285,6 +302,12 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     for (const skillId of [...Object.keys(seat.traps), ...Object.keys(seat.rep_overrides ?? {})]) requireSkill(skillId, `seat deal ${seat.id}`);
   }
 
+  for (const [id, names] of Object.entries(accountNames)) {
+    if (!scenarios[id]) issues.push(`accounts: unknown scenario "${id}"`);
+    if (!names.any) issues.push(`accounts: ${id} needs an account without seats, for every other company`);
+    for (const seat of Object.keys(names)) if (seat !== 'any' && !playsPack?.seats[seat]) issues.push(`accounts: ${id} names unknown seat "${seat}"`);
+  }
+
   const failureIds = new Set((failurePack ?? []).map((mode) => mode.id));
   if (!failurePack) issues.push('missing failure_modes.json');
   for (const arc of Object.values(arcs)) arcIssues(arc, { skillIds, failureIds, rubrics }).forEach((issue) => issues.push(`arc ${arc.id}: ${issue}`));
@@ -314,7 +337,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   }
 
   lintNameOnlyLines(
-    { clusters, verticals, frameworks, rubrics, skills, scenarios, diagnostic: diagnosticPack, room: roomPack, failures: failurePack, arcs, interrupts: interruptPack, seats: seatDeals, plays: playsPack },
+    { clusters, verticals, frameworks, rubrics, skills, scenarios, diagnostic: diagnosticPack, room: roomPack, failures: failurePack, arcs, interrupts: interruptPack, seats: seatDeals, accounts, plays: playsPack },
     'curriculum',
     issues
   );
@@ -335,6 +358,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     arcs,
     interrupts: interruptPack,
     seatDeals,
+    accountNames,
+    accounts,
     plays: playsPack
   };
 }
@@ -388,19 +413,19 @@ function arcIssues(arc: Arc, refs: { skillIds: Set<string>; failureIds: Set<stri
 export function buildDealIndex(curriculum: Curriculum) {
   return {
     scenarios: Object.values(curriculum.scenarios).map((scenario) => ({
+      // Its layer and industry are the first two parts of its id (load.ts reads them back).
       id: scenario.id,
-      cluster_id: scenario.cluster_id,
-      vertical_id: scenario.vertical_id,
       fit: { plays: scenario.fit.plays },
       consumption_profile: { year_one_share_pct: scenario.consumption_profile.year_one_share_pct },
-      deal: { veto_holder: { role: scenario.deal.veto_holder.role } }
+      deal: { veto_holder: { role: scenario.deal.veto_holder.role } },
+      accounts: curriculum.accountNames[scenario.id]
     })),
     arcs: Object.values(curriculum.arcs).map((arc) => ({
       id: arc.id,
       cluster: arc.cluster,
       vertical: arc.vertical,
       ...(arc.seat ? { seat: arc.seat } : {}),
-      account: { name: arc.account.name, summary: arc.account.summary, ...(arc.account.veto ? { veto: arc.account.veto } : {}), ...(arc.account.value ? { value: { amount: arc.account.value.amount } } : {}), signing: { year_one_share_pct: arc.account.signing.year_one_share_pct } },
+      account: { name: arc.account.name, ...(arc.account.veto ? { veto: arc.account.veto } : {}), ...(arc.account.value ? { value: { amount: arc.account.value.amount } } : {}), signing: { year_one_share_pct: arc.account.signing.year_one_share_pct } },
       pillars: [{ cast: arc.pillars.flatMap((pillar) => pillar.cast).filter((member, index, all) => member.id === arc.account.veto && all.findIndex((other) => other.id === member.id) === index).map(({ id, name, role }) => ({ id, name, role })) }]
     })),
     seat_deals: Object.values(curriculum.seatDeals).map((seat) => ({ id: seat.id, cluster_id: seat.cluster_id, vertical_id: seat.vertical_id, seat_id: seat.seat_id, rival: seat.rival }))

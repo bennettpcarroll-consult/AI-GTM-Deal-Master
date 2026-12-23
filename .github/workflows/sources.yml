@@ -1,0 +1,24 @@
+name: Account sources
+
+# Opens every public source the deals cite, each Monday, and fails when one is gone, so a company's record on the site
+# never points at nothing. The curriculum check in CI covers the other half: facts nobody has re-read in 180 days.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sources:check

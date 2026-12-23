@@ -2,7 +2,7 @@
   "id": "vertical_agents__consumer_brands__coding_agents",
   "cluster_id": "vertical_agents",
   "vertical_id": "consumer_brands",
-  "situation": "An online home-goods retailer runs its storefront on a frontend framework that loses support next year, and its 1,400 engineers spend a third of every sprint on upgrades instead of features. Coding agents would take the upgrade service by service, if every change clears the retailer's tests, code review and checkout's card-data rules before the holiday code freeze.",
+  "situation": "An online home-goods retailer runs its storefront on a frontend framework that loses support next year, and its 1,600 engineers spend a third of every sprint on upgrades instead of features. Coding agents would take the upgrade service by service, if every change clears the retailer's tests, code review and checkout's card-data rules before the holiday code freeze.",
   "workload": "storefront framework upgrade by coding agents",
   "consumption_profile": {
     "unit": "agent credits",
@@ -133,7 +133,7 @@
         "speaker": "Director of Storefront Engineering",
         "setup": "Engineers spend a third of every sprint on framework upgrades, and the backlog of features keeps growing.",
         "partial": "Each upgrade is small, but there are thousands, and nobody wants to do them.",
-        "verbatim": "A third of fourteen hundred engineers on upgrades is about forty million a year of salary that ships no feature."
+        "verbatim": "A third of sixteen hundred engineers on upgrades is about forty million a year of salary that ships no feature."
       },
       "champion": {
         "speaker": "Director of Storefront Engineering",
@@ -190,7 +190,7 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about our storefront?",
-        "strong": "I read the framework upgrade moved from the contractors into your own platform budget. What prompted that?",
+        "strong": "I hear the framework upgrade moved from the contractors into your own platform budget. What prompted that?",
         "reply": "The contractors upgraded forty services and broke checkout twice. After that I wanted it in house."
       },
       "discovery_questioning": {

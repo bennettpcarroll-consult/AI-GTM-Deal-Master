@@ -188,7 +188,7 @@
       },
       "account_research": {
         "buyer_line": "My team built the recommendations. What do you know about them?",
-        "strong": "I saw personalization moved from marketing to engineering this year. What prompted that?",
+        "strong": "I hear personalization moved from marketing to engineering this year. What prompted that?",
         "reply": "Marketing could change the rules but couldn't keep the service up on a sale day. Engineering could, so it moved to us."
       },
       "discovery_questioning": {

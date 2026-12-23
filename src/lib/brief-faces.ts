@@ -1,5 +1,5 @@
 import type { DealBrief } from '@/lib/brief';
-import { arcFor, dealAccount, type Curriculum } from '@/lib/curriculum/load';
+import { arcFor, type Curriculum } from '@/lib/curriculum/load';
 import { setUpRoom } from '@/lib/deal-room';
 import { assignRoomArchetypes, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
@@ -12,8 +12,7 @@ export type Face = ArchetypeAssignment & { firstName: string };
  */
 export function briefFaces(curriculum: Curriculum, trajectory: Trajectory, brief: DealBrief): Record<string, Face> {
   const seatId = trajectory.seatId ?? undefined;
-  const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, seatId);
-  const arc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, seatId) : null;
+  const arc = arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, seatId);
   const faces: Record<string, Face> = {};
   if (arc) {
     for (const pillar of arc.pillars) {

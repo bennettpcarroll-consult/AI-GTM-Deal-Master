@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "curriculum:validate": "tsx scripts/validate-curriculum.ts",
     "deals:index": "tsx scripts/deal-index.ts",
+    "sources:check": "tsx scripts/check-sources.ts",
     "deals:check": "tsx scripts/check-deals.ts",
     "seats:audit": "tsx scripts/seat-audit.ts",
     "qa:probe": "tsx scripts/qa-probe.ts",

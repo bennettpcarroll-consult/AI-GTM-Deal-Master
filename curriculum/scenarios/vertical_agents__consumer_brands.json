@@ -190,7 +190,7 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about how we run care here?",
-        "strong": "I saw you moved return status into the app this year. What prompted that?",
+        "strong": "I hear you moved return status into the app this year. What prompted that?",
         "reply": "Return status was the most common question we had. The app helped, but the people who call twice still call."
       },
       "discovery_questioning": {
