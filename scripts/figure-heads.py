@@ -77,7 +77,8 @@ def match(pair):
     if value < TURNED:
         # A turned head shares no face to match, so it is placed by its hair; the painter keeps the size of a turned head.
         wide = (own_right - own_left) / width
-        size, tilt = (wide if abs(wide - 1) > 0.18 else 1), 0
+        closer = abs(wide - 1) > 0.18 or (abs(wide - 1) > 0.1 and abs(gy) > 20)
+        size, tilt = (wide if closer else 1), 0
         dx, dy = gx, gy + tall / 2 * (size - 1)
     return [round((cx + dx) * 2, 1), round((cy + dy) * 2, 1), round(size, 3), round(tilt, 1), round(value, 2)]
 
