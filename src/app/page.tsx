@@ -53,7 +53,7 @@ export default function FrontDoor() {
         <PrimaryCta className="btn-primary min-h-tap w-auto px-5" start={copy.enter} />
       </header>
       <main>
-        <HeroRoom headline={copy.headline} enter={copy.enter} room={{ src: publicAsset(SOFT_ROOMS.meeting) }} people={people} script={room as unknown as HeroRoomProps['script']} />
+        <HeroRoom headline={copy.headline} promise={copy.promise} enter={copy.enter} room={{ src: publicAsset(SOFT_ROOMS.meeting) }} people={people} script={room as unknown as HeroRoomProps['script']} />
         <StackBuilding {...stack} floors={floors} />
         <OneSentence
           {...sentence}

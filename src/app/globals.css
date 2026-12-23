@@ -29,8 +29,6 @@
   .t-small { @apply text-small font-normal text-slate; }
   /* Warm Editorial surface and forest-accent variables (zero purple/magenta glow). */
   :root {
-    --dm-brand-purple: theme('colors.forest.DEFAULT');
-    --dm-brand-rose: theme('colors.forest.hover');
     --dm-brand-coral: theme('colors.forest.soft');
     --dm-surface-canvas: theme('colors.canvasPaper');
     --dm-surface-card: theme('colors.paper');

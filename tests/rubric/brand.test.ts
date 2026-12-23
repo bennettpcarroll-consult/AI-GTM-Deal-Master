@@ -48,7 +48,7 @@ describe('brand mark', () => {
     expect(icon).toContain(MARK_BARS);
     expect(icon).toContain(MARK_ARROW);
     expect(icon).toMatch(/prefers-color-scheme: dark/);
-    for (const file of ['src/app/favicon.ico', 'src/app/apple-icon.png', 'src/app/opengraph-image.png']) {
+    for (const file of ['src/app/favicon.ico', 'src/app/apple-icon.png', 'src/app/opengraph-image.jpg']) {
       expect(statSync(join(root, file)).size).toBeGreaterThan(0);
     }
     expect(read('public/brand/mark.svg')).toContain(MARK_ARROW);
