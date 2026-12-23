@@ -15,8 +15,8 @@ const expect = (ok, message) => {
 const path = (page) => new URL(page.url()).pathname.replace(/\/$/, '') || '/';
 const saved = (page) => page.evaluate((key) => localStorage.getItem(key), KEY);
 const storageSize = (page) => page.evaluate(() => localStorage.length + sessionStorage.length);
-// The hero's primary action on the front door (src/app/page.tsx PrimaryCta).
-const heroCta = (page) => page.locator('main').getByRole('link', { name: 'Enter the room', exact: true });
+// The front door's way in, in its header (src/app/page.tsx PrimaryCta).
+const wayIn = (page) => page.locator('header').getByRole('link', { name: 'Enter the room', exact: true });
 
 async function settle(page, wanted) {
   await page.waitForURL((url) => (url.pathname.replace(/\/$/, '') || '/') === wanted, { timeout: 10000 }).catch(() => {});
@@ -52,28 +52,31 @@ async function clearFromSettings(page) {
   {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     await page.goto(`${base}/`);
-    await heroCta(page).click();
+    await wayIn(page).click();
     await settle(page, '/start');
     expect(path(page) === '/start', `new visitor: home button opens setup (got ${path(page)})`);
     expect((await saved(page)) === null, 'new visitor: no path saved before setup');
     await page.close();
   }
 
-  // 2. A new visitor who plays the hero room and wins the move, then takes the hero action, also goes to setup.
+  // 2. A new visitor who plays the front door's meeting to a win, then takes its action, also goes to setup.
   {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     await page.goto(`${base}/`);
-    for (let key = 1; key <= 4; key += 1) {
-      await page.keyboard.press(String(key));
-      await page.waitForTimeout(1200);
-      if (await page.locator('[data-outcome="proven"]').count()) {
-        await heroCta(page).click();
-        break;
-      }
-    }
+    const hero = page.locator('[data-hero-room]');
+    const move = (name) => hero.getByRole('button', { name }).click();
+    await move('Hear Malcolm, CISO');
+    await move('Start with Malcolm');
+    await move('Sit down with Malcolm');
+    await move('What must it prove');
+    await move('Bring it back to the room');
+    await move('One port live in 30 days');
+    await move('See how you did');
+    expect(await hero.getByText('You owned the room.').isVisible(), 'front door: three strong moves own the room');
+    await hero.getByRole('link', { name: 'Enter the room', exact: true }).click();
     await settle(page, '/start');
-    expect(path(page) === '/start', `hero room: a won move, then "Enter the room", opens setup (got ${path(page)})`);
-    expect((await saved(page)) === null, 'hero room: no path saved before setup');
+    expect(path(page) === '/start', `front door: a won meeting, then "Enter the room", opens setup (got ${path(page)})`);
+    expect((await saved(page)) === null, 'front door: no path saved before setup');
     await page.close();
   }
 
@@ -94,7 +97,7 @@ async function clearFromSettings(page) {
     await other.waitForTimeout(800);
     expect((await saved(other)) === null, 'clear: a second open tab does not restore the path');
     await page.bringToFront();
-    await heroCta(page).click();
+    await wayIn(page).click();
     await settle(page, '/start');
     expect(path(page) === '/start', `after clear: home button opens setup (got ${path(page)})`);
     expect((await saved(page)) === null, 'after clear: no path saved before setup');

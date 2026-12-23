@@ -42,7 +42,7 @@ import type { Arc, Cluster, DealVertical, Diagnostic, FailureMode, Framework, In
 /**
  * What the browser loads (rigor audit 2026-12-21, wave 3): the platform (layers, industries, skills, room copy) plus a
  * card for every deal, just enough for a picker (`curriculum/deal_index.json`). A deal's own lines arrive when it is
- * opened (`./deals.ts`). Node (tests, scripts, the static front door) reads every file through `./full.ts`, which also
+ * opened (`./deals.ts`). Node (tests, scripts) reads every file through `./full.ts`, which also
  * validates it: nothing here re-checks what CI already proved.
  */
 export interface Curriculum {

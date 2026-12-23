@@ -136,10 +136,17 @@ export const TYPE = {
 /** The descending ramp the hierarchy test checks at both ends of the range. */
 export const RAMP = ['display', 'title', 'heading', 'body', 'small'] as const;
 
-/** The front door's marque and subhead: width- and height-aware, the subhead exactly half the marque. */
+/** The front door's display sizes: width- and height-aware, so each scene keeps its words and its people on one screen. */
 export const HERO = {
-  hero: { size: heroFluid(56, 8.5, 12.5, 128), leading: '0.9', tracking: '-0.055em' },
-  'hero-sub': { size: heroFluid(30, 4.25, 6.25, 64), leading: '1.05', tracking: '-0.035em' }
+  /** One size for the whole headline (Benney, 2026-12-23: no size mismatch). */
+  marque: { size: heroFluid(40, 7.4, 13.2, 200), leading: '0.98', tracking: '-0.055em' },
+  /** A scene's headline, and both of them on a phone. */
+  scene: { size: heroFluid(40, 6.2, 11.2, 116), leading: '0.98', tracking: '-0.055em' },
+  'scene-phone': { size: heroFluid(30, 10.2, 13.2, 80), leading: '1', tracking: '-0.05em' },
+  /** What this is, in the header. */
+  category: { size: heroFluid(24, 3.1, 6.4, 56), leading: '1', tracking: '-0.04em' },
+  /** The words said in a front-door scene, and the line that sums one up. */
+  line: { size: heroFluid(26, 3.3, 5.2, 58), leading: '1.1', tracking: '-0.015em' }
 } as const;
 
 export function fontSizes(): Record<string, [string, { lineHeight: string; letterSpacing?: string }]> {

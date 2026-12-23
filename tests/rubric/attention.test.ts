@@ -381,19 +381,10 @@ describe('Round 7 wave 3: pull and share', () => {
 describe('Round 7 wave 4: one studio', () => {
   const css = read('src/app/globals.css');
 
-  it('the front door and setup sit under the room\'s lamp', () => {
+  it('setup sits under the room\'s lamp', () => {
     expect(css).toContain('.lit-set {');
-    expect(read('src/components/home/hero-sandbox.tsx')).toContain('lit-set');
     expect(read('src/app/start/page.tsx')).toContain('lit-set');
-    // Light is never an accent: the hero's cut-in line is drawn in ink, not in the miss colour.
-    expect(read('src/components/home/hero-sandbox.tsx')).not.toContain('border-l-2 border-leak');
     expect(read('src/app/skills/page.tsx')).not.toContain('vault-parchment-wash');
-  });
-
-  it('the hero CTA sits in the words block, so the buyer\'s reply never moves it', () => {
-    const home = read('src/app/page.tsx');
-    expect(home).not.toContain('lg:row-span-2');
-    expect(home).toContain('{heroCta}');
   });
 
   it('the room fills the frame and the phone brief shows faces', () => {

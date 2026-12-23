@@ -1,0 +1,183 @@
+/*
+ * The front door (`/`) only. Geometry for its five scenes, ported from Benney's workshop prototype (2026-12-23).
+ * Colour, type and time come from tokens.ts; percentages place people on the rooms' shared 16:9 camera.
+ */
+.fd { --gutter: clamp(16px, 3vw, 44px); overflow-x: clip; }
+.fd main > section { position: relative; overflow: clip; }
+.fd-gutter { padding-inline: var(--gutter); }
+.fd .fd-marque { @apply text-marque text-forest; }
+.fd .fd-scene { @apply text-scene text-forest; }
+.fd .fd-category { @apply text-category; }
+
+.fd-header { position: absolute; z-index: 60; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); }
+.fd-header::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgb(255 255 255 / 0.86) 60%, rgb(255 255 255 / 0)); }
+.fd-category { position: absolute; inset-inline: 0; text-align: center; pointer-events: none; }
+
+/* The camera: 16:9, always covers its box, and leans toward whoever speaks. */
+.fd-room, .fd-split, .fd-seat { --scene: max(600px, 100svh); --camera: var(--scene); height: var(--scene); }
+.fd-set { position: absolute; inset: 0; overflow: hidden; }
+.fd-cam {
+  --wide: max(100vw, calc(var(--camera) * 16 / 9));
+  position: absolute; top: 0; left: 50%; width: var(--wide); aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+  transform-origin: calc(var(--at) * 1%) 40%;
+  transition: transform calc(2 * theme('transitionDuration.gesture')) theme('transitionTimingFunction.body');
+}
+.fd-cam[data-close] { transform: translateX(-50%) scale(1.05); }
+.fd-plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
+.fd-shade { position: absolute; inset: auto 0 0; height: 50%; pointer-events: none; background: linear-gradient(to top, theme('colors.paper') 38%, rgb(255 255 255 / 0.94) 62%, rgb(255 255 255 / 0.6) 82%, rgb(255 255 255 / 0)); }
+
+/* 1. The room: the headline stands behind the people. */
+.fd-marque { position: absolute; inset: 12.5% 0 auto; text-align: center; white-space: nowrap; pointer-events: none; }
+.fd-room .fd-set { transition: filter calc(2 * theme('transitionDuration.gesture')) linear; }
+.fd-room[data-air='cold'] .fd-set { filter: saturate(0.2) contrast(0.92); }
+.fd-room[data-air='warm'] .fd-set { filter: saturate(1.15) brightness(1.03); }
+.fd-face { position: absolute; width: 11%; height: 26%; transform: translate(-50%, -50%); border-radius: 40%; }
+.fd-thought {
+  position: absolute; width: max-content; max-width: min(200px, 14vw); padding: 9px 16px; text-align: center; pointer-events: none;
+  opacity: 0; transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity theme('transitionDuration.morph'), transform theme('transitionDuration.pop') theme('transitionTimingFunction.settle');
+  @apply rounded-bubble bg-paper text-heading font-normal text-ink shadow-float;
+}
+.fd-thought::after { content: ''; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; transform: rotate(45deg); @apply rounded-xs bg-paper; }
+.fd-thought[data-side='left']::after { left: -6px; }
+.fd-thought[data-side='right']::after { right: -6px; }
+.fd-thought[data-on] { opacity: 1; transform: translate(-50%, -50%); }
+.fd-talk { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: clamp(8px, 1.7svh, 16px); padding: 0 var(--gutter) clamp(18px, 3.2vh, 40px); text-align: center; }
+.fd-line { display: grid; align-items: center; min-height: calc(2.2 * theme('fontSize.line[0]')); max-width: calc(24 * theme('fontSize.line[0]')); }
+.fd-line .t-spoken { text-wrap: balance; @apply text-line; }
+.fd-verdict { @apply text-line font-medium text-forest; }
+.fd-task { min-height: 1.5em; }
+.fd-task, .fd-role { @apply text-body; }
+.fd-moves { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; width: 100%; min-height: 72px; }
+.fd-moves[data-hero-moves='map'] { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 920px; }
+.fd-moves[data-hero-moves='moves'] { display: grid; grid-template-columns: 1fr 1fr; max-width: 1040px; }
+.fd-move {
+  min-height: 68px; padding: 10px 20px; text-align: left;
+  transition: transform theme('transitionDuration.quick') theme('transitionTimingFunction.settle'), background-color theme('transitionDuration.quick'), color theme('transitionDuration.quick');
+  @apply rounded-panel border border-rule bg-paper text-body font-medium text-ink shadow-lift;
+}
+.fd-moves[data-hero-moves='map'] .fd-move { text-align: center; }
+.fd-role { @apply font-normal text-slate; }
+.fd-move, .fd-verdict { text-wrap: balance; }
+@media (hover: hover) {
+  .fd-move:not([data-on]):hover { @apply bg-deep; }
+  .fd-move:hover { transform: translateY(-3px); }
+}
+.fd-move:active { @apply scale-press; }
+.fd-move[data-on], .fd-move[data-on] .fd-role { @apply bg-forest text-paper; }
+
+/* 2. The stack: one building, a boardroom on every floor. */
+.fd-stack { --cam: max(64vw, 800px); --open: 384px; --shut: 96px; padding-block: clamp(48px, 9vh, 104px); }
+.fd-floor { position: relative; height: var(--shut); overflow: hidden; cursor: pointer; transition: height theme('transitionDuration.gesture') theme('transitionTimingFunction.body'); @apply border-t border-rule; }
+.fd-floor:last-child { @apply border-b; }
+.fd-floor[data-on] { height: var(--open); cursor: default; }
+.fd-window { position: absolute; inset: 0 0 0 auto; width: var(--cam); overflow: hidden; transition: filter theme('transitionDuration.bar') linear; }
+.fd-floor:not([data-on]) .fd-window { filter: saturate(0.25); }
+.fd-floor:not([data-on]):hover .fd-window { filter: none; }
+.fd-window .fd-cam { left: 0; width: var(--cam); transform: none; top: calc(var(--shut) / 2 - var(--cam) * 0.268); transition: top theme('transitionDuration.gesture') theme('transitionTimingFunction.body'); }
+.fd-floor[data-on] .fd-cam { top: calc(var(--open) / 2 - var(--cam) * 0.29); }
+.fd-window::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 24%; background: linear-gradient(to right, theme('colors.paper'), rgb(255 255 255 / 0)); }
+.fd-floor-text { position: absolute; z-index: 2; inset: 0 auto 0 0; width: calc(100% - var(--cam) + 6vw); padding-left: var(--gutter); }
+.fd-floor-head { width: 100%; min-height: var(--shut); text-align: left; }
+.fd-floor-more { max-width: 400px; padding-top: 8px; opacity: 0; visibility: hidden; transition: opacity theme('transitionDuration.morph'); }
+.fd-floor[data-on] .fd-floor-more { opacity: 1; visibility: visible; transition: opacity theme('transitionDuration.dissolve') theme('transitionDuration.dissolve'); }
+.fd-floor-more dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin-bottom: 20px; }
+.fd-floor-more dt { @apply text-slate; }
+.fd-floor-more dd { @apply font-medium; }
+
+/* 3. One sentence: two versions of one meeting, cut where you drag. */
+.fd-split { touch-action: pan-y; cursor: ew-resize; }
+.fd-split .fd-scene { position: absolute; inset: 11% 0 auto; text-align: center; pointer-events: none; @apply text-marque; }
+.fd-weak { position: absolute; inset: 0; filter: saturate(0.08) contrast(0.88); }
+.fd-split .fd-weak + .fd-scene { @apply text-slate; }
+.fd-strong { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); }
+.fd-cut { position: absolute; z-index: 5; top: 0; bottom: 31%; left: var(--cut); width: 3px; margin-left: -1.5px; pointer-events: none; @apply bg-forest; }
+.fd-cut span { position: absolute; top: 100%; left: 50%; display: grid; place-items: center; width: 60px; height: 60px; margin: -30px; @apply rounded-full bg-forest text-title text-paper shadow-float; }
+.fd-split input { position: absolute; z-index: 6; bottom: calc(31% - 30px); left: calc(var(--cut) - 30px); width: 60px; height: 60px; opacity: 0; pointer-events: none; }
+.fd-split:has(input:focus-visible) .fd-cut span { outline: 3px solid theme('colors.forest.DEFAULT'); outline-offset: 3px; }
+.fd-split-words { position: absolute; inset: auto 0 0; padding: 0 var(--gutter) clamp(22px, 4vh, 48px); pointer-events: none; }
+.fd-split-words .fd-line { margin: 0 auto clamp(14px, 2.6vh, 32px); text-align: center; }
+.fd-split-words .t-spoken { @apply text-spoken; }
+.fd-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 90px); }
+.fd-two > div { transition: opacity theme('transitionDuration.pop'); }
+.fd-two > div:first-child { text-align: right; }
+.fd-two > div[data-dim] { opacity: 0.4; }
+
+/* 4. How you sell. */
+.fd-behaviours { padding: clamp(48px, 8vh, 96px) 16px; text-align: center; }
+.fd-row { position: relative; width: min(1240px, 100%, 136svh); aspect-ratio: 2.95; margin: -2% auto 0; transition: filter theme('transitionDuration.gesture') linear; }
+.fd-row::after { content: ''; position: absolute; z-index: 2; inset: auto -10vw -3%; height: 40%; background: linear-gradient(to top, theme('colors.paper') 26%, rgb(255 255 255 / 0)); }
+.fd-row[data-pose='checking-out'] { filter: saturate(0.3); }
+.fd-ways { position: relative; z-index: 3; display: flex; justify-content: center; gap: 10px; }
+.fd-ways button { height: 56px; padding: 0 26px; transition: background-color theme('transitionDuration.morph'), color theme('transitionDuration.morph'); @apply rounded-full border border-forest text-body font-medium text-forest; }
+@media (hover: hover) { .fd-ways button:hover { @apply bg-deep; } }
+.fd-ways button[aria-pressed='true'] { @apply bg-forest text-paper; }
+
+/* 5. Your seat. */
+.fd-seat .fd-shade { height: 44%; }
+.fd-seat .fd-cam { transform: translateX(-50%); }
+.fd-close { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: clamp(12px, 2vh, 20px); padding: 0 16px clamp(20px, 3.6vh, 40px); text-align: center; }
+
+@media (min-width: 761px) and (max-height: 800px) {
+  .fd-row { width: min(100%, 116svh); }
+  .fd-cut { bottom: 35%; }
+  .fd-split input { bottom: calc(35% - 30px); }
+  .fd-talk { gap: 6px; padding-bottom: 14px; }
+  .fd-move { min-height: 54px; padding-block: 6px; }
+  .fd-moves { min-height: 60px; }
+}
+@media (max-width: 760px) {
+  .fd .fd-marque, .fd .fd-scene { @apply text-scene-phone; }
+  .fd-header { flex-wrap: wrap; padding-top: 12px; }
+  .fd-header .t-brand { @apply text-heading; }
+  .fd .fd-category { position: static; order: 3; flex: 0 0 100%; margin-top: 14px; font-size: 6.7vw; }
+  .fd-room { --camera: 66svh; }
+  .fd-room .fd-set { bottom: 34svh; }
+  .fd-marque { top: 122px; }
+  .fd-shade { height: 58%; background: linear-gradient(to top, theme('colors.paper') 62%, rgb(255 255 255 / 0)); }
+  /* The phone camera pans to the speaker, never past the room's edge. */
+  .fd-cam, .fd-cam[data-close], .fd-seat .fd-cam {
+    --edge: calc((var(--wide) - 100vw) / 2);
+    transform: translateX(-50%) translateX(clamp(-1 * var(--edge), (50 - var(--at)) * var(--wide) / 100, var(--edge)));
+  }
+  .fd-window .fd-cam { transform: none; }
+  .fd-thought { max-width: 140px; padding: 8px 12px; @apply text-body; }
+  .fd-talk { gap: 10px; }
+  .fd-moves { gap: 8px; min-height: 0; }
+  .fd-moves[data-hero-moves='map'] { grid-template-columns: 1fr 1fr; }
+  .fd-moves[data-hero-moves='moves'] { grid-template-columns: 1fr; }
+  .fd-move { min-height: 58px; padding: 8px 16px; }
+
+  .fd-stack { --cam: max(150vw, 560px); --shut: 92px; }
+  .fd-floor, .fd-floor[data-on] { display: flex; height: auto; min-height: 92px; }
+  .fd-floor-text { position: static; order: -1; width: 58%; padding: 0 14px 12px 16px; }
+  .fd-floor-head { min-height: 80px; padding-top: 12px; }
+  .fd-window { position: relative; flex: none; width: 42%; }
+  .fd-window .fd-cam { left: 50%; margin-left: calc(var(--cam) * -0.43); }
+  .fd-window::after { width: 34%; }
+  .fd-floor-more { display: none; }
+  .fd-floor[data-on] { flex-direction: column; }
+  .fd-floor[data-on] .fd-floor-text { width: 100%; }
+  .fd-floor[data-on] .fd-floor-more { display: block; }
+  .fd-floor[data-on] .fd-window { width: 100%; height: 210px; }
+  .fd-floor[data-on] .fd-cam { top: calc(105px - var(--cam) * 0.27); margin-left: calc(var(--cam) * -0.5); }
+  .fd-floor[data-on] .fd-window::after { display: none; }
+
+  .fd-split { --camera: 74svh; }
+  .fd-split .fd-set { bottom: 26svh; }
+  .fd-split > .fd-shade, .fd-seat > .fd-shade { height: 54%; background: linear-gradient(to top, theme('colors.paper') 60%, rgb(255 255 255 / 0)); }
+  .fd-cut { bottom: max(43%, 350px); }
+  .fd-split input { bottom: calc(max(43%, 350px) - 30px); }
+  .fd-two { gap: 20px; }
+
+  .fd-row { width: 190vw; margin: -2vw 0 0 calc(-45vw - 16px); }
+  .fd-ways { gap: 8px; }
+  .fd-ways button { flex: auto; height: 52px; padding: 0 4px; white-space: nowrap; }
+
+  .fd-seat { --camera: 72svh; }
+  .fd-seat .fd-set { bottom: 28svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd-move:hover { transform: none; }
+}

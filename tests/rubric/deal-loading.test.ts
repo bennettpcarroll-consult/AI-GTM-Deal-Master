@@ -73,8 +73,8 @@ describe('deal loading', () => {
       return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]));
     })(join(root, 'src')).filter((file) => /\.tsx?$/.test(file));
     const whole = client.filter((file) => /curriculum\/full'|from '.*curriculum\/(scenarios|arcs|seat_deals)\//.test(readFileSync(file, 'utf8')));
-    // The front door is a server component: it reads every deal at build time and ships none.
-    expect(whole.map((file) => file.slice(root.length + 1))).toEqual(['src/app/page.tsx']);
+    // The front door is a server component and needs no deal at all since 2026-12-23.
+    expect(whole.map((file) => file.slice(root.length + 1))).toEqual([]);
     expect(readFileSync(join(root, 'src/app/page.tsx'), 'utf8')).not.toContain("'use client'");
     expect(budget.jsGzipKb['/room/1/drill-1/']).toBeLessThanOrEqual(350);
   });

@@ -92,7 +92,7 @@ describe('a new learner always goes through setup', () => {
   });
 
   it('the hero demo room never creates a path', () => {
-    expect(read('src/components/home/hero-sandbox.tsx')).not.toMatch(/addOrActivateTrajectory|update\(/);
+    expect(read('src/components/home/hero-room.tsx')).not.toMatch(/addOrActivateTrajectory|useAppState|localStorage/);
   });
 
   it('only an explicit pick creates a path: setup, an added industry or an accepted challenge', () => {
