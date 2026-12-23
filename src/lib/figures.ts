@@ -15,7 +15,7 @@ export const FIGURES = built as unknown as Record<string, [gestures: string, tur
 
 export const figureAngle = (slot: StageSeatSlot): FigureAngle => (slot === 'left' || slot === 'right' ? 'side' : 'front');
 
-/** A figure sits only where their every pose is painted for that seat; anyone else keeps their portrait card. */
+/** A figure can sit only where their every pose is painted for that seat. */
 export const figureFits = (person: number, slot: StageSeatSlot): boolean => `${person}-${figureAngle(slot)}` in FIGURES;
 
 export const figureSrc = (person: number, angle: FigureAngle, pose: FigurePose): string => `/figures/cast-${person}/${angle}-${pose}.webp`;
@@ -61,6 +61,8 @@ const CALMER: Partial<Record<FigurePose, FigurePose>> = { 'leaning-in': 'listeni
 
 /** Nobody mirrors the person beside them: a second seat about to make the same gesture holds a quieter pose instead. */
 export function tableOfFigures(seats: FigureSeat[]): FigureSeat[] {
+  // A whole table or nobody: painted people never sit beside portrait cards.
+  if (!seats.every((seat) => figureFits(seat.person, seat.slot))) return [];
   const shown = new Set<string>();
   const gesture = ({ person, slot }: FigureSeat, pose: FigurePose) => `${pose}:${FIGURES[`${person}-${figureAngle(slot)}`]?.[0][FIGURE_POSES.indexOf(pose)]}`;
   return seats.map((seat) => {

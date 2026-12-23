@@ -11,7 +11,7 @@ import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { BoardroomStage } from './boardroom-stage';
 import type { RoomStageManifest, StageSeatSlot } from '@/lib/room-stages';
-import { figureFits, figurePose, tableOfFigures, type FigureSeat } from '@/lib/figures';
+import { figurePose, tableOfFigures, type FigureSeat } from '@/lib/figures';
 import { SeatFigure } from './seat-figure';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
@@ -182,13 +182,12 @@ export function WideTableStage({
   // The speaker first, so if two people would make the same gesture it is a listener who holds still.
   const order = visibleSeats.map((_, idx) => idx).sort((a, b) => Number(b === activeSeatIdx) - Number(a === activeSeatIdx));
   const figureTable = tableOfFigures(
-    order.flatMap((idx): FigureSeat[] => {
+    order.map((idx): FigureSeat => {
       const seat = visibleSeats[idx]!;
-      const person = archetypes[seat.key]?.avatarIndex;
+      const person = archetypes[seat.key]?.avatarIndex ?? 0;
       const slot = stageSlot(idx);
-      if (person === undefined || !figureFits(person, slot)) return [];
       const speaking = idx === activeSeatIdx && !thinkingSpeaker;
-      return [{ person, slot, pose: candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking) }];
+      return { person, slot, pose: candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking) };
     })
   );
   const figureFor = (idx: number) => {
