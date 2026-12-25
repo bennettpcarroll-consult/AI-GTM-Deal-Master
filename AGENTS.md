@@ -113,6 +113,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/qa-10x.test.ts` | 10x audit briefs, guardrails and intake stay in step; the three-model flywheel's round task, bets (thesis, synergy, trial, kill metric) and convergence counts |
 | `tests/rubric/qa-themes.test.ts` | Recurring outside-QA themes (company-neutral shared lines, no contradictions, no repeats, honest grades) on every path (ratchet `tests/rubric/qa-ratchet.json`) |
 | `tests/rubric/record.test.ts` | Exchange record of the meeting |
+| `tests/rubric/reliability.test.ts` | Reliability (2026-12-25): a browser that refuses to store plays on from memory and the workspace says so; a deal file is requested once and tried twice; a bad link and a failed layout get a branded page |
 | `tests/rubric/reveal.test.ts` | Beat reveal order, skip, dwell, scroll |
 | `tests/rubric/seat-specificity.test.ts` | Company lines are their own: no fallback, no sibling duplicates, rival integrity |
 | `tests/rubric/simulator.test.ts` | Buyer simulator and evidence binding |

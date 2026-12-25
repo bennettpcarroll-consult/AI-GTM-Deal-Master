@@ -10,7 +10,7 @@ export interface DealKey {
 
 type Json = { default: unknown };
 
-async function fetchFile(file: string): Promise<DealPack> {
+async function importFile(file: string): Promise<DealPack> {
   if (file === 'room_lines') {
     const { id: _id, ...roomLines } = ((await import('../../../curriculum/room_lines.json')) as Json).default as Partial<RoomRules>;
     return { roomLines };
@@ -22,6 +22,21 @@ async function fetchFile(file: string): Promise<DealPack> {
   return { seatDeals: [((await import(`../../../curriculum/seat_deals/${id}.json`)) as Json).default as SeatDeal] };
 }
 
+/** Files on their way. A head start and the screen that follows it share one request. */
+const underway = new Map<string, Promise<DealPack>>();
+const RETRY_MS = 400;
+
+/** One quiet second try, for a dropped connection. A file from an older deploy fails twice and goes to the error screen. */
+export function fetchOnce(file: string, read: (file: string) => Promise<DealPack> = importFile): Promise<DealPack> {
+  const waiting = underway.get(file);
+  if (waiting) return waiting;
+  const request = read(file)
+    .catch(() => new Promise((resolve) => setTimeout(resolve, RETRY_MS)).then(() => read(file)))
+    .finally(() => underway.delete(file));
+  underway.set(file, request);
+  return request;
+}
+
 /** True when every line of these deals is in, so a screen can read them now. */
 export function dealsReady(deals: readonly DealKey[]): boolean {
   return deals.every((deal) => missingDealFiles(deal).length === 0);
@@ -31,7 +46,7 @@ export function dealsReady(deals: readonly DealKey[]): boolean {
 export async function loadDeals(deals: readonly DealKey[]): Promise<void> {
   const files = [...new Set(deals.flatMap(missingDealFiles))];
   if (files.length === 0) return;
-  const packs = await Promise.all(files.map(fetchFile));
+  const packs = await Promise.all(files.map((file) => fetchOnce(file)));
   // Asked for twice at once (a head start, then the screen itself): the first one in is enough.
   if (deals.every((deal) => missingDealFiles(deal).length === 0)) return;
   registerDeal({

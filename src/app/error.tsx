@@ -6,6 +6,7 @@ import {
   recoverFromStaleChunk,
 } from "@/components/fresh-build";
 import { FocusScreen } from "@/components/ui";
+import { progressIsSaved } from "@/lib/unsaved";
 
 /**
  * Route error boundary. A screen whose code is from an older deploy reloads itself once (R2/A-201: Brief and
@@ -14,10 +15,8 @@ import { FocusScreen } from "@/components/ui";
  */
 export default function RouteError({
   error,
-  reset,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
 }) {
   const [reloading, setReloading] = useState(false);
   useEffect(() => {
@@ -31,10 +30,7 @@ export default function RouteError({
         <button
           type="button"
           className="btn-primary"
-          onClick={() => {
-            reset();
-            window.location.reload();
-          }}
+          onClick={() => window.location.reload()}
         >
           Reload
         </button>
@@ -42,7 +38,8 @@ export default function RouteError({
     >
       <div className="flex flex-1 items-center justify-center text-center">
         <p className="t-body">
-          This screen did not load. Your progress is saved.
+          This screen did not load.
+          {progressIsSaved() && " Your progress is saved."}
         </p>
       </div>
     </FocusScreen>

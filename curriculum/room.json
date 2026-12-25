@@ -292,6 +292,7 @@
     "signed": "Signed in week {sign} of {close}",
     "signed_late": "Signed in week {sign}, {late} past the quarter"
   },
+  "unsaved": "This browser can’t save. Progress ends with this tab.",
   "deal_card": {
     "position": "Our position",
     "meeting": "Meeting {n} of {total}",

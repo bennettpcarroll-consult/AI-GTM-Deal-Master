@@ -779,6 +779,8 @@ export const roomSchema = z.object({
     backed: nonEmpty,
     accuracy: nonEmpty
   }),
+  /** Shown in the workspace once the browser refuses to store progress. */
+  unsaved: z.string().min(1),
   deal_card: z.object({
     position: nonEmpty,
     meeting: nonEmpty,
