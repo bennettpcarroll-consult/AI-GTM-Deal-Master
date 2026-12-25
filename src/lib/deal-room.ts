@@ -1,4 +1,4 @@
-import { awayFrom, awayFromScene } from './attendance';
+import { awayFrom, awayFromScene, firstHeard } from './attendance';
 import { arcFor, arcInterrupts, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
 import { dealEconomics, formatMoneyK } from './deal-economics';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
@@ -287,6 +287,15 @@ function linkedTo(rc: RoomContext, role: string) {
 function seatOf(rc: RoomContext, speaker: string | undefined): string | undefined {
   const member = rc.arc && Object.values(rc.arc.cast).find((candidate) => candidate.role === speaker);
   return member ? castLabel(member) : speaker;
+}
+
+/** The deal's champion as this room names them. An authored deal's own, never the scenario's underneath: nobody there has met that person. */
+export function championOf(rc: RoomContext): string {
+  if (!rc.arc) return rc.vertical.buyer_reveals.champion.speaker;
+  const { pillars } = rc.arc.arc;
+  const pillar = pillars.find((each) => each.drills.some((drill) => drill.beats.some((beat) => beat.signal === 'champion')));
+  const id = pillar?.drills.flatMap((drill) => drill.beats).find((beat) => beat.signal === 'champion')?.speaker;
+  return castLabel(pillar?.cast.find((member) => member.id === id) ?? pillars[0]!.cast[0]!);
 }
 
 /** The next objection nobody has voiced: from someone whose job a miss touched, else someone left cold, else the next in line. */
@@ -1185,6 +1194,8 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
   const meeting = (input.tier - 1) * 3 + input.drillIndex + 1;
+  const interrupt = interruptFor(curriculum, input);
+  const heard = arcScene && input.mode === 'drill' ? firstHeard(arcScene.arc.pillars) : null;
   if (!arcScene && input.mode === 'drill' && scenario.deal.commitments && meeting >= 9) {
     plan.push({ kind: 'commit', skillId: 'next_step_control', signal: COMMIT_SIGNAL[meeting as CommitMeeting], meeting: meeting as CommitMeeting });
   }
@@ -1198,10 +1209,10 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     answers: objectionAnswers(cluster, vertical, seat),
     objections: freshObjections(payload.objection_queue, input.heardObjections ?? []),
     roles,
-    away: arcScene ? awayFromScene(arcScene) : [],
+    away: arcScene ? awayFromScene(arcScene, (id) => (heard?.get(id) ?? 0) > meeting, Boolean(interrupt)) : [],
     labelFor,
     arc: arcScene,
-    interrupt: interruptFor(curriculum, input),
+    interrupt,
     streak: !arcScene && input.mode === 'drill' && input.drillIndex === pressureFor(curriculum, input).streak,
     tier: input.tier,
     ...(seat ? { seat } : {}),

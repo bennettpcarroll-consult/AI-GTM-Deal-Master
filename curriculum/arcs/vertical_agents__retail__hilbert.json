@@ -4,7 +4,7 @@
   "vertical": "retail",
   "seat": "hilbert",
   "account": {
-    "signing": {"limit_k": 200, "co_signer": "CFO", "volume_holder": "Siti Rahman, Finance Director, Customer", "volume": "about 4 million rebel club members", "year_one_share_pct": 100, "growth_pct": 0},
+    "signing": {"limit_k": 200, "co_signer": "CFO", "over_limit": {"who": "Mateo Ruiz, Chief Customer Officer", "co_signs": false}, "term_says": "the CFO co-signs", "volume_holder": "Siti Rahman, Finance Director, Customer", "volume": "about 4 million rebel club members", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Super Retail Group",
     "summary": "Four brands and 13.1 million active club members who drive 85.5% of sales. Member offers go out every week, and nobody can say which ones earned their discount.",
     "intel": [

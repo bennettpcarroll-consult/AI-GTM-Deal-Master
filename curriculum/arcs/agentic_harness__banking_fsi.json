@@ -7,7 +7,7 @@
     "veto": "helen",
     "veto_reason": "The Chief Risk Officer co-signs anything model risk flags, and she can veto it.",
     "value": {"amount": "About A$310k a year", "basis": "Simulated: 20,000 agent runs a day at thirty steps, priced per trace unit."},
-    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Grace Kim, Head of FinOps", "volume": "20,000 agent runs a day", "year_one_share_pct": 60, "growth_pct": 25},
+    "signing": {"limit_k": 250, "co_signer": "CFO", "over_limit": {"who": "Katrin Brandt, Chief Risk Officer", "co_signs": true}, "term_says": "Andre signs if", "volume_holder": "Grace Kim, Head of FinOps", "volume": "20,000 agent runs a day", "year_one_share_pct": 60, "growth_pct": 25},
     "name": "National Australia Bank",
     "summary": "In this simulation, NAB has dozens of AI agents built and only a handful in production."
   },

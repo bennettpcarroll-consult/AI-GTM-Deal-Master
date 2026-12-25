@@ -4,7 +4,7 @@
   "vertical": "telco",
   "seat": "wonderful",
   "account": {
-    "signing": {"limit_k": 300, "co_signer": "CFO", "volume_holder": "Lucia Herrera, Finance Director, Consumer", "volume": "about 1.6 million billing calls a year", "year_one_share_pct": 100, "growth_pct": 0},
+    "signing": {"limit_k": 300, "co_signer": "CFO", "over_limit": {"who": "Malcolm Grant, Executive Director, Customer Service", "co_signs": false}, "term_says": "the CFO joins", "volume_holder": "Lucia Herrera, Finance Director, Consumer", "volume": "about 1.6 million billing calls a year", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Telstra",
     "summary": "Agentforce already supports more than a thousand contact centre staff, and billing and payments is next on its roadmap. Most consumer service is digital now. The billing calls left are the ones that need a change in the billing system.",
     "intel": [

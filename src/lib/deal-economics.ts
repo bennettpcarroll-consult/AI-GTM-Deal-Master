@@ -60,6 +60,11 @@ export type DealEconomics = {
   coSigner: string;
   /** A 3-year term goes to the co-signer. The limit is a yearly one, so it is never compared with a 3-year total. */
   coSigned: boolean;
+  /**
+   * An authored deal whose buyers have not named the term's signer yet: who they did say signs above the limit. The money
+   * never names a signer nobody in the deal has mentioned (it said the CFO signs right after the buyer said Katrin does).
+   */
+  overLimit: { name: string; coSigns: boolean } | null;
   /** Today's volume, in the buyer's words. */
   volume: string;
 };
@@ -81,8 +86,9 @@ export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): D
   const { scenario, signing } = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
   const { consumption_profile: account } = scenario;
   // An authored arc states its own signers and volume; every other deal reads its scenario's.
+  const termNamed = !signing || trajectory.sessions.some((session) => session.transcript.some((turn) => turn.speaker === 'buyer' && turn.content.includes(signing.term_says)));
   const profile = signing
-    ? { share: signing.year_one_share_pct, growth: signing.growth_pct, holder: signing.volume_holder, volume: signing.volume, limit: signing.limit_k, coSigner: signing.co_signer, coSigned: true }
+    ? { share: signing.year_one_share_pct, growth: signing.growth_pct, holder: signing.volume_holder, volume: signing.volume, limit: signing.limit_k, coSigner: signing.co_signer, coSigned: termNamed }
     : {
         share: account.year_one_share_pct,
         growth: account.growth_pct,
@@ -109,8 +115,17 @@ export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): D
     signingLimitK: profile.limit,
     coSigner: profile.coSigner,
     coSigned: profile.coSigned,
+    overLimit: signing?.over_limit && !termNamed ? { name: signing.over_limit.who.split(',')[0]!, coSigns: signing.over_limit.co_signs } : null,
     volume: profile.volume
   };
+}
+
+/** Who signs above the limit, before anyone has named the term's signer: "Over A$250k, Katrin Brandt co-signs". `short` drops the verb for a narrow cell. */
+export function overLimitLine(economics: DealEconomics, words: { over: string; over_signs: string; over_co_signs: string }, short = false): string | null {
+  const { overLimit, signingLimitK } = economics;
+  if (!overLimit || !signingLimitK) return null;
+  const template = short ? words.over : overLimit.coSigns ? words.over_co_signs : words.over_signs;
+  return template.replace('{limit}', formatMoneyK(signingLimitK)).replace('{name}', short ? overLimit.name.split(' ')[0]! : overLimit.name);
 }
 
 /** The one money line: "A$336k Year 1 · Simulated" once the volume is proven, else who holds it. */
@@ -170,7 +185,7 @@ export function deskStamp(verdict: DeskVerdict, slipped: boolean): 'approved' | 
 export function deskLine(
   economics: DealEconomics,
   outcome: DeskOutcome,
-  words: { approved: string; sized: string; need: string; unsized: string; none: string; soft: string; walked: string; cosign: string; conceded: string; now: string; traded: string }
+  words: { approved: string; sized: string; need: string; unsized: string; none: string; soft: string; walked: string; cosign: string; over: string; over_signs: string; over_co_signs: string; conceded: string; now: string; traded: string }
 ): string {
   const verdict = deskVerdict(outcome);
   const amount = formatMoneyK(economics.yearOneK);
@@ -184,6 +199,8 @@ export function deskLine(
   if (traded) return `${line}${traded}`;
   if (verdict === 'sized') return outcome.need ? `${line}${words.need.replace('{need}', outcome.need)}` : line;
   // Who signs is deal state (Round 14, T6): once the economic buyer has named them, a 3-year commit says who must still sign.
+  const over = outcome.signerKnown ? overLimitLine(economics, words) : null;
+  if (over) return `${line} · ${over}`;
   return outcome.signerKnown && economics.coSigned
     ? `${line}${words.cosign.replace('{signer}', economics.coSigner).replace('{amount}', formatMoneyK(economics.threeYearK))}`
     : line;
@@ -258,13 +275,16 @@ export interface CostSheet {
 export function costSheet(
   economics: DealEconomics,
   ebName: string,
-  words: { volume: string; year_one: string; three_year: string; share: string; off: string; signs: string; why_cosign: string; why_commit: string }
+  words: { volume: string; year_one: string; three_year: string; share: string; off: string; signs: string; why_cosign: string; why_commit: string },
+  over: { over: string; over_signs: string; over_co_signs: string; term_co_signs: string }
 ): CostSheet {
   const fillWords = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
   // A discounted figure says so, or the share and the amount would not add up.
   const off = economics.discountPct > 0 ? fillWords(words.off, { pct: economics.discountPct }) : '';
   const committed = `${fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) })}${off}`;
-  const signerWrong = economics.coSigned;
+  // Before the buyers name the term's signer, the wrong name is put right by who they said signs over the limit.
+  const above = overLimitLine(economics, over);
+  const signerWrong = economics.coSigned || above !== null;
   const yearOne = signerWrong
     ? committed
     : fillWords(words.share, { pct: 100, amount: formatMoneyK(economics.runRateK) });
@@ -278,14 +298,16 @@ export function costSheet(
     index === 1 && !signerWrong
       ? { ...row, value: committed }
       : index === 2 && signerWrong
-        ? { ...row, value: fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: economics.coSigner }) }
+        ? { ...row, value: fillWords(economics.overLimit?.coSigns ? over.term_co_signs : words.signs, { amount: formatMoneyK(economics.threeYearK), name: economics.overLimit?.name ?? economics.coSigner }) }
         : row
   );
   return {
     rows,
     fixed,
     wrong: signerWrong ? 2 : 1,
-    why: signerWrong
+    why: above
+      ? `${above}.`
+      : signerWrong
       ? fillWords(words.why_cosign, { signer: economics.coSigner, name: ebName })
       : fillWords(words.why_commit, { pct: economics.yearOneSharePct })
   };

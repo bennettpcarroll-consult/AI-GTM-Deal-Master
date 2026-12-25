@@ -30,9 +30,27 @@ export function awayFrom<T extends { name?: string; role: string }>(committee: r
 
 type Scene = { beats: Arc['pillars'][number]['drills'][number]['beats']; cast: Record<string, { id: string; name: string; role: string }> };
 
-/** The people an authored scene leaves out: no beat or reply is theirs, and the others name them. */
-export function awayFromScene(scene: Scene): string[] {
+/** The meeting each person of an authored deal first speaks in, 1 to 12. Somebody with no line at all is left out. */
+export function firstHeard(pillars: readonly { drills: readonly { beats: Scene['beats'] }[] }[]): Map<string, number> {
+  const first = new Map<string, number>();
+  pillars.flatMap((pillar) => pillar.drills).forEach((drill, index) => {
+    for (const beat of drill.beats) for (const id of [beat.speaker, ...beat.options.map((option) => option.reply_by)]) if (id && !first.has(id)) first.set(id, index + 1);
+  });
+  return first;
+}
+
+/**
+ * The people an authored scene leaves out: no beat or reply is theirs, and the others name them, or you have not met them
+ * yet (`later`). "Eleni joins" in meeting 3 cannot follow two meetings with Eleni sitting there in silence. `joined` says
+ * somebody outside the scene cuts in, so they hold a chair too.
+ */
+export function awayFromScene(scene: Scene, later: (id: string) => boolean = () => false, joined = false): string[] {
   const voices = new Set(scene.beats.flatMap((beat) => [beat.speaker, ...beat.options.flatMap((option) => (option.reply_by ? [option.reply_by] : []))]));
   const lines = scene.beats.flatMap((beat) => [beat.line, ...beat.options.flatMap((option) => [option.text, option.reply])]);
-  return awayFrom(Object.values(scene.cast), (person) => voices.has(person.id), lines).map((person) => `${person.name}, ${person.role}`);
+  const people = Object.values(scene.cast);
+  const named = awayFrom(people, (person) => voices.has(person.id), lines);
+  const unmet = people.filter((person) => !named.includes(person) && !voices.has(person.id) && later(person.id));
+  // A table is never one buyer alone: where only the speaker would be left, one colleague nobody talks about sits in.
+  if (people.length - named.length - unmet.length + (joined ? 1 : 0) < 2) unmet.shift();
+  return people.filter((person) => named.includes(person) || unmet.includes(person)).map((person) => `${person.name}, ${person.role}`);
 }

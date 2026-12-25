@@ -208,7 +208,7 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between gap-4 py-4">
               <div className="flex flex-col gap-0.5">
                 <span className="t-body font-medium text-ink">Sound &amp; haptics</span>
-                <span className="t-small text-slate">Subtle chimes on verified signals and meeting transitions</span>
+                <span className="t-small text-slate">Subtle chimes on proven signals and meeting transitions</span>
               </div>
               <button
                 type="button"

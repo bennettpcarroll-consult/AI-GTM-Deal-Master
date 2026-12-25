@@ -74,6 +74,13 @@ export function proofLevels(meetings: readonly Pick<Meeting, 'tier' | 'drillId' 
   return levels;
 }
 
+/** The level a signal proven in the meeting being played reads at: a second meeting confirms it, the same one again does not. */
+export function liveLevel(prior: readonly BoardRow[], signal: SignalId, meeting: number | null): ProofLevel {
+  const row = prior.find((candidate) => candidate.signal === signal);
+  if (row?.state !== 'proven') return 'claimed';
+  return row.level === 'claimed' && row.meetingNumber !== meeting ? 'corroborated' : (row.level ?? 'claimed');
+}
+
 /** The board after every drill of this deal, plus an optional meeting not yet saved (the debrief's own). */
 export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, 'sessions'>, current?: Meeting): BoardRow[] {
   const meetings: Meeting[] = [...trajectory.sessions.filter((session) => session.mode === 'drill'), ...(current ? [current] : [])];

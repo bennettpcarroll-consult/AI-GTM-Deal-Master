@@ -185,7 +185,7 @@ export function AppShell({
               ))}
             </ol>
             <p className="t-small mt-3 tabular-nums">
-              {forecast.verified}/{forecast.slots} signals verified
+              {forecast.verified}/{forecast.slots} signals proven
             </p>
           </>
         )

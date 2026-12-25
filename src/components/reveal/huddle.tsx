@@ -127,7 +127,7 @@ export function Huddle({
           </ol>
         </HuddleSplitLayout>
         <div className="mt-6 flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
-        <div className="mt-6 flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div data-phone-dock="" className="phone-dock phone-dock-card mt-6 flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="hidden min-w-0 sm:block">{footer}</div>
           <button type="button" className="btn-primary w-full shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
             <span>{walkIn}</span>

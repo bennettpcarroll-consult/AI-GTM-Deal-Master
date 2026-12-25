@@ -1,6 +1,6 @@
 import { caseTracks, casesFor } from './cases';
 import { playerById, seatsFor, seatVerticals, type Competition } from './competition';
-import { dealAccount, scenarioFor, type Curriculum } from './curriculum/load';
+import { dealAccount, type Curriculum } from './curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from './curriculum/ids';
 
 const LAYER_BASE_K: Record<ClusterId, number> = {
@@ -95,10 +95,11 @@ export function buildDealCatalog(curriculum: Curriculum, competition: Competitio
           null;
         const rivalName = rivalId ? (playerById(competition, clusterId, rivalId)?.name ?? null) : null;
         const account = dealAccount(curriculum, clusterId, verticalId, seat.id);
-        const profile = scenarioFor(curriculum, clusterId, verticalId, seat.id).consumption_profile;
+        // An authored deal commits its own share, never the one of the scenario underneath it.
+        const share = account.signing?.year_one_share_pct ?? account.scenario.consumption_profile.year_one_share_pct;
         const authored = authoredRunRateK(account.value?.amount);
         const runRateK = authored ?? Math.round(((LAYER_BASE_K[clusterId] ?? 400) * (VERTICAL_MULTIPLIER[verticalId] ?? 1)) / 10) * 10;
-        const yearOneK = Math.round((runRateK * profile.year_one_share_pct) / 100);
+        const yearOneK = Math.round((runRateK * share) / 100);
 
         deals.push({
           key,

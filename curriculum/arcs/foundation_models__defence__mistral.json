@@ -4,7 +4,7 @@
   "vertical": "defence",
   "seat": "mistral",
   "account": {
-    "signing": {"limit_k": 600, "co_signer": "CFO", "volume_holder": "Jisoo Park, Director, ICT Finance", "volume": "9,000 defect reports a month", "year_one_share_pct": 40, "growth_pct": 8},
+    "signing": {"limit_k": 600, "co_signer": "CFO", "over_limit": {"who": "Rafael Ortega, Chief Information Officer", "co_signs": false}, "term_says": "Hiroshi signs anything over", "volume_holder": "Jisoo Park, Director, ICT Finance", "volume": "9,000 defect reports a month", "year_one_share_pct": 40, "growth_pct": 8},
     "name": "Defence CASG",
     "summary": "Defence's Capability Acquisition and Sustainment Group. In this simulation, engineers search thousands of manual pages on an air-gapped network, defect reports close late, and every model change goes back through accreditation.",
     "intel": [

@@ -7,6 +7,7 @@ import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
 import { OnRecord } from '@/components/brief/on-record';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
+import { firstTable } from '@/lib/brief-faces';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { ProvenanceChip } from '@/components/provenance-chip';
 import { RolePortrait } from '@/components/reveal/role-portrait';
@@ -60,8 +61,9 @@ export default function BriefAccountPage() {
   const faces = briefFaces(curriculum, trajectory, brief);
   const veto = brief.people.find((person) => person.veto);
   const rival = brief.company?.rival;
-  const first = brief.people.filter((person) => person.pillar === 1);
-  const later = brief.people.filter((person) => person.pillar > 1);
+  const table = firstTable(curriculum, trajectory, brief);
+  const first = brief.people.filter((person) => table.has(person.name));
+  const later = brief.people.filter((person) => !table.has(person.name));
   const nameOf = (role: string) => {
     const person = brief.people.find((candidate) => candidate.role === role);
     return person ? (person.name === person.role ? (faces[person.name]?.firstName ?? role) : person.name.split(' ')[0]!) : role;
@@ -140,7 +142,7 @@ export default function BriefAccountPage() {
               </summary>
               <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {later.map((person) => (
-                  <PersonRow key={person.name} person={person} face={faces[person.name]} nameOf={nameOf} />
+                  <PersonRow key={person.name} person={person} face={faces[person.name]} nameOf={nameOf} detail={person.pillar === 1} />
                 ))}
               </ul>
             </details>

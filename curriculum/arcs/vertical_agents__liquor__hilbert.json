@@ -4,7 +4,7 @@
   "vertical": "liquor",
   "seat": "hilbert",
   "account": {
-    "signing": {"limit_k": 150, "co_signer": "CFO", "volume_holder": "Jisoo Park, Finance Director, Retail", "volume": "about 2.5 million members on personalised offers", "year_one_share_pct": 100, "growth_pct": 0},
+    "signing": {"limit_k": 150, "co_signer": "CFO", "over_limit": {"who": "Rafael Ortega, Chief Customer and Digital Officer", "co_signs": false}, "term_says": "the CFO joins", "volume_holder": "Jisoo Park, Finance Director, Retail", "volume": "about 2.5 million members on personalised offers", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Dan Murphy's",
     "summary": "Price leadership won share and cost 86 bps of retail margin. My Dan's offers already run on in-house machine learning. The open question is how deep each offer goes, and for whom.",
     "intel": [

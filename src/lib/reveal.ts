@@ -69,7 +69,7 @@ interface Span {
   mark?: 'setup-show' | 'options';
   /** The spoken line that takes the table when this span starts. */
   spot?: string;
-  /** Proof keeps its full reading time whatever the player's pace. */
+  /** Proof, and every answer you earned, keeps its full reading time whatever the player's pace. */
   full?: boolean;
 }
 
@@ -270,7 +270,9 @@ export function planReveal(input: RevealInput): RevealPlan {
         if (index > 0) spans.push({ beat, motion: 0, dwell: MOTION.beat.handoff });
         const words = countWords(turn.content);
         const proves = input.outcome?.evidence?.level === 'verbatim' && input.outcome.evidence.turnId === turn.id;
-        spans.push({ beat, motion: MOTION.dur.rise, dwell: proves || !miss ? proofDwellMs(words) : replyDwellMs(words), full: proves, spot: turn.id });
+        // Half an answer is still evidence ("Security pushed back hardest"), so only a miss takes the quicker pace.
+        const earned = proves || !miss;
+        spans.push({ beat, motion: MOTION.dur.rise, dwell: earned ? proofDwellMs(words) : replyDwellMs(words), full: earned, spot: turn.id });
       });
     }
     if (beat === 'read') spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(input.catchWords ?? 0) });

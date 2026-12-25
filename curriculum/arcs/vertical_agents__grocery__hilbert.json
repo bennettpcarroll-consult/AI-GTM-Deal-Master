@@ -4,7 +4,7 @@
   "vertical": "grocery",
   "seat": "hilbert",
   "account": {
-    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Deepa Nair, Finance Director, Commercial", "volume": "about 4 million members on targeted offers", "year_one_share_pct": 100, "growth_pct": 0},
+    "signing": {"limit_k": 250, "co_signer": "CFO", "over_limit": {"who": "Lachlan Reid, Chief Customer Officer", "co_signs": false}, "term_says": "the CFO joins", "volume_holder": "Deepa Nair, Finance Director, Commercial", "volume": "about 4 million members on targeted offers", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Coles Supermarkets",
     "summary": "Over ten million active Flybuys members and a plan for fewer, deeper, more targeted promotions. Coles already scales its own AI offers. Nobody can yet say how deep each one should go.",
     "intel": [

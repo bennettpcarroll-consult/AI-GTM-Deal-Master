@@ -149,7 +149,12 @@ describe('deal truth: the words match the state', () => {
   });
   it('a lost meeting names its own missed targets, and nothing already proven is called open', () => {
     expect(room).toMatch(/!grade\.passed\s*\? grade\.targetSignals\.filter/);
-    expect(room).toMatch(/previousState === 'proven'\s*\? 'Confirmed'/);
+    // The debrief, the ledger and the room name proof in the deal board's own words (2026-12-25): no second vocabulary.
+    expect(room).toContain("return words[row.level ?? 'claimed'];");
+    expect(room).toContain('curriculum.room.board[liveLevel(priorBoard, captured, meetingNumber)]');
+    for (const file of ['src/components/room/debrief.tsx', 'src/components/room/table.tsx', 'src/components/reveal/deal-sheet.tsx', 'src/components/app-shell.tsx', 'src/components/room-session.tsx']) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(/'(?:Verified|Confirmed|Unlocked|Opened)(?: again)?'|>Opened ·|signals? (?:not )?verified/);
+    }
     expect(room).toContain("deskStamp(deskVerdict(deskOutcome), Boolean(after.slipped))");
   });
 });

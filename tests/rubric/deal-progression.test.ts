@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { awayFrom, isNamedIn } from '../../src/lib/attendance';
+import { awayFrom, firstHeard, isNamedIn } from '../../src/lib/attendance';
 import { dealBrief } from '../../src/lib/brief';
+import { firstTable } from '../../src/lib/brief-faces';
+import { loadCompetition } from '../../src/lib/competition';
 import { coachRead } from '../../src/lib/coach-read';
 import { arcFor, dealAccount, loadCurriculum } from '../../src/lib/curriculum/load';
 import type { Tier } from '../../src/lib/curriculum/schema';
-import { dealEconomics, deskStamp, deskVerdict, PROCUREMENT } from '../../src/lib/deal-economics';
-import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, meetingTargets, roomDone, seated, seatPostureFor, setUpRoom, type MoveKind, type RoomContext, type RoomInput, type RoomState } from '../../src/lib/deal-room';
+import { buildDealCatalog } from '../../src/lib/deal-catalog';
+import { dealEconomics, deskStamp, deskVerdict, overLimitLine, PROCUREMENT } from '../../src/lib/deal-economics';
+import { carryFrom, championOf, chooseMove, committeeSeats, currentBeat, meetingSpeakers, meetingTargets, roomDone, seated, seatPostureFor, setUpRoom, type MoveKind, type RoomContext, type RoomInput, type RoomState } from '../../src/lib/deal-room';
 import { allPaths, type PathKey } from '../../src/lib/paths';
 import type { Trajectory } from '../../src/lib/store';
 
@@ -19,6 +22,8 @@ const paths = allPaths(curriculum);
 const MEETINGS = Array.from({ length: 12 }, (_, index) => index + 1);
 /** The most accounts one buyer line may be said in (was 58 before every account got its own wording). Lower it, never raise it. */
 const SHARED_BY_MAX = 22;
+/** Meetings where a colleague sits in before their own first line, because the scene has one buyer. Lower it, never raise it. */
+const EARLY_MAX = 6;
 
 const deal = (path: PathKey): Trajectory => ({ id: path.where, clusterId: path.clusterId, verticalId: path.verticalId, ...(path.seatId ? { seatId: path.seatId } : {}), createdAt: '2026-12-23T00:00:00.000Z', sessions: [], drills: {}, boss: {} });
 const open = (path: PathKey, meeting: number, more: Partial<RoomInput> = {}) => setUpRoom(curriculum, { ...path, tier: Math.ceil(meeting / 3) as Tier, mode: 'drill', drillIndex: (meeting - 1) % 3, ...more });
@@ -107,7 +112,79 @@ describe('deal progression: one account, one story', () => {
   });
 });
 
+describe('deal progression: authored deals never borrow the account underneath them', () => {
+  const authored = paths.flatMap((path) => {
+    const arc = arcFor(curriculum, path.clusterId, path.verticalId, path.seatId);
+    return arc ? [{ path, arc, cast: arc.pillars.flatMap((pillar) => pillar.cast) }] : [];
+  });
+
+  it('names a signer only once a buyer has: over the limit first, then the term, in the buyers’ own words', () => {
+    for (const { path, arc, cast } of authored) {
+      const { signing } = arc.account;
+      const held: Trajectory['sessions'] = [];
+      const says = (meeting: number) => buyerLines(meetings.find((each) => each.path === path && each.meeting === meeting)!.won);
+      expect(cast.map((member) => `${member.name}, ${member.role}`), path.where).toContain(signing.over_limit.who);
+      const [name, ...role] = signing.over_limit.who.split(', ');
+      const first = name!.split(' ')[0]!;
+      const verb = signing.over_limit.co_signs ? /\bco-signs\b/ : /\bsigns\b/;
+      expect(says(2).some((line) => verb.test(line) && isNamedIn({ name: name!, role: role.join(', ') }, line)), `${path.where}: meeting 2 names ${first}`).toBe(true);
+      let named = false;
+      for (const meeting of MEETINGS) {
+        const { won } = meetings.find((each) => each.path === path && each.meeting === meeting)!;
+        held.push({ mode: 'drill', transcript: won.sim.turns } as unknown as Trajectory['sessions'][number]);
+        named ||= says(meeting).some((line) => line.includes(signing.term_says));
+        const economics = dealEconomics(curriculum, { ...deal(path), sessions: held });
+        expect(economics.coSigned, `${path.where} meeting ${meeting}`).toBe(named);
+        const over = overLimitLine(economics, curriculum.room.deal_desk);
+        if (named) expect(over, `${path.where} meeting ${meeting}`).toBeNull();
+        else expect(over, `${path.where} meeting ${meeting}`).toContain(first);
+      }
+      expect(named, `${path.where}: a buyer names the term's signer by meeting 12`).toBe(true);
+    }
+  });
+
+  it('prices the deal the same in the picker as in the room, and names its own champion and links', () => {
+    for (const card of buildDealCatalog(curriculum, loadCompetition())) {
+      const path = { clusterId: card.clusterId, verticalId: card.verticalId, seatId: card.seatId, where: card.key } as PathKey;
+      expect(card.yearOneK, card.key).toBe(dealEconomics(curriculum, deal(path)).yearOneK);
+    }
+    for (const { path, cast } of authored) {
+      const { rc } = open(path, 7);
+      expect(cast.map((member) => `${member.name}, ${member.role}`), path.where).toContain(championOf(rc));
+      const { people } = dealBrief(curriculum, deal(path));
+      for (const person of people) if (person.link) expect(people.map((other) => other.role), `${path.where}: ${person.name}`).toContain(person.link.to);
+    }
+  });
+});
+
 describe('deal progression: who is in the room', () => {
+  it('prepares you for the people who really sit in meeting 1, on every path', () => {
+    for (const path of paths) {
+      const { rc, state, payload } = open(path, 1);
+      const chairs = seated(committeeSeats(rc.arc, payload.personas, meetingSpeakers(rc, state), rc.away)).map((seat) => seat.key);
+      const brief = dealBrief(curriculum, deal(path));
+      const table = firstTable(curriculum, deal(path), brief);
+      const listed = brief.people.filter((person) => table.has(person.name)).map((person) => (rc.arc ? `${person.name}, ${person.role}` : person.role));
+      expect([...listed].sort(), path.where).toEqual([...chairs].sort());
+    }
+  });
+
+  it('seats nobody before the meeting they first speak in: a person who joins later has not been sitting there', () => {
+    let early = 0;
+    for (const { where, meeting, rc, state, payload } of meetings) {
+      if (!rc.arc) continue;
+      const heard = firstHeard(rc.arc.arc.pillars);
+      const chairs = seated(committeeSeats(rc.arc, payload.personas, meetingSpeakers(rc, state), rc.away)).map((seat) => seat.key);
+      const speaking = meetingSpeakers(rc, state);
+      const unmet = Object.values(rc.arc.cast).filter((member) => !speaking.some((who) => who === member.role || who.startsWith(`${member.name},`)) && (heard.get(member.id) ?? 0) > meeting && chairs.includes(`${member.name}, ${member.role}`));
+      // Meeting 2 of some deals is one buyer's scene, and a table is never one buyer alone: one colleague sits in there.
+      if (unmet.length > 0) expect([meeting, unmet.length, chairs.length], where).toEqual([2, 1, 2]);
+      early += unmet.length;
+    }
+    expect(early, 'only ever falls').toBeLessThanOrEqual(EARLY_MAX);
+  });
+
+
   it('never seats somebody the others talk about as absent, and never hands them a line', () => {
     let away = 0;
     for (const { where, rc, state, payload, won } of meetings) {

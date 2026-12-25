@@ -192,6 +192,8 @@ export const SPACE_NAMED = {
   'icon-inset': '0.625rem',
   /** Clearance above the fixed tab bar. */
   nav: '7rem',
+  /** The phone tab bar's height, so a docked action can sit right above it. */
+  tabbar: 'calc(3.375rem + max(env(safe-area-inset-bottom), 0.75rem))',
   /** A 72px path node. */
   node: '4.5rem',
   /** A desktop presence at the table: 56px, so the ring and initials read across the frame. */

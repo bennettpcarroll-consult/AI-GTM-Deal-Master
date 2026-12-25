@@ -180,7 +180,7 @@ export function HuddleView({
   const ebBy = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
   const sheet =
     delegating && huddlePicked && yearOne && selectedId?.startsWith('del-roi') && ebBy
-      ? costSheet(economics, memoryName(ebBy), curriculum.room.cost_sheet)
+      ? costSheet(economics, memoryName(ebBy), curriculum.room.cost_sheet, curriculum.room.deal_desk)
       : null;
 
   return (

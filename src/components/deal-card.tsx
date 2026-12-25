@@ -11,7 +11,7 @@ import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { boardSeenSnapshot, dealBoard, signalSignature, unseenBoardCounts } from '@/lib/deal-board';
 import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
-import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
+import { dealEconomics, formatMoneyK, overLimitLine } from '@/lib/deal-economics';
 import { meetingMission, meetingTargets } from '@/lib/deal-mission';
 import { dealHeader } from '@/lib/deal-header';
 import { DealBoard } from './deal-board';
@@ -428,7 +428,11 @@ export function DealCard({
   const figure = sized ? formatMoneyK(economics.yearOneK) : words.not_sized;
   const threeYear = sized ? formatMoneyK(economics.threeYearK) : words.not_sized;
   const threeYearSub =
-    sized && ebRow?.state === 'proven' && economics.coSigned ? fill(words.over_limit, { signer: economics.coSigner }) : null;
+    sized && ebRow?.state === 'proven'
+      ? economics.coSigned
+        ? fill(words.over_limit, { signer: economics.coSigner })
+        : overLimitLine(economics, curriculum.room.deal_desk, true)
+      : null;
   const vetoSummary = veto
     ? vetoCold
       ? `${firstWord(vetoName)} · ${curriculum.room.posture.guarded}`
@@ -574,11 +578,13 @@ export function DealCard({
               }
             }}
           />
-          {ebRow?.state === 'proven' && economics.coSigned && (
+          {ebRow?.state === 'proven' && (economics.coSigned || economics.overLimit) && (
             <p className="t-small text-charcoal">
               <span className="font-medium text-ink">{words.signs}</span>
               {' · '}
-              {fill(words.signs_sub, { signer: economics.coSigner, amount: formatMoneyK(economics.threeYearK) })}
+              {economics.coSigned
+                ? fill(words.signs_sub, { signer: economics.coSigner, amount: formatMoneyK(economics.threeYearK) })
+                : `${overLimitLine(economics, curriculum.room.deal_desk)} · ${curriculum.room.economics.simulated}`}
             </p>
           )}
         </div>
@@ -701,20 +707,23 @@ export function DealCard({
       </div>
     ) : null;
 
+  // On a phone the one action is docked above the tab bar: it sat a full screen below the first view.
   const actionButton = (
-    <Link
-      href={node.href}
-      data-deal-action=""
-      onClick={() => {
-        // Starting the meeting retires the entry brief, for this deal and for good.
-        completeOnboarding('onb_first_arrival');
-        markOnboardingDeal(trajectory.id);
-      }}
-      className="btn-primary min-h-11 w-full shrink-0 text-small sm:w-auto sm:px-5 lg:ml-auto">
-      <span>{action}</span>
-      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>
-    </Link>
+    <div data-phone-dock="" className="phone-dock phone-dock-tabbar">
+      <Link
+        href={node.href}
+        data-deal-action=""
+        onClick={() => {
+          // Starting the meeting retires the entry brief, for this deal and for good.
+          completeOnboarding('onb_first_arrival');
+          markOnboardingDeal(trajectory.id);
+        }}
+        className="btn-primary min-h-11 w-full shrink-0 text-small sm:w-auto sm:px-5 lg:ml-auto">
+        <span>{action}</span>
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>
+      </Link>
+    </div>
   );
 
   const sequenceContent = renderSequence

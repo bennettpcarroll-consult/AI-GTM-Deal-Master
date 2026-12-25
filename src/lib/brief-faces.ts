@@ -1,6 +1,6 @@
 import type { DealBrief } from '@/lib/brief';
 import { arcFor, type Curriculum } from '@/lib/curriculum/load';
-import { setUpRoom } from '@/lib/deal-room';
+import { committeeSeats, meetingSpeakers, seated, setUpRoom } from '@/lib/deal-room';
 import { assignRoomArchetypes, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
 
@@ -35,4 +35,11 @@ export function briefFaces(curriculum: Curriculum, trajectory: Trajectory, brief
     if (face) faces[person.name] = face;
   }
   return faces;
+}
+
+/** The brief's people who really sit in meeting 1, read from the table that meeting sets. The rest come later in the deal. */
+export function firstTable(curriculum: Curriculum, trajectory: Trajectory, brief: DealBrief): Set<string> {
+  const { rc, state, payload } = setUpRoom(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier: 1, mode: 'drill', drillIndex: 0, attempt: 0 });
+  const chairs = new Set(seated(committeeSeats(rc.arc, payload.personas, meetingSpeakers(rc, state), rc.away)).map((seat) => seat.key));
+  return new Set(brief.people.filter((person) => chairs.has(rc.arc ? `${person.name}, ${person.role}` : person.role)).map((person) => person.name));
 }

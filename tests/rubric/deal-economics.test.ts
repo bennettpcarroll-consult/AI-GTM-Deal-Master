@@ -151,12 +151,12 @@ describe('between meetings and on paper (Round 14, W3)', () => {
   it('catch the row: every path\'s cost sheet has three rows and exactly one Finance would send back', () => {
     for (const path of allPaths(curriculum)) {
       const economics = dealEconomics(curriculum, trajectoryFor(path));
-      const sheet = costSheet(economics, 'Jisoo', curriculum.room.cost_sheet);
+      const sheet = costSheet(economics, 'Jisoo', curriculum.room.cost_sheet, curriculum.room.deal_desk);
       expect(sheet.rows, path.where).toHaveLength(3);
       expect([1, 2], path.where).toContain(sheet.wrong);
       expect(sheet.why.length, path.where).toBeGreaterThan(10);
     }
-    const sheet = costSheet(banking(), 'Jisoo', curriculum.room.cost_sheet);
+    const sheet = costSheet(banking(), 'Jisoo', curriculum.room.cost_sheet, curriculum.room.deal_desk);
     expect(sheet.rows[2]!.value).toBe('A$2.4M · Jisoo signs');
     expect(sheet.why).toBe('A 3-year term goes to the CFO, not Jisoo.');
     expect(read('src/components/reveal/huddle.tsx')).toContain('data-cost-sheet');
