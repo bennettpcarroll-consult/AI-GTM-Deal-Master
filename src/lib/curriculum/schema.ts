@@ -629,7 +629,7 @@ export const roomSchema = z.object({
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
   /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
   coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty, strong: z.string().includes('{total}') }),
-  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, sized: nonEmpty, need: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
+  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, sized: nonEmpty, need: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, over: nonEmpty, over_signs: nonEmpty, over_co_signs: nonEmpty, term_co_signs: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
@@ -1115,7 +1115,12 @@ export const arcSchema = z.object({
     signing: z
       .object({
         limit_k: z.number().int().positive(),
+        /** Who signs a multi-year term. */
         co_signer: nonEmpty,
+        /** Who signs, or co-signs, above the limit ("Name, Role"), as meeting 2 says it. The money names them until a buyer names the term's signer. */
+        over_limit: z.object({ who: nonEmpty, co_signs: z.boolean() }).strict(),
+        /** The words of the buyer line that first names the term's signer. Nobody on screen signs the term before it is said. */
+        term_says: nonEmpty,
         /** "Name, Role", from the arc's cast. */
         volume_holder: nonEmpty,
         volume: nonEmpty,

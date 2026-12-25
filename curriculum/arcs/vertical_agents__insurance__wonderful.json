@@ -4,7 +4,7 @@
   "vertical": "insurance",
   "seat": "wonderful",
   "account": {
-    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Nadia Khoury, Finance Director, Health Insurance", "volume": "about 480,000 cover calls a year", "year_one_share_pct": 100, "growth_pct": 0},
+    "signing": {"limit_k": 250, "co_signer": "CFO", "over_limit": {"who": "Darius Cole, Managing Director, Health Insurance", "co_signs": false}, "term_says": "the CFO joins", "volume_holder": "Nadia Khoury, Finance Director, Health Insurance", "volume": "about 480,000 cover calls a year", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Bupa",
     "summary": "A court fined Bupa $35M for telling members they weren't covered when they partly were. Cover questions from members and hospitals still go to consultants, and many end with a written answer days later. Any agent must get the answer right, every time.",
     "intel": [

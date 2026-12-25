@@ -182,7 +182,8 @@ export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, compet
       for (const member of pillar.cast) {
         if (people.some((person) => person.name === member.name)) continue;
         const own = scenario.deal.buying_committee.find((seat) => seat.role === member.role)?.link;
-        const link = own ? { link: own } : {};
+        // The scenario underneath has its own committee: a link to somebody this deal never meets is not said.
+        const link = own && arc.pillars.some((each) => each.cast.some((other) => other.role === own.to)) ? { link: own } : {};
         people.push({ name: member.name, role: member.role, pillar: index + 1, veto: member.name === account.veto.name, ...link });
       }
     });

@@ -12,7 +12,7 @@ import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import type { SignalId } from '@/lib/curriculum/ids';
 import { fillBoard } from '@/lib/deal-board';
 import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
-import { formatMoneyK } from '@/lib/deal-economics';
+import { formatMoneyK, overLimitLine } from '@/lib/deal-economics';
 import { dealFilm, dealProof, type FilmFrame } from '@/lib/deal-proof';
 import { forecastFor } from '@/lib/forecast';
 import { forecastAccuracy } from '@/lib/forecast-call';
@@ -119,6 +119,7 @@ export default function DealPage() {
                   <p className="t-small text-slate">{words.no_signer}</p>
                 )}
                 {signs && price?.economics.coSigned && <p className="t-small text-slate">{fillBoard(words.cosign, { signer: price.economics.coSigner })}</p>}
+                {signs && price?.economics.overLimit && <p className="t-small text-slate">{overLimitLine(price.economics, curriculum.room.deal_desk)}.</p>}
                 <p className="t-small text-slate">{vetoName ? fillBoard(words.veto, { name: `${vetoName}, ${proof.veto.role},` }) : fillBoard(words.veto_role, { role: proof.veto.role })}.</p>
               </Block>
             </div>

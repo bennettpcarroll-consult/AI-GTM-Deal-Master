@@ -76,7 +76,7 @@ describe('one journey: what you carried in comes with you', () => {
 
   it('the cost sheet comes into the room corrected on every path', () => {
     for (const path of allPaths(curriculum)) {
-      const sheet = costSheet(dealEconomics(curriculum, trajectoryFor(path)), 'Jisoo', curriculum.room.cost_sheet);
+      const sheet = costSheet(dealEconomics(curriculum, trajectoryFor(path)), 'Jisoo', curriculum.room.cost_sheet, curriculum.room.deal_desk);
       expect(sheet.fixed, path.where).toHaveLength(3);
       sheet.fixed.forEach((row, index) => {
         if (index === sheet.wrong) expect(row.value, path.where).not.toBe(sheet.rows[index]!.value);

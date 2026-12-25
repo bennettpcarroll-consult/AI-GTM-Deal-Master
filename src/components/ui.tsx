@@ -106,7 +106,7 @@ export function SignalState({ bars, label }: { bars: number; label: string }) {
     <span className={`inline-flex items-center gap-1.5 t-small font-medium ${verified ? '' : partial ? 'text-ink' : 'text-slate'}`}>
       <Icon className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
       {label}
-      <span className="sr-only">{verified ? ', verified' : partial ? ', partial' : ', open'}</span>
+      <span className="sr-only">{verified ? ', proven' : partial ? ', heard' : ', open'}</span>
     </span>
   );
 }

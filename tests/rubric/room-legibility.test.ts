@@ -22,6 +22,7 @@ const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 describe('room legibility', () => {
   it('holds a line that proves a signal at a full reading pace, even for a brisk player, and catches in the line itself', () => {
     let proofs = 0;
+    let earned = 0;
     let catches = 0;
     for (const path of paths) {
       for (const tier of TIERS) {
@@ -39,6 +40,15 @@ describe('room legibility', () => {
           const evidence = next.outcome.evidence;
           const plan = planReveal({ prev: state, next: next.state, outcome: next.outcome, goal: null, coached: true, reduced: false, brisk: true });
           const line = plan.added.replies.find((turn) => turn.id === evidence?.turnId);
+          // Half an answer is evidence too: every reply a strong move earned holds, not only the one that proves a signal.
+          if (next.outcome.kind === 'elite') {
+            plan.added.replies.forEach((turn, index) => {
+              const start = plan.spots.find((spot) => spot.id === turn.id)!.at;
+              const end = index + 1 < plan.added.replies.length ? plan.spots.find((spot) => spot.id === plan.added.replies[index + 1]!.id)!.at : plan.at.state!;
+              earned += 1;
+              expect(end - start, turn.content).toBeGreaterThanOrEqual(proofDwellMs(countWords(turn.content)));
+            });
+          }
           if (line && evidence?.level === 'verbatim') {
             proofs += 1;
             expect(plan.at.state! - plan.spots.find((spot) => spot.id === line.id)!.at).toBeGreaterThanOrEqual(proofDwellMs(countWords(line.content)));
@@ -48,6 +58,7 @@ describe('room legibility', () => {
       }
     }
     expect(proofs).toBeGreaterThan(300);
+    expect(earned).toBeGreaterThan(proofs);
     expect(catches).toBeGreaterThan(20);
     expect(proofDwellMs(17)).toBeGreaterThan(replyDwellMs(17) * 2);
     expect(proofDwellMs(80)).toBe(4500);

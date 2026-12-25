@@ -4,7 +4,7 @@
   "vertical": "banking_fsi",
   "seat": "wonderful",
   "account": {
-    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Ananya Desai, Finance Director, Consumer Lending", "volume": "about 1.1 million arrears calls a year", "year_one_share_pct": 100, "growth_pct": 0},
+    "signing": {"limit_k": 250, "co_signer": "CFO", "over_limit": {"who": "Soren Keller, General Manager, Collections and Recoveries", "co_signs": false}, "term_says": "the CFO joins", "volume_holder": "Ananya Desai, Finance Director, Consumer Lending", "volume": "about 1.1 million arrears calls a year", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Westpac",
     "summary": "A court fined Westpac $26M for leaving hundreds of online hardship requests unanswered. Collections calls still run through an outsourcer. The bank wants more customers reached early, and it will not risk another hardship miss.",
     "intel": [

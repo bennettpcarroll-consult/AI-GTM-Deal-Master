@@ -4,7 +4,9 @@ import type { ReactNode } from 'react';
 import { AlertTriangle, Circle, CircleCheck, CircleDot } from 'lucide-react';
 import { SignalIcon } from '@/components/signal-icon';
 import type { BackchannelMessage, SignalLedgerStatus } from '@/lib/anti-quiz';
+import { loadCurriculum } from '@/lib/curriculum/load';
 import type { SignalId } from '@/lib/curriculum/schema';
+import type { ProofLevel } from '@/lib/deal-board';
 import type { DealDebt, DifficultyMode } from '@/lib/deal-debt';
 import type { RoomState } from '@/lib/deal-room';
 import type { Turn } from '@/lib/simulator';
@@ -20,7 +22,7 @@ export interface TableSeat {
 
 /**
  * The Live Deal Ledger: sticky right rail (288px) in the desktop Deal Room (U9).
- * Renders the one money line (Round 14) from Turn 1, reversible Signals to Win (`Verified`, `Opened`,
+ * Renders the one money line (Round 14) from Turn 1, reversible Signals to Win (the deal board's proof words, `Heard`,
  * `At risk`, `Blocked`), active Deal Debt chips, optional Account Pod / Alignment slot,
  * and the live `#call-backchannel` multi-person thread.
  */
@@ -36,6 +38,7 @@ export function DealSheet({
   debts = [],
   moneyLabel,
   signalStatuses,
+  proofLevels,
   backchannel = [],
   onlineCount = 3,
   backchannelEmpty,
@@ -55,6 +58,8 @@ export function DealSheet({
   /** The one money line from src/lib/deal-economics.ts (Round 14, T1): Year 1 once sized, else who holds the volume. */
   moneyLabel?: string;
   signalStatuses?: Record<SignalId, SignalLedgerStatus>;
+  /** How far each proven signal's proof goes across the deal, this meeting included. */
+  proofLevels?: Partial<Record<SignalId, ProofLevel>>;
   backchannel?: BackchannelMessage[];
   onlineCount?: number;
   /** The Team drawer's empty state (onboarding, 2026-12-19): who will write here, before anyone has. */
@@ -62,6 +67,7 @@ export function DealSheet({
   railSlot?: ReactNode;
   difficulty?: DifficultyMode;
 }) {
+  const boardWords = loadCurriculum().room.board;
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
   const openDebts = debts.filter((debt) => !debt.resolved);
 
@@ -120,9 +126,9 @@ export function DealSheet({
                   : blocked
                     ? { label: 'Blocked', cls: 'bg-leak-soft text-leak-ink' }
                     : verified
-                      ? { label: 'Verified', cls: 'bg-profit-soft text-profit-ink' }
+                      ? { label: boardWords[proofLevels?.[signal] ?? 'claimed'], cls: 'bg-profit-soft text-profit-ink' }
                       : partial
-                        ? { label: 'Opened', cls: 'bg-deep text-slate' }
+                        ? { label: boardWords.heard, cls: 'bg-deep text-slate' }
                         : null;
 
                 if (!quoteTurn) {

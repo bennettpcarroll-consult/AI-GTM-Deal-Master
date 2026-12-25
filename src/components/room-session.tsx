@@ -7,7 +7,7 @@ import { ArrowRight, Check, Lightbulb, LightbulbOff, Volume2, VolumeX, X } from 
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
-import { carryFrom, chooseMove, commitmentOf, committeeSeats, seated, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
+import { carryFrom, championOf, chooseMove, commitmentOf, committeeSeats, seated, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
@@ -33,7 +33,7 @@ import { agendaPhase } from '@/lib/agenda';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, provenOutside } from '@/lib/forecast';
-import { dealBoard } from '@/lib/deal-board';
+import { dealBoard, liveLevel } from '@/lib/deal-board';
 import { dealBrief } from '@/lib/brief';
 import { costSheet, dealEconomics, formatMoneyK, moneyLine } from '@/lib/deal-economics';
 import { play } from './sound';
@@ -938,7 +938,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // The huddle pick follows you in (2026-12-15): docked beside the win conditions, its contents one tap away. The cost
   // sheet comes in corrected, the way Meera would bring it once Finance's row was caught.
   const roomEb = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
-  const roomSheet = activeDelegatedOption?.id.startsWith('del-roi') && yearOne && roomEb ? costSheet(economics, memoryName(roomEb), curriculum.room.cost_sheet) : null;
+  const roomSheet = activeDelegatedOption?.id.startsWith('del-roi') && yearOne && roomEb ? costSheet(economics, memoryName(roomEb), curriculum.room.cost_sheet, curriculum.room.deal_desk) : null;
   const carried: CarriedPick | null = isBoss
     ? null
     : activeDelegatedOption
@@ -1332,11 +1332,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               {reaction && reactionSettled && reaction.upgraded?.level === 'opened' && (
                 <div data-signal-opened={reaction.upgraded.signal} className="animate-rise mt-3 flex items-center gap-1.5 border-t border-tableHairline pt-2 t-small font-medium text-profit-ink">
                   <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
-                  <span>Opened · {signalLabel(reaction.upgraded.signal)}</span>
+                  <span>{curriculum.room.board.heard} · {signalLabel(reaction.upgraded.signal)}</span>
                 </div>
               )}
               {reaction && reactionSettled && (
-                <SignalVerdict reaction={reaction} roomSignals={roomSignals} signalStatuses={signalStatuses} shownBindings={shownBindings} priorBoard={priorBoard} signalLabel={signalLabel} nameFor={memoryName} />
+                <SignalVerdict reaction={reaction} meetingNumber={meetingNumber} roomSignals={roomSignals} signalStatuses={signalStatuses} shownBindings={shownBindings} priorBoard={priorBoard} signalLabel={signalLabel} nameFor={memoryName} />
               )}
             </section>
           )}
@@ -1357,7 +1357,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <PlanBeat
                 rows={planRows(trajectory, [...trajectory.sessions, gradeRoom().record])}
                 nameFor={memoryName}
-                champion={memoryName(rc.vertical.buyer_reveals.champion.speaker)}
+                champion={memoryName(championOf(rc))}
                 plan={plan}
                 onPlan={placePlan}
                 onFinish={finish}
@@ -1485,6 +1485,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               debts={debts}
               moneyLabel={moneyLabel}
               signalStatuses={signalStatuses}
+              proofLevels={Object.fromEntries(roomSignals.map((signal) => [signal, liveLevel(priorBoard, signal, meetingNumber)]))}
               backchannel={visibleMessages}
               backchannelEmpty={fillCue(onboardingWords.team_empty, podNames)}
               onlineCount={pod.activeCount + 1}

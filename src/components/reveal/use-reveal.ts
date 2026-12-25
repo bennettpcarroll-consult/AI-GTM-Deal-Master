@@ -149,7 +149,7 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
         thought: heard?.thought,
         verdict: run.plan.verdict,
         posture,
-        signal: evidence ? `${evidence.label} ${evidence.level === 'verbatim' ? 'verified' : 'opened'}` : null,
+        signal: evidence ? `${evidence.label} ${evidence.level === 'verbatim' ? 'proven' : 'heard'}` : null,
         goal: run.goal,
         options: name === 'ready' ? run.moves : 0
       });

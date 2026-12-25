@@ -18,7 +18,7 @@ import { DEAL_MEETINGS } from '@/lib/constants';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { needLabel, type Forecast } from '@/lib/forecast';
 import { dealWarned, outcomeOf } from '@/lib/deal-life';
-import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
+import { dealBoard, fillBoard, meetingDelta, type BoardRow, type ProofLevel } from '@/lib/deal-board';
 import { dealEconomics, deskLine, deskStamp, deskVerdict, formatMoneyK, type DeskOutcome } from '@/lib/deal-economics';
 import { DealBoard } from '../deal-board';
 import { type GradeResult } from '@/lib/grader';
@@ -361,7 +361,7 @@ export function Debrief({
                   ) : (
                     <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
                   )}
-                  {row.label} · {transitionOf(row, committedHere === row.signal ? curriculum.room.board.committed : null)}
+                  {row.label} · {transitionOf(row, committedHere === row.signal, curriculum.room.board)}
                 </li>
               ))}
             </ul>
@@ -481,7 +481,7 @@ export function Debrief({
                               isRisk ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'
                             }`}
                           >
-                            {transitionOf(row, committedHere === row.signal ? curriculum.room.board.committed : null)}
+                            {transitionOf(row, committedHere === row.signal, curriculum.room.board)}
                           </span>
                         </div>
                         {row.quote && (
@@ -551,19 +551,18 @@ export function Debrief({
   );
 }
 
-/** How a signal moved in this meeting, in two or three words. */
-function transitionOf(row: { state: string; previousState?: string }, committed: string | null): string {
+/** Where a signal stands after this meeting, in the deal board's own words: Said once, Confirmed twice, Dated step or Re-test. */
+function transitionOf(row: Pick<BoardRow, 'state' | 'level'>, committed: boolean, words: Record<ProofLevel | 'at_risk', string>): string {
   // A dated step outranks a quote: it is what the buyer agreed to do.
-  if (committed) return committed;
-  if (row.state === 'at_risk') return 'Re-test';
-  if (row.previousState === 'at_risk') return 'Verified again';
-  return row.previousState === 'proven' ? 'Confirmed' : 'Verified';
+  if (committed) return words.committed;
+  if (row.state === 'at_risk') return words.at_risk;
+  return words[row.level ?? 'claimed'];
 }
 
 /** One line on why a drill did not pass: the open signals first, since they block a pass at any score. */
 export function failReason(grade: { score: number; verifiedCount: number; targetSignals: readonly unknown[] }): string {
   const open = grade.targetSignals.length - grade.verifiedCount;
-  if (open > 0) return open === 1 ? '1 signal not verified. Every signal must be won to pass.' : `${open} signals not verified. Every signal must be won to pass.`;
+  if (open > 0) return open === 1 ? '1 signal not proven. Every signal must be won to pass.' : `${open} signals not proven. Every signal must be won to pass.`;
   return grade.score < 75 ? 'Score 75% to pass.' : 'Score higher to pass.';
 }
 

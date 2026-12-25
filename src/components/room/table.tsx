@@ -9,7 +9,7 @@ import { type Posture, type RoomState } from '@/lib/deal-room';
 import { MOTION } from '@/lib/tokens';
 import { openBrief } from '../brief/brief-sheet';
 import { deriveSignalLedgerStatuses } from '@/lib/anti-quiz';
-import { dealBoard } from '@/lib/deal-board';
+import { dealBoard, liveLevel } from '@/lib/deal-board';
 import type { Turn } from '@/lib/simulator';
 import { SignalState } from '../ui';
 import type { Reaction } from './meeting';
@@ -74,7 +74,7 @@ export function SignalTracker({
                   {won ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-dashed border-slate" aria-hidden="true" />}
                   {/* On a phone the dots alone, so the meeting phase beside them stays readable (Round 10, A-016). */}
                   <span className="hidden truncate sm:inline">{signalShort(signal)}</span>
-                  <span className="sr-only">{`${signalShort(signal)} ${won ? 'verified' : 'open'}`}</span>
+                  <span className="sr-only">{`${signalShort(signal)} ${won ? 'proven' : 'open'}`}</span>
                 </span>
               );
             })}
@@ -219,9 +219,11 @@ export function SignalVerdict({
   shownBindings,
   priorBoard,
   signalLabel,
+  meetingNumber,
   nameFor
 }: {
   reaction: Reaction;
+  meetingNumber: number | null;
   roomSignals: SignalId[];
   signalStatuses: ReturnType<typeof deriveSignalLedgerStatuses>;
   shownBindings: RoomState['sim']['bindings'];
@@ -252,7 +254,7 @@ export function SignalVerdict({
       >
         <span className="inline-flex items-center gap-1.5 text-profit-ink">
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
-          <span>{already ? 'Confirmed' : 'Unlocked'} · {signalLabel(captured)}</span>
+          <span>{curriculum.room.board[liveLevel(priorBoard, captured, meetingNumber)]} · {signalLabel(captured)}</span>
         </span>
         {/* Winning one person can cool another. It takes the stage count's place, so the row never grows. */}
         {cooled && (

@@ -13,6 +13,16 @@ const height = Number(process.argv[4] ?? 667);
 const fold = process.argv[5] === 'fold';
 const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'Foundation Models', 'Vertical Agents'];
 
+/** The screen's one action is in view before any scroll (P1-7): docked above the tab bar, or at the foot of the huddle. */
+async function inFirstView(page, action, where, problems) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  const box = await action.first().boundingBox();
+  const bar = await page.locator('nav[aria-label="Main"]:visible').last().boundingBox().catch(() => null);
+  const floor = bar && bar.y > height / 2 ? bar.y : height;
+  if (!box || box.y < 0 || box.y + box.height > floor + 1) problems.push(`${where}: the main button is not in the first view (${box ? Math.round(box.y + box.height) : 'missing'} of ${Math.round(floor)}px)`);
+}
+
 /** The room holds the next options until the reveal finishes. Wait for that, or for a miss sheet. */
 async function settle(page) {
   // A turn now plays at reading pace (Round 11), so the check skips ahead: Skip lands on the same settled layout.
@@ -57,7 +67,10 @@ async function settle(page) {
     }
     await page.getByRole('button', { name: /Start my path/ }).click();
     await page.waitForTimeout(800);
+    await inFirstView(page, page.locator('[data-deal-action]'), `${layer}, Deal page`, problems);
     await page.goto(`${base}/room/1/drill-1/`);
+    await page.locator('[data-huddle]').waitFor();
+    await inFirstView(page, page.getByRole('button', { name: 'Walk in' }), `${layer}, huddle`, problems);
     // The huddle's pick arrives empty (Round 9): choose, then walk in.
     await page.locator('[data-huddle] [role="radio"]').first().click();
     await page.getByRole('button', { name: 'Walk in' }).click();

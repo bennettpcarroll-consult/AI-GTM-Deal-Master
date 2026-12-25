@@ -309,7 +309,7 @@ export default function PathPage() {
           </p>
         )}
 
-        <div className="path-grid">
+        <div className={`path-grid ${upNext && !trajectory.ending ? 'has-phone-dock' : ''}`}>
           <div className="flex min-w-0 flex-col gap-4">
             <DealEntryBrief state={state} trajectory={trajectory} />
             {!trajectory.ending && <SeatStrip trajectory={trajectory} update={update} />}

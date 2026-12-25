@@ -296,6 +296,15 @@
     @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-forest px-5 t-small font-medium text-paper shadow-sm transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate;
   }
 
+  /* The one action of a phone screen stays in reach (progression audit 2026-12-23, P1-7): above the tab bar on the Deal
+     page, at the foot of the huddle card. From sm up it sits where the layout puts it. */
+  @media (max-width: 639px) {
+    .phone-dock { @apply z-10 border-t border-hairline bg-paper px-5 py-3; }
+    .phone-dock-tabbar { @apply fixed inset-x-0 bottom-tabbar; }
+    .phone-dock-card { @apply sticky bottom-0 -mx-4 -mb-4 rounded-b-card px-4; }
+    .has-phone-dock { @apply pb-20; }
+  }
+
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
   /* Isolated, so nothing on the table can rise over the room's sticky header on a phone. */
   .wide-table-stage {
@@ -973,6 +982,12 @@
 }
 .scene .lit-set {
   background-color: theme('colors.paper / 94%');
+}
+/* A blur makes its card the frame for anything fixed inside it, so the card that holds the docked button has none. */
+@media (max-width: 639px) {
+  .scene section[data-deal-timeline]:has([data-phone-dock]) {
+    backdrop-filter: none;
+  }
 }
 /* Vellum (2026-12-21 audit): the Brief and the backchannel are paper you hold in the room, not a white app panel.
    Warm ivory ground with a lighter letterhead at the top; cards inside stay paper. */
