@@ -165,24 +165,31 @@ export function QuoteDock({ turns }: { turns: Turn[] }) {
       const text = proof.content.split(/\s+/).slice(0, 5).join(' ');
       setFlight({ key: proof.id, text: `“${text}…”`, from, to, landed: false });
       window.requestAnimationFrame(() => setFlight((current) => (current ? { ...current, landed: true } : current)));
-      window.setTimeout(() => setFlight(null), MOTION.dur.dock + MOTION.dur.morph);
     });
     return () => window.cancelAnimationFrame(frame);
   }, [turns]);
+  // Timed by the flight itself, not the turn: a new turn mid-flight must not strand it on screen.
+  const flying = flight?.key;
+  useEffect(() => {
+    if (!flying) return;
+    const landed = window.setTimeout(() => setFlight(null), MOTION.dur.dock + MOTION.dur.morph);
+    return () => window.clearTimeout(landed);
+  }, [flying]);
   if (!flight) return null;
   const { to, landed } = flight;
   return (
     <span
       key={flight.key}
       aria-hidden="true"
-      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-medium text-profit-ink shadow-float transition-all duration-dock ease-out"
+      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-medium text-profit-ink shadow-float transition duration-dock ease-out"
       // It lands on the pill's right edge and fades out as it lands (audit 2026-12-05, P0): a ghost left at 20%
       // opacity over the row read as text overlapping the signal's icon and label.
       style={{
-        left: landed ? to.right + 8 : to.right + 28,
+        transitionProperty: 'transform, opacity',
+        left: to.right + 8,
         top: to.top + to.height / 2,
         opacity: landed ? 0 : 1,
-        transform: landed ? 'translate(0, -50%) scale(0.85)' : 'translate(0, -50%) scale(1)',
+        transform: landed ? 'translate(0, -50%) scale(0.85)' : 'translate(20px, -50%) scale(1)',
         transformOrigin: 'left center'
       }}
     >

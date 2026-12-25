@@ -163,3 +163,27 @@ describe('pointing at a move', () => {
     expect(session).toContain('<TargetedTable');
   });
 });
+
+describe('the front door for a returner', () => {
+  it('shows the right button from the first paint', () => {
+    const page = read('src/app/page.tsx');
+    expect(page).toContain("setAttribute('data-returning','')");
+    expect(page.indexOf('__html: RETURNING')).toBeLessThan(page.indexOf('<PrimaryCta'));
+    expect(read('src/app/front-door.css')).toContain("html[data-returning] [data-cta='start'] { display: none; }");
+  });
+
+  it('fetches the other poses after the page has loaded, or at the first touch', () => {
+    const hero = read('src/components/home/hero-room.tsx');
+    expect(hero).toContain("window.addEventListener('load', settle, { once: true })");
+    expect(hero).toMatch(/const touch = \(\) => \{\s*touched\.current = true;\s*setWarm\(POSES\)/);
+  });
+});
+
+describe('motion that stays off the layout', () => {
+  it('moves the seats and the docking quote by transform and opacity only', () => {
+    expect(read('src/app/globals.css')).not.toMatch(/transition:[^;]*\b(width|left|top) \d/);
+    const dock = read('src/components/room/table.tsx');
+    expect(dock).toContain("transitionProperty: 'transform, opacity'");
+    expect(dock).toContain('return () => window.clearTimeout(landed);');
+  });
+});

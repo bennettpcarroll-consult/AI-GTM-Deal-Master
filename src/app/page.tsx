@@ -11,10 +11,14 @@ import type { RoomImage } from '@/components/home/stage';
 import { YourSeat } from '@/components/home/your-seat';
 import { PORTRAIT_MANIFEST } from '@/data/cast/cast-registry';
 import { loadCompetition, seatsFor } from '@/lib/competition';
+import { STORAGE_KEY } from '@/lib/constants';
 import { CLUSTER_IDS } from '@/lib/curriculum/ids';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { publicAsset } from '@/lib/logos';
 import { SOFT_ROOMS } from '@/lib/room-stages';
+
+/** Runs as the page is read, before its first paint: a returner's button says "Resume" from the start (PrimaryCta). */
+const RETURNING = `try{if(JSON.parse(localStorage.getItem('${STORAGE_KEY}')).trajectories.length)document.documentElement.setAttribute('data-returning','')}catch{}`;
 
 /** Everyone is a member of the one cast, so a face keeps its name from the front door to the deal room. */
 const nameOf = (person: number) => PORTRAIT_MANIFEST.find(({ id }) => id === `cast-${person}`)!.firstName;
@@ -45,6 +49,7 @@ export default function FrontDoor() {
 
   return (
     <div className="fd relative bg-paper text-ink">
+      <script dangerouslySetInnerHTML={{ __html: RETURNING }} />
       <header className="fd-header">
         <Link href="/" aria-label="Deal Master home">
           <BrandMark />
