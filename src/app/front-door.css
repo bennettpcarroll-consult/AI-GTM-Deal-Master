@@ -11,6 +11,7 @@
 
 .fd-header { position: absolute; z-index: 60; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); }
 .fd-header::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgb(255 255 255 / 0.86) 60%, rgb(255 255 255 / 0)); }
+html:not([data-returning]) [data-cta='resume'], html[data-returning] [data-cta='start'] { display: none; }
 .fd-category { position: absolute; inset-inline: 0; text-align: center; pointer-events: none; }
 
 /* The camera: 16:9, always covers its box, and leans toward whoever speaks. */
@@ -179,4 +180,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fd-move:hover { transform: none; }
+}
+/* The narrowest phones: the logo and the button keep to one row, clear of the headline. */
+@media (max-width: 374px) {
+  .fd { --gutter: 12px; }
+  .fd-header .btn-primary { padding-inline: 12px; @apply text-small; }
 }

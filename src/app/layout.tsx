@@ -26,7 +26,8 @@ export const viewport: Viewport = { themeColor: COLOR.paper, width: 'device-widt
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The front door marks a returning visitor on this element before React starts.
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-dvh">
         <FreshBuild />
         <ReviewerMode />

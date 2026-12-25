@@ -99,8 +99,8 @@ export function Camera({ at = 50, close = false, children }: { at?: number; clos
   );
 }
 
-export function Backdrop({ image, sizes = '100vw', lazy = true }: { image: RoomImage; sizes?: string; lazy?: boolean }) {
-  return <img src={image.src} srcSet={image.srcSet} sizes={image.srcSet ? sizes : undefined} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" draggable={false} className="fd-plate" />;
+export function Backdrop({ image, sizes = '100vw', lazy = true, first = false }: { image: RoomImage; sizes?: string; lazy?: boolean; /** The page's first painting: it is what the visitor sees arrive. */ first?: boolean }) {
+  return <img src={image.src} srcSet={image.srcSet} sizes={image.srcSet ? sizes : undefined} alt="" loading={lazy ? 'lazy' : 'eager'} fetchPriority={first ? 'high' : undefined} decoding="async" draggable={false} className="fd-plate" />;
 }
 
 export function Table({ sizes = '100vw', lazy = true }: { sizes?: string; lazy?: boolean }) {

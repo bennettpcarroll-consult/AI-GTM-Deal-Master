@@ -53,6 +53,7 @@ const SEATS: { id: Seat; x: number; near: boolean; thought: number }[] = [
   { id: 'hiroshi', x: 79, near: true, thought: 67.6 }
 ];
 const FACE_Y = 46;
+const POSES: FigurePose[] = ['listening', 'leaning-in', 'guarded', 'checking-out', 'speaking'];
 
 type Step =
   /** Map: hear each person, then choose who to start with. */
@@ -88,9 +89,15 @@ export function HeroRoom({ headline, promise, enter, room, people, script }: Her
     timers.current.push(window.setTimeout(run, prefersCalm() ? Math.min(ms, 60) : ms));
   }, []);
 
-  // The other poses arrive once the page has settled. Left alone, the room lets one thought slip: people can be read.
+  // The other poses arrive once the page has loaded, or at the first touch: on a slow phone they would hold up the
+  // paintings already on their way. Left alone, the room lets one thought slip: people can be read.
   useEffect(() => {
-    const load = window.setTimeout(() => setWarm(['listening', 'leaning-in', 'guarded', 'checking-out', 'speaking']), 1500);
+    let load = 0;
+    const settle = () => {
+      load = window.setTimeout(() => setWarm(POSES), 1500);
+    };
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true });
     after(4500, () => {
       if (touched.current) return;
       setThought('elena');
@@ -102,6 +109,7 @@ export function HeroRoom({ headline, promise, enter, room, people, script }: Her
       });
     });
     return () => {
+      window.removeEventListener('load', settle);
       window.clearTimeout(load);
       clear();
     };
@@ -109,6 +117,7 @@ export function HeroRoom({ headline, promise, enter, room, people, script }: Her
 
   const touch = () => {
     touched.current = true;
+    setWarm(POSES);
     setGlance(null);
   };
   const shift = (who: Seat, change: Mood) => {
@@ -176,7 +185,7 @@ export function HeroRoom({ headline, promise, enter, room, people, script }: Her
   return (
     <section className="fd-room" data-hero-room="" data-air={air} data-hero-step={step.kind} aria-label="Play the meeting">
       <Camera {...camera}>
-        <Backdrop image={room} lazy={false} />
+        <Backdrop image={room} lazy={false} first />
       </Camera>
       <div className="fd-title">
         <h1 className="t-display fd-marque">

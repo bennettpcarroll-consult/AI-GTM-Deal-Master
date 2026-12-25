@@ -75,8 +75,8 @@ describe('motion system', () => {
 
   it('does not grow transition-all (it animates layout and paints every property)', () => {
     const count = components.reduce((sum, { text }) => sum + (text.match(/\btransition-all\b/g)?.length ?? 0), 0);
-    // Ratchet: 9 on 2026-12-08. Lower it when one goes; never raise it.
-    expect(count).toBeLessThanOrEqual(9);
+    // Ratchet: 9 on 2026-12-08, 8 on 2026-12-25. Lower it when one goes; never raise it.
+    expect(count).toBeLessThanOrEqual(8);
   });
 
   it('uses Baseline 2026 zero-JS primitives (View Transitions, linear() spring, scroll-driven progress) with reduced-motion kill-switch', () => {
