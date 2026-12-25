@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
@@ -35,7 +35,8 @@ export default function BriefAccountPage() {
   const curriculum = loadCurriculum();
   // Opened from a case link (/challenge?to=brief): the context comes first, then one tap into that meeting.
   const [meeting, setMeeting] = useState<number | null>(null);
-  useEffect(() => {
+  // Read before the first paint: the screen opens on its state at once, so it never shows one frame without the link.
+  useLayoutEffect(() => {
     const tier = Number(new URLSearchParams(window.location.search).get('meeting'));
     if ([1, 2, 3, 4].includes(tier)) setMeeting(tier);
   }, []);

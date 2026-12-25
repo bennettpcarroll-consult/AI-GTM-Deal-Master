@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, Landmark, LayoutGrid, Shuffle } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
@@ -68,7 +68,8 @@ export default function StartPage() {
 
   // A layer tapped on the front door ("Which room is yours?") arrives picked, so setup opens on the company step
   // (Grok teardown HT-018). Back still returns to the layer step. ?mode=arena opens the full multi-attribute catalog.
-  useEffect(() => {
+  // Read before the first paint: the screen opens on its state at once, so it never shows one frame without the link.
+  useLayoutEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('mode') === 'arena') {
       setMode('arena');

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { ProvenanceChip } from '@/components/provenance-chip';
 import { QuestionFlow } from '@/components/question-flow';
@@ -29,7 +29,8 @@ export default function ModulePage() {
   const [phase, setPhase] = useState<Phase>('read');
   const [score, setScore] = useState<{ right: number; of: number } | null>(null);
 
-  useEffect(() => {
+  // Read before the first paint: the screen opens on its state at once, so it never shows one frame without the link.
+  useLayoutEffect(() => {
     setId(new URLSearchParams(window.location.search).get('id'));
   }, []);
 

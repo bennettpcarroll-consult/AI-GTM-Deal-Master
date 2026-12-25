@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { Dumbbell, Flame } from 'lucide-react';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading } from '@/components/ui';
@@ -22,7 +22,8 @@ export default function RepsPage() {
   const [result, setResult] = useState<{ correct: number; total: number; trust: number } | null>(null);
   const [rivalMode, setRivalMode] = useState<{ active: boolean; name?: string }>({ active: false });
 
-  useEffect(() => {
+  // Read before the first paint: the screen opens on its state at once, so it never shows one frame without the link.
+  useLayoutEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('mode') === 'rival') {
       setRivalMode({ active: true, name: params.get('rival') ?? undefined });

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { preload } from 'react-dom';
 import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
@@ -34,7 +34,8 @@ export default function PathPage() {
   // cleared, so a refresh or a back tap never replays it.
   const [doneHref, setDoneHref] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(true);
-  useEffect(() => {
+  // Read before the first paint: the screen opens on its state at once, so it never shows one frame without the link.
+  useLayoutEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const done = params.get('done');
     const cluster = params.get('cluster');
