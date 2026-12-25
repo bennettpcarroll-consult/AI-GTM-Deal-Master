@@ -18,8 +18,6 @@ import { RolePortrait } from './reveal/role-portrait';
 import { CarriedChip, DealTelemetryRibbon, type CarriedPick } from './reveal/deal-telemetry-ribbon';
 import type { SeatTagInfo } from './reveal/seat-tag';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
-import { WideTableStage } from './reveal/wide-table-stage';
-import { targetStakeholdersForMove } from '@/lib/option-metadata';
 import { anchorFor } from '@/lib/anchor';
 import { meetingMission } from '@/lib/deal-mission';
 import {
@@ -60,7 +58,7 @@ import { publicAsset } from '@/lib/logos';
 import { CatchVerdict, MissLesson, ReactionCard, YouStatus } from './room/dock';
 import { HuddleView } from './room/huddle-view';
 import { meetingReducer, openMeeting, sessionMisses } from './room/meeting';
-import { CatchTheLine, YourMoves } from './room/moves';
+import { CatchTheLine, createMoveHover, TargetedTable, YourMoves } from './room/moves';
 import { PlanBeat } from './room/plan-beat';
 import { LastMeeting, QuoteDock, SignalTracker, SignalVerdict } from './room/table';
 
@@ -321,7 +319,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     onBrisk: () => update((current) => ({ ...current, brisk: true }))
   });
   const finger = useRef<DOMRect | null>(null);
-  const [hoveredMoveIdx, setHoveredMoveIdx] = useState<number | null>(null);
+  const [hover] = useState(createMoveHover);
   const parkedPointer = useRef<{ x: number; y: number } | null>(null);
   const dockRef = useRef<HTMLDivElement>(null);
   const [dockRest, setDockRest] = useState<number | null>(null);
@@ -334,8 +332,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
   useEffect(() => {
-    setHoveredMoveIdx(null);
-  }, [beat?.id, room.attempts]);
+    hover.set(null);
+  }, [hover, beat?.id, room.attempts]);
   // The dock holds the height of the last set of moves (2026-12-20, playthrough audit): while a line plays it no longer
   // collapses to a blank slab and drags the table down, then springs back when the moves rise.
   useEffect(() => {
@@ -1263,7 +1261,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         )}
 
         {/* Row 3: Boardroom Gravity Well Stage (flex-1, exact 24–28px orbital proximity, zero clipping) */}
-        <WideTableStage
+        <TargetedTable
+          hover={hover}
+          beat={youLit ? beat : null}
           seats={table}
           activeSpeaker={activeSpeaker}
           state={shownRoom}
@@ -1279,14 +1279,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           youLit={youLit}
           tags={tagsFor(atTable)}
           absentNames={table.filter((seat) => seat.away).map((seat) => roomCast(seat.key)?.firstName ?? seat.name.split(' ')[0]!)}
-          targetedSeatKeys={
-            youLit && beat && hoveredMoveIdx !== null && beat.moves[hoveredMoveIdx]
-              ? targetStakeholdersForMove(
-                  beat.moves[hoveredMoveIdx]!,
-                  atTable
-                )
-              : []
-          }
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
           onTableTap={reveal.busy ? reveal.skip : undefined}
@@ -1348,7 +1340,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               )}
             </section>
           )}
-        </WideTableStage>
+        </TargetedTable>
 
         {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
         {/* While a line plays the dock is one slim row. The space its cards need stays reserved, so the table never moves. */}
@@ -1426,8 +1418,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     hints={hints && !isBoss}
                     reduced={reduced}
                     live={reveal.live}
-                    hovered={hoveredMoveIdx}
-                    onHover={setHoveredMoveIdx}
+                    hover={hover}
                     parkedPointer={parkedPointer}
                     aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}
                     onCommit={commit}
