@@ -4,7 +4,7 @@ import { SceneBackdrop } from '@/components/scene-backdrop';
 import type { SceneBackdropId } from '@/lib/room-stages';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BarChart3, Check, ChevronDown, Flame, Home, Plus, Settings, TrendingUp } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { dealBoard, unseenBoardCounts } from '@/lib/deal-board';
@@ -12,7 +12,8 @@ import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
 import { AddIndustry } from './add-industry';
-import { useAppState } from '@/lib/use-app-state';
+import { updateAppState } from '@/lib/persistence';
+import { progressIsSaved } from '@/lib/unsaved';
 import { BRAND_NAME, BrandMark, Mark } from '@/components/logo';
 import { categoryStyle } from '@/lib/brand';
 import { trajectoryLabel } from '@/lib/views';
@@ -55,12 +56,11 @@ export function AppShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const { update } = useAppState();
   const engagement = currentEngagement(state);
   const curriculum = loadCurriculum();
   const catStyle = trajectory ? categoryStyle(curriculum.clusters[trajectory.clusterId]?.stack_order) : null;
-  const forecast = trajectory ? forecastFor(curriculum, trajectory) : null;
-  const dealDelta = trajectory ? unseenBoardCounts(dealBoard(curriculum, trajectory), trajectory.seenSignals) : null;
+  const forecast = useMemo(() => (trajectory ? forecastFor(curriculum, trajectory) : null), [curriculum, trajectory]);
+  const dealDelta = useMemo(() => (trajectory ? unseenBoardCounts(dealBoard(curriculum, trajectory), trajectory.seenSignals) : null), [curriculum, trajectory]);
   const dealNavDot: 'retest' | 'new' | null =
     !pathname?.startsWith('/path') && dealDelta
       ? dealDelta.retestSignals.length > 0
@@ -121,7 +121,7 @@ export function AppShell({
       />
     ) : null;
 
-  const trajectoryMenu = (
+  const trajectoryMenu = open === 'trajectory' && (
     <div className="animate-drop rounded-panel border border-rule-strong bg-paper p-2 opacity-100 shadow-float" role="menu">
       <p className="t-small font-medium px-3 pb-1 pt-2">Switch path</p>
       {state.trajectories.map((candidate) => {
@@ -133,7 +133,7 @@ export function AppShell({
             role="menuitemradio"
             aria-checked={active}
             onClick={() => {
-              if (!active) update((current) => setActiveTrajectory(current, candidate.id));
+              if (!active) updateAppState((current) => setActiveTrajectory(current, candidate.id));
               setOpen(null);
             }}
             className={`flex w-full items-center justify-between gap-2 rounded-tile px-3 py-2 text-left transition hover:bg-deep ${
@@ -152,7 +152,7 @@ export function AppShell({
       })}
       {trajectory && (
         <div className="mt-1 border-t border-rule px-3 py-3 empty:hidden">
-          <AddIndustry state={state} trajectory={trajectory} update={update} onDone={() => setOpen(null)} />
+          <AddIndustry state={state} trajectory={trajectory} update={updateAppState} onDone={() => setOpen(null)} />
         </div>
       )}
       <Link href="/start" role="menuitem" className="mt-1 flex min-h-12 items-center gap-3 rounded-tile border-t border-rule px-3 t-body font-medium text-ink hover:bg-deep">
@@ -390,7 +390,15 @@ export function AppShell({
         <div className="hub-grid flex-1 items-start">
 
           {/* Keyed by route so each screen fades in once on arrival (motion pass, 2026-12-08); opacity only, never a transform. */}
-          <main key={pathname} className="min-w-0 flex-1 animate-enter px-5 pb-nav pt-5 lg:px-0 lg:py-6">{children}</main>
+          <main key={pathname} className="min-w-0 flex-1 animate-enter px-5 pb-nav pt-5 lg:px-0 lg:py-6">
+            {!progressIsSaved() && (
+              <p data-unsaved="" role="status" className="mb-4 flex items-center gap-2 t-small font-medium text-ink">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-caution" />
+                {curriculum.room.unsaved}
+              </p>
+            )}
+            {children}
+          </main>
         </div>
 
         {/* Mobile & tablet fixed bottom tab bar (hidden on desktop) */}

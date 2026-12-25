@@ -3,6 +3,7 @@ import { emptyAppState, type AppState } from './store';
 import type { MutualPlan } from './mutual-plan';
 import type { PriceMove } from './meeting-result';
 import type { OnboardingState } from './onboarding';
+import { unsaved } from './unsaved';
 
 function isAppState(value: unknown): value is AppState {
   if (typeof value !== 'object' || value === null) return false;
@@ -13,6 +14,7 @@ function isAppState(value: unknown): value is AppState {
 /** The only module that touches localStorage. */
 export function loadAppState(): AppState {
   if (typeof window === 'undefined') return emptyAppState();
+  if (unsaved.state) return unsaved.state;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyAppState();
@@ -36,6 +38,7 @@ export function updateAppState(change: (state: AppState) => AppState): AppState 
  */
 export function hasSavedPath(): boolean {
   if (typeof window === 'undefined') return false;
+  if (unsaved.state) return unsaved.state.trajectories.length > 0;
   try {
     const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null');
     return isAppState(parsed) && parsed.trajectories.length > 0;
@@ -103,7 +106,12 @@ export function saveTrackLog(value: unknown): void {
 
 export function saveAppState(state: AppState): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    unsaved.state = null;
+  } catch {
+    unsaved.state = state;
+  }
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
@@ -147,6 +155,7 @@ export const SESSION_KEYS = [MEETING_KEY] as const;
  */
 export function clearAllData(): void {
   if (typeof window === 'undefined') return;
+  unsaved.state = null;
   try {
     for (const key of LOCAL_KEYS) window.localStorage.removeItem(key);
     for (const key of SESSION_KEYS) window.sessionStorage.removeItem(key);

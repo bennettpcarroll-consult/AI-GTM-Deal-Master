@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { progressIsSaved } from '@/lib/unsaved';
 
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID ?? 'dev';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -10,14 +11,14 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
  * Keeps open tabs on the current release. The app is a static site whose pages navigate on the
  * client, so a tab opened before a deploy keeps running the old code until it reloads. On load
  * and whenever the tab comes back into view, this checks version.json and reloads once if a newer
- * build is live. Progress lives in localStorage, so a reload loses nothing.
+ * build is live. Progress lives in localStorage, so a reload loses nothing; where storage is blocked it never reloads.
  *
  * It also checks when the window regains focus and on every page change (Benney, 2026-12-06): switching apps leaves
  * the window visible, so no visibilitychange fires, and a tab kept open across PR 194 ran the old home page for hours.
  */
 let lastCheck = 0;
 async function checkBuild(force = false): Promise<void> {
-  if (BUILD_ID === 'dev') return;
+  if (BUILD_ID === 'dev' || !progressIsSaved()) return;
   // At most one fetch every 15 seconds, however often the learner changes page.
   if (!force && Date.now() - lastCheck < 15_000) return;
   lastCheck = Date.now();
@@ -36,11 +37,28 @@ async function checkBuild(force = false): Promise<void> {
   }
 }
 
+/** After the page has loaded and gone quiet, so the check never competes with the first paint. Returns a cancel. */
+function whenSettled(run: () => void): () => void {
+  if (document.readyState === 'complete') {
+    run();
+    return () => undefined;
+  }
+  let timer = 0;
+  const onLoad = () => {
+    timer = window.setTimeout(run, 1000);
+  };
+  window.addEventListener('load', onLoad, { once: true });
+  return () => {
+    window.removeEventListener('load', onLoad);
+    window.clearTimeout(timer);
+  };
+}
+
 export function FreshBuild() {
   const pathname = usePathname();
   // Every page change: the page just opened reloads from the new build before the learner taps anything on it.
   useEffect(() => {
-    void checkBuild();
+    return whenSettled(() => void checkBuild());
   }, [pathname]);
   useEffect(() => {
     if (BUILD_ID === 'dev') return;
