@@ -4,5 +4,37 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "STATIC_EXPORT=1 pnpm build",
   "outputDirectory": "out",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/dashboard{/}?",
+      "destination": "/path/",
+      "permanent": false
+    },
+    {
+      "source": "/cases{/}?",
+      "destination": "/brief/",
+      "permanent": false
+    },
+    {
+      "source": "/competition{/}?",
+      "destination": "/skills/",
+      "permanent": false
+    },
+    {
+      "source": "/signals{/}?",
+      "destination": "/skills/",
+      "permanent": false
+    },
+    {
+      "source": "/brief/rivals{/}?",
+      "destination": "/skills/",
+      "permanent": false
+    },
+    {
+      "source": "/living{/}?",
+      "destination": "/challenge/?c=foundation_models&v=banking_fsi&t=1&s=openai&living=1",
+      "permanent": false
+    }
+  ]
 }

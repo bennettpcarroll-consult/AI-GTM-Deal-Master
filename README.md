@@ -52,7 +52,7 @@ To fork the academy for your own market, edit or add JSON, then run `pnpm curric
 ## How grading works
 
 - The learner's own claims never raise a signal. Only buyer turns can.
-- A signal reaches 4 bars (verbatim proof) only when it is bound to a buyer `transcript_turn_id`. The database enforces the same rule in `src/db/schema.ts`.
+- A signal reaches 4 bars (verbatim proof) only when it is bound to a buyer `transcript_turn_id`. The v2 backend blueprint enforces the same rule in `docs/backend-v2.sql`.
 - Consumption skills (usage forecast, ramp commit) follow the same rule: the buyer must reveal the numbers.
 - Proof points are earned only from verified buyer proof.
 - A pillar is three drills and a one-screen recap, then the next pillar. There is no end-of-pillar replay. The course ends with one final review of eight new situations across all four pillars.
@@ -67,13 +67,13 @@ src/app/               Next.js routes: welcome, start (2-step onboarding), path,
 src/components/        UI components
 src/lib/               composer, simulator, grader, skills, engagement, state store, curriculum loader
 .claude/skills/, _bmad/ BMAD Method skills and config (see AGENTS.md)
-src/db/schema.ts       Drizzle schema for the v2 Supabase backend
+docs/backend-v2.sql    Table blueprint for the v2 Supabase backend
 tests/rubric/          Vitest regression suites
 ```
 
 ## Status (v1 core)
 
-Included: curriculum packs and validator, 20 trajectories, the runtime composer, a scripted buyer simulator with evidence binding, the deterministic grader, multi-trajectory progress with placement credit, the skills layer with talk tracks, market lessons and the diagnostic, the gamified path, daily reps, streaks and proof points, the zero-typing deal room (three moves per beat, a hidden buyer state, objections and walkouts) with feedback drawers and scorecard, and the Drizzle schema.
+Included: curriculum packs and validator, 20 trajectories, the runtime composer, a scripted buyer simulator with evidence binding, the deterministic grader, multi-trajectory progress with placement credit, the skills layer with talk tracks, market lessons and the diagnostic, the gamified path, daily reps, streaks and proof points, the zero-typing deal room (three moves per beat, a hidden buyer state, objections and walkouts) with feedback drawers and scorecard, and the v2 table blueprint.
 
 Not yet included: Supabase auth and hosted persistence (state lives in the browser's local storage), a live LLM buyer engine and LLM-as-Judge grader (the grader interface is ready for one), voice streaming, shareable credential pages, the `pnpm fork:init` CLI, and the weekly forecast drill.
 

@@ -1,3 +1,4 @@
+-- Blueprint for the v2 Supabase backend (PRD section 5.4). Nothing runs it: v1 keeps all progress in the browser.
 CREATE TABLE "credentials" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid NOT NULL,

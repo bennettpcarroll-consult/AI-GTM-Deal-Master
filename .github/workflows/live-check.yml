@@ -36,6 +36,9 @@ jobs:
           check https://dealmaster.tech/robots.txt '200*'
           check https://dealmaster.tech/sitemap.xml '200*'
           check https://www.dealmaster.tech/start/ '30[178] https://dealmaster.tech/start/'
+          check https://dealmaster.tech/dashboard/ '307 https://dealmaster.tech/path/'
+          check https://dealmaster.tech/living/ '307 https://dealmaster.tech/challenge/*'
+          check https://dealmaster.tech/no-such-page/ '404*'
           check http://dealmaster.tech/ '30[178] https://dealmaster.tech/'
           curl -fsS https://dealmaster.tech/ | grep -q 'rel="canonical" href="https://dealmaster.tech/"' || { echo "::error::canonical missing"; fail=1; }
           exit $fail

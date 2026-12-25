@@ -129,6 +129,7 @@ Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm bui
 | Doc | Read before you touch |
 | --- | --- |
 | `HANDOFF.md` | Anything: recent work, open threads, do-not-rebuild list |
+| `docs/backend-v2.sql` | The v2 Supabase backend: the table blueprint, kept for when progress moves off the browser |
 | `docs/design-system.md` | Any UI: frame, type ramp, spacing, radii, colour jobs, motion (section 7) |
 | `docs/brand.md` | The logo, favicons, share image, tab titles |
 | `docs/dialogue-style.md` | Any buyer or seller line |
@@ -178,7 +179,7 @@ This repo follows the spec in the PRD. Read the PRD section that matches your ch
    - Every drill lists `practices_skills`, every skill is practiced somewhere, and every MEDDPICC signal maps to exactly one M skill.
    - Every cluster x vertical pair has a scenario with a `consumption_profile`. Add a pair and you add its scenario.
 2. Multi-trajectory isolation: never overwrite a user's progress when switching trajectories. Progress lives under its own trajectory id. Transferable MEDDPICC score lives in `globalCompetencies`.
-3. Anti-checkbox grading: a MEDDPICC signal may reach 4 bars (verbatim proof) only when it is bound to a non-null buyer `transcript_turn_id`. Learner text never raises a signal. Keep `assertEvidenceInvariant` in `src/lib/grader.ts` and the matching check constraint in `src/db/schema.ts`. Consumption skill evidence follows the same rule through `assertSkillEvidenceInvariant`.
+3. Anti-checkbox grading: a MEDDPICC signal may reach 4 bars (verbatim proof) only when it is bound to a non-null buyer `transcript_turn_id`. Learner text never raises a signal. Keep `assertEvidenceInvariant` in `src/lib/grader.ts` and the matching check constraint in `docs/backend-v2.sql` (the backend blueprint; nothing runs it yet). Consumption skill evidence follows the same rule through `assertSkillEvidenceInvariant`.
    - Proof points come only from verified buyer proof. Never award points for time spent, clicks or learner text.
 4. Profit, Not Pilots design system, light mode only:
    - Paper #FFFFFF surfaces, deep #F4F5F7 panels, ink #0E1116 text, slate #5E6672 secondary text.

@@ -2,9 +2,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { STORAGE_KEY } from '../../src/lib/constants';
+import { challengeHref } from '../../src/lib/challenge';
 import { fetchOnce } from '../../src/lib/curriculum/deals';
 import { clearAllData, hasSavedPath, loadAppState, saveAppState, updateAppState } from '../../src/lib/persistence';
 import { progressIsSaved } from '../../src/lib/unsaved';
+import { LIVING } from '../../src/lib/living';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 
 /** Reliability (outside audit 2026-12-25): a blocked browser, a dropped connection or a bad link never ends in a crash. */
@@ -111,5 +113,26 @@ describe('the browser copy of the schema library', () => {
     expect(() => citedFactSchema.parse({})).toThrow('only in Node');
     vi.doUnmock('zod');
     vi.resetModules();
+  });
+});
+
+describe('moving between screens', () => {
+  it('keeps one copy of the saved state, so the next screen opens on it in one pass', () => {
+    const hook = read('src/lib/use-app-state.ts');
+    expect(hook).toMatch(/useSyncExternalStore\(subscribe, \(\) => shown, \(\) => WAITING\)/);
+    // A deal still on its way holds a newly opened screen back; it never opens on the state from before.
+    expect(hook).toContain('if (now.settled) last.current = now.state;');
+    for (const page of ['start', 'path', 'brief', 'reps', 'skills/module']) expect(read(`src/app/${page}/page.tsx`), page).toMatch(/useLayoutEffect\(\(\) => \{[\s\S]{0,120}window\.location\.search/);
+  });
+
+  it('sends every retired link where its page sends it', () => {
+    const redirects = (JSON.parse(read('vercel.json')) as { redirects: { source: string; destination: string; permanent: boolean }[] }).redirects;
+    for (const { source, destination, permanent } of redirects) {
+      expect(permanent, source).toBe(false);
+      const route = source.replace('{/}?', '');
+      if (route === '/living') expect(destination).toBe(`${challengeHref({ ...LIVING.deal, tier: 1 })}&living=1`);
+      else expect(read(`src/app${route}/page.tsx`), route).toContain(`router.replace('${destination.slice(0, -1)}')`);
+    }
+    expect(redirects).toHaveLength(6);
   });
 });
