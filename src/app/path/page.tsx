@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { preload } from 'react-dom';
 import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
@@ -68,7 +68,8 @@ export default function PathPage() {
     }
   }, [update]);
   const activeTrajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
-  const beat: ProgressBeat | null = state && activeTrajectory ? progressBeat(pathFor(curriculum, state, activeTrajectory), doneHref) : null;
+  const allNodes = useMemo(() => (state && activeTrajectory ? pathFor(curriculum, state, activeTrajectory) : null), [curriculum, state, activeTrajectory]);
+  const beat: ProgressBeat | null = allNodes ? progressBeat(allNodes, doneHref) : null;
   const playing = Boolean(beat);
   useEffect(() => {
     if (!playing) return;
@@ -81,15 +82,19 @@ export default function PathPage() {
     // Runs once per beat.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing]);
+  // Every path's room thumbnail loads ahead, so switching deals never shows an empty frame (2026-12-21 audit).
+  useEffect(() => {
+    if (!state) return;
+    for (const candidate of state.trajectories) {
+      preload(publicAsset(resolveRoomStage({ dealId: candidate.id, verticalId: candidate.verticalId }).background.mobile), { as: 'image', fetchPriority: 'low' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state?.trajectories]);
   // No scroll to the trail's current step: the Deal Center at the top answers "where am I".
   if (!state) return <Loading />;
-  const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
-  // Every path's room thumbnail loads ahead, so switching deals never shows an empty frame (2026-12-21 audit).
-  for (const candidate of state.trajectories) {
-    preload(publicAsset(resolveRoomStage({ dealId: candidate.id, verticalId: candidate.verticalId }).background.mobile), { as: 'image', fetchPriority: 'low' });
-  }
+  const trajectory = activeTrajectory;
 
-  if (!trajectory) {
+  if (!trajectory || !allNodes) {
     return (
       <AppShell state={state}>
         <div className="card mt-6 flex flex-col items-start gap-3 p-6">
@@ -103,7 +108,6 @@ export default function PathPage() {
     );
   }
 
-  const allNodes = pathFor(curriculum, state, trajectory);
   const cluster = curriculum.clusters[trajectory.clusterId];
   const palette = categoryStyle(cluster?.stack_order);
 

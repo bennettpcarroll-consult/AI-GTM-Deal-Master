@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { STORAGE_KEY } from '../../src/lib/constants';
+import { createMoveHover } from '../../src/components/room/moves';
 import { challengeHref } from '../../src/lib/challenge';
 import { fetchOnce } from '../../src/lib/curriculum/deals';
 import { clearAllData, hasSavedPath, loadAppState, saveAppState, updateAppState } from '../../src/lib/persistence';
@@ -134,5 +135,31 @@ describe('moving between screens', () => {
       else expect(read(`src/app${route}/page.tsx`), route).toContain(`router.replace('${destination.slice(0, -1)}')`);
     }
     expect(redirects).toHaveLength(6);
+  });
+});
+
+describe('pointing at a move', () => {
+  it('tells the table once per change, and a late leave never clears the next move', () => {
+    const hover = createMoveHover();
+    const heard = vi.fn();
+    const stop = hover.listen(heard);
+    hover.set(1);
+    hover.set(1);
+    expect(heard).toHaveBeenCalledTimes(1);
+    hover.set(2);
+    hover.leave(1);
+    expect(hover.index).toBe(2);
+    hover.leave(2);
+    expect(hover.index).toBeNull();
+    stop();
+    hover.set(0);
+    expect(heard).toHaveBeenCalledTimes(3);
+  });
+
+  it('never redraws the room: the hover is not in the session state', () => {
+    const session = read('src/components/room-session.tsx');
+    expect(session).toContain('useState(createMoveHover)');
+    expect(session).not.toMatch(/setHover|targetStakeholdersForMove/);
+    expect(session).toContain('<TargetedTable');
   });
 });
