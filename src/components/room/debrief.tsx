@@ -14,7 +14,7 @@ import { RolePortrait } from '../reveal/role-portrait';
 import { shortRole } from '../reveal/wide-table-stage';
 import { play } from '../sound';
 import { FaceStrip, type FaceItem } from '../face-strip';
-import { DoorCloses, PlanStrip, VpRead, WonQuote } from './debrief-parts';
+import { DoorCloses, PlanStrip, Settles, VpRead, WonQuote } from './debrief-parts';
 import type { PodMember } from '@/lib/account-pod';
 import { afterYouLeft, heardAs } from '@/lib/after-you-left';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
@@ -26,6 +26,7 @@ import { dealWarned, outcomeOf } from '@/lib/deal-life';
 import { calendarFacts, calendarLine, dealCalendar, weeksLost } from '@/lib/deal-calendar';
 import { dealBoard, fillBoard, meetingDelta, type BoardRow, type ProofLevel } from '@/lib/deal-board';
 import { dealEconomics, deskLine, deskStamp, deskVerdict, formatMoneyK, type DeskOutcome } from '@/lib/deal-economics';
+import { moneyWorking } from '@/lib/deal-stakes';
 import { DealBoard } from '../deal-board';
 import { type GradeResult } from '@/lib/grader';
 import { dealMeeting, beatHref, nextStep, pathFor } from '@/lib/path';
@@ -222,6 +223,10 @@ export function Debrief({
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
   const committedHere = record.commitment?.signal ?? null;
+  // How Year 1 was worked out: once, when the buyer first sizes the deal, and again if a price answer changed it.
+  const boardBefore = dealBoard(curriculum, { sessions: priorSessions });
+  const sizedBefore = boardBefore.some((row) => row.signal === 'metrics' && row.state === 'proven');
+  const working = economics && !ended && deskOutcome.sized && (!sizedBefore || (record.price?.pct ?? 0) > 0) ? moneyWorking(economics, curriculum.room.stakes.working) : null;
   const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
   // A lost meeting names what it came for and did not get; a won one names what the next stage still needs.
   const stillOpen = !grade.passed
@@ -362,6 +367,11 @@ export function Debrief({
               )}
             </div>
           )}
+          {working && (
+            <p data-money-working="" className="t-small tabular-nums text-charcoal">
+              {working}
+            </p>
+          )}
           {/* Red flags are part of the result: they fail a meeting at any score. */}
           {grade.autoFails.length > 0 && (
             <ul data-red-flags="" aria-label="Red flags" className="flex flex-col gap-1">
@@ -409,7 +419,13 @@ export function Debrief({
                   ) : (
                     <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
                   )}
-                  {row.label} · {transitionOf(row, committedHere === row.signal, curriculum.room.board)}
+                  <span>
+                    {row.label} ·{' '}
+                    <Settles
+                      from={row.state === 'proven' && boardBefore.some((was) => was.signal === row.signal && was.state === 'proven' && was.level === 'claimed') ? curriculum.room.board.claimed : null}
+                      to={transitionOf(row, committedHere === row.signal, curriculum.room.board)}
+                    />
+                  </span>
                 </li>
               ))}
             </ul>

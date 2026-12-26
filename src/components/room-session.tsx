@@ -508,6 +508,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ...(scene ? { variant: scene.variant } : {}),
       ...(room.cold?.length ? { cold: room.cold } : {}),
       ...(room.walkedOut ? { walkedOut: true as const } : {}),
+      ...(difficulty === 'hostile_board' ? { hostile: true as const } : {}),
       ...(commitment !== undefined ? { commitment } : {}),
       live: true
     };
@@ -543,7 +544,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     });
     const before = forecastFor(curriculum, trajectory);
     const after = forecastWithMeeting(curriculum, trajectory, record);
-    if (after.stage > before.stage) play('bell', effectiveSound);
+    if (after.stage > before.stage) play('stage', effectiveSound);
     const firstPass = record.passed && !isBoss && Boolean(drill) && !trajectory.drills[drillKey(tier, drill!.id)]?.passed;
     dispatch({ type: 'finish', debrief: { grade: result, record, room, before, after, firstPass } });
     window.scrollTo({ top: 0 });

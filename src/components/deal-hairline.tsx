@@ -23,6 +23,7 @@ export function DealHairline({
   meter,
   centerTitle,
   calendar,
+  standing,
   late = false,
   kpiLabels,
   threeYear,
@@ -53,6 +54,8 @@ export function DealHairline({
   centerTitle?: string;
   /** The deal calendar's one line, under the title. */
   calendar?: string;
+  /** Where the deal stands, in a line of prose; `thin` when the next meeting decides. */
+  standing?: { line: string; thin: boolean } | null;
   /** The signature lands after the quarter closes: an amber dot. */
   late?: boolean;
   kpiLabels?: {
@@ -100,6 +103,11 @@ export function DealHairline({
               <p data-deal-calendar="" className="flex items-center gap-2 t-small font-medium tabular-nums text-slate">
                 {late && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-caution" />}
                 <span>{calendar}</span>
+              </p>
+            )}
+            {standing && (
+              <p data-deal-standing="" className={`t-small font-medium ${standing.thin ? 'text-caution-ink' : 'text-charcoal'}`}>
+                {standing.line}
               </p>
             )}
           </div>

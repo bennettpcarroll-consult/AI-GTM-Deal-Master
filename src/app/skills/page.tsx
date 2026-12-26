@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { lazy, Suspense } from 'react';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -14,6 +15,9 @@ import { dueSharpen } from '@/lib/sharpen';
 import type { AppState } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { spotArt } from '@/lib/art';
+
+/** Only a seller with a deal behind them has a record, so nobody else downloads it. */
+const CareerRecord = lazy(() => import('@/components/career-record').then((module) => ({ default: module.CareerRecord })));
 
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -115,6 +119,8 @@ export default function SkillsPage() {
 
   // The headline skill: calls that matched the evidence, across every deal.
   const accuracy = forecastAccuracy(state.trajectories);
+  // Once a deal is over the record below carries it.
+  const career = state.trajectories.some((deal) => deal.ending || deal.finalReview?.passed);
   const catalogue = catalogueFor(curriculum, trajectory);
   const meeting = nextMeeting(curriculum, state, trajectory);
   const next = meeting ? moduleForMeeting(curriculum, trajectory, meeting.targets) : undefined;
@@ -171,7 +177,7 @@ export default function SkillsPage() {
       <WorkspacePage>
         <PageShellHeader
           title={words.label}
-          actions={accuracy.of > 0 && <span data-forecast-accuracy="" className="t-body font-medium tabular-nums text-ink">{fill(curriculum.room.forecast_call.accuracy, accuracy)}</span>}
+          actions={accuracy.of > 0 && !career && <span data-forecast-accuracy="" className="t-body font-medium tabular-nums text-ink">{fill(curriculum.room.forecast_call.accuracy, accuracy)}</span>}
         />
         {introCue && <HintStrip id={introCue} title={intro.title} body={intro.body} onDismiss={() => completeOnboarding('onb_skills_intro')} />}
 
@@ -183,6 +189,12 @@ export default function SkillsPage() {
             </span>
             <ArrowRight className="h-4 w-4 text-forest-ink" aria-hidden="true" />
           </Link>
+        )}
+
+        {career && (
+          <Suspense fallback={null}>
+            <CareerRecord curriculum={curriculum} trajectories={state.trajectories} />
+          </Suspense>
         )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">

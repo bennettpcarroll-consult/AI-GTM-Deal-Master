@@ -44,6 +44,8 @@ export interface SessionRecord {
   plan?: MutualPlan;
   /** A buyer ended the meeting. */
   walkedOut?: true;
+  /** Held with the hostile board on. Missing on sessions saved before 2026-12-26. */
+  hostile?: true;
 }
 
 export interface SessionMiss {

@@ -28,6 +28,7 @@ import { resolveRoomStage } from '@/lib/room-stages';
 
 /** Only a deal that is over needs these pages, so an open one never downloads them. */
 const LossReview = dynamic(() => import('@/components/loss-review').then((module) => module.LossReview), { loading: () => <Loading /> });
+const CareerRecord = dynamic(() => import('@/components/career-record').then((module) => module.CareerRecord));
 const WinReview = dynamic(() => import('@/components/win-review').then((module) => module.WinReview), { loading: () => <Loading /> });
 
 export default function PathPage() {
@@ -113,6 +114,8 @@ export default function PathPage() {
 
   const cluster = curriculum.clusters[trajectory.clusterId];
   const palette = categoryStyle(cluster?.stack_order);
+  // One deal is its own record: the page above it already says all of it.
+  const over = state.trajectories.filter((deal) => deal.ending || deal.finalReview?.passed).length;
 
   // The one step up next, and its pillar: the Deal Center's active action.
   const upNext = allNodes.flatMap(({ tier, nodes }) => nodes.filter((node) => node.state === 'current').map((node) => ({ tier, node })))[0];
@@ -198,6 +201,7 @@ export default function PathPage() {
                     {activeSlot.actionButton}
                   </div>
                 </div>
+                {activeSlot.tableNode}
                 {activeSlot.prepFooter}
               </div>
             </li>
@@ -314,11 +318,13 @@ export default function PathPage() {
             {trajectory.ending ? (
               <>
                 <LossReview curriculum={curriculum} trajectory={trajectory} ending={trajectory.ending} />
+                {over > 1 && <CareerRecord curriculum={curriculum} trajectories={state.trajectories} />}
                 {renderTimeline()}
               </>
             ) : trajectory.finalReview?.passed ? (
               <>
                 <WinReview curriculum={curriculum} trajectory={trajectory} />
+                {over > 1 && <CareerRecord curriculum={curriculum} trajectories={state.trajectories} />}
                 {renderTimeline()}
               </>
             ) : upNext ? (

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import type { PodMember } from '@/lib/account-pod';
 import type { CoachRead } from '@/lib/coach-read';
@@ -5,7 +6,9 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { fillBoard } from '@/lib/deal-board';
 import type { MutualPlan } from '@/lib/mutual-plan';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
+import { MOTION } from '@/lib/tokens';
 import { RolePortrait } from '../reveal/role-portrait';
+import { useReducedMotion } from '../reveal/use-reveal';
 
 /** The line that won the meeting, in the buyer's own words, where the result is read. The record below keeps the full board. */
 export function WonQuote({ quote, name, role, face }: { quote: string; name: string; role: string; face: ArchetypeAssignment | null }) {
@@ -89,5 +92,23 @@ export function VpRead({ coach, vp, nameOf, quoted, ended }: { coach: CoachRead;
         </p>
       </div>
     </div>
+  );
+}
+
+/** Proof that went up a level reads what it was for a beat, then settles on what it is. */
+export function Settles({ from, to }: { from: string | null; to: string }) {
+  const reduced = useReducedMotion();
+  const [landed, setLanded] = useState(!from || from === to);
+  useEffect(() => {
+    if (landed) return;
+    const timer = window.setTimeout(() => setLanded(true), MOTION.dur.scene * 2);
+    return () => window.clearTimeout(timer);
+  }, [landed]);
+  const now = landed || reduced;
+  return (
+    <span data-settles={from && from !== to ? '' : undefined} className={from && now && !reduced ? 'animate-pop' : ''}>
+      <span className="sr-only">{to}</span>
+      <span aria-hidden="true">{now ? to : from}</span>
+    </span>
   );
 }

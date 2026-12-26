@@ -13,6 +13,7 @@ import type { SignalId } from '@/lib/curriculum/ids';
 import { fillBoard } from '@/lib/deal-board';
 import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
 import { formatMoneyK, overLimitLine } from '@/lib/deal-economics';
+import { moneyWorking } from '@/lib/deal-stakes';
 import { dealFilm, dealProof, type FilmFrame } from '@/lib/deal-proof';
 import { forecastFor } from '@/lib/forecast';
 import { forecastAccuracy } from '@/lib/forecast-call';
@@ -104,6 +105,7 @@ export default function DealPage() {
                     <p className="t-small tabular-nums text-slate">
                       {[price.economics.discountPct > 0 ? fillBoard(words.off, { pct: price.economics.discountPct }) : null, squeezes > 0 ? fillBoard(words.held, { n: price.held, of: squeezes }) : null, words.simulated].filter(Boolean).join(' · ')}
                     </p>
+                    <p data-money-working="" className="t-small tabular-nums text-charcoal">{moneyWorking(price.economics, curriculum.room.stakes.working)}</p>
                   </>
                 ) : (
                   <p className="t-small text-slate">{words.unsized}</p>

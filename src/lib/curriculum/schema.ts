@@ -580,6 +580,7 @@ const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.
 const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
 
 /** One piece of prep: its title and the SE's line on it. */
+const repairSchema = interruptSchema.omit({ speaker: true, catch: true });
 const afterPair = z.array(nonEmpty).length(2);
 const afterLines = z.object({ proven: afterPair, partial: afterPair, missing: afterPair }).strict();
 const vpLines = z.object({ identify_pain: nonEmpty, economic_buyer: nonEmpty, competition: nonEmpty, champion: nonEmpty, decision_process: nonEmpty, paper_process: nonEmpty });
@@ -782,6 +783,12 @@ export const roomSchema = z.object({
     .strict(),
   /** What your own Legal says in the huddle while the contract is open (after-you-left.ts). */
   legal: z.object({ ask: nonEmpty, stuck: nonEmpty, retest: nonEmpty, date: nonEmpty }).strict(),
+  /** Where the deal stands, who is in the next meeting, and how Year 1 was worked out (deal-stakes.ts). */
+  stakes: z
+    .object({ strong: nonEmpty, holding: nonEmpty, slowing: nonEmpty, thin: nonEmpty, last: nonEmpty, table: nonEmpty, working: z.object({ volume: nonEmpty, share: nonEmpty, off: z.string().min(1) }).strict() })
+    .strict(),
+  /** The seller's record across the deals that are over (career.ts). */
+  career: z.object({ title: nonEmpty, closed: nonEmpty, of: nonEmpty, won: nonEmpty, on_time: nonEmpty, calls: nonEmpty, price: nonEmpty, hostile: nonEmpty }).strict(),
   between: z.object({
     label: nonEmpty,
     /** How each of the three reached you. */
@@ -1083,7 +1090,22 @@ export const roomSchema = z.object({
    */
   co_sign: z.array(interruptSchema.omit({ speaker: true })).min(3),
   /** The first line of a meeting held again (progression audit, 2026-12-23): how the last try ended, from the person it lost. */
-  repair: z.object({ walked_out: z.array(nonEmpty).min(3), no_step: z.array(nonEmpty).min(3) }),
+  /**
+   * The first move of a meeting held again (deal craft, 2026-12-26). {did} is the learner's own miss last time, from
+   * `did`, by failure mode. Each further try takes the next set, so a retry never opens on moves already played.
+   */
+  repair: z
+    .object({
+      verdict: nonEmpty,
+      goal: nonEmpty,
+      walked_out: z.array(repairSchema).min(4),
+      no_step: z.array(repairSchema).min(4),
+      did_unknown: nonEmpty,
+      /** Where no failure mode was named: what the lost meeting came for and never got. */
+      open: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs a phrase'),
+      did: z.record(z.string(), nonEmpty)
+    })
+    .strict(),
   /** Under a strong move that cooled somebody else. {name} is who. */
   cools: nonEmpty,
   /** How the brief states each person's link. {name} is the other person. */
