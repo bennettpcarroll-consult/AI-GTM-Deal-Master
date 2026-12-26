@@ -131,7 +131,7 @@
     "goal_warning": "Meeting {n}: win it, or the deal ends here.",
     "goal_postponed": "Meeting {n}: win the proof, or lose more weeks.",
     "goal_slipped": "Meeting {n}: leave with the next step in writing for {name}.",
-    "goal_cosign": "Meeting {n}: put the 3-year {amount} view in front of the {signer}.",
+    "goal_cosign": "Meeting {n}: give this room the 3-year {amount} view the {signer} will ask for.",
     "goal_sized": "Meeting {n}: show Finance what {amount} in Year 1 buys."
   },
   "cost_sheet": {
@@ -259,14 +259,11 @@
     "anchor_boss": "Win every signal. No red flags.",
     "open": "Still open from last time: {signals}.",
     "joins": "{name} joins us today.",
-    "ask_play": "How do we open?",
-    "ask_asset": "I can bring one thing into the room. Which?",
-    "bring": "I'll bring the {asset}.",
     "walk_in": "Walk in",
     "win": "Win",
     "team": "Team",
     "opening": "Opening",
-    "on_table": "{asset} on the table",
+    "on_table": "Prep: {asset}",
     "seat_new": "New",
     "left_with": "You left with {a}.",
     "left_without": "You left without {a}.",
@@ -295,6 +292,7 @@
   "unsaved": "This browser can’t save. Progress ends with this tab.",
   "deal_card": {
     "position": "Our position",
+    "said": "{name}, meeting {n}",
     "meeting": "Meeting {n} of {total}",
     "prep": "Prep meeting {n}",
     "retry": "Retry meeting {n}",

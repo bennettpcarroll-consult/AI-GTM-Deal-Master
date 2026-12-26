@@ -2,7 +2,7 @@ import { phraseFor } from '@/lib/anchor';
 import type { Curriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
 import { dealBoard } from '@/lib/deal-board';
-import { championGoal, championNote, dealEconomics } from '@/lib/deal-economics';
+import { championGoal, championNote, championNoteKind, dealEconomics, type DealEconomics } from '@/lib/deal-economics';
 import { meetingGoal } from '@/lib/deal-header';
 import { setUpRoom } from '@/lib/deal-room';
 import { dealPostponed } from '@/lib/deal-calendar';
@@ -31,7 +31,7 @@ export interface MeetingMission {
   goal: string;
   /** The same sentence without the meeting prefix: the huddle's headline. */
   headline: string;
-  /** The champion's note the goal answers, when there is one. */
+  /** The champion's note the goal answers, when there is news. */
   note: string | null;
   /** Who sent the note, as the transcript names them. */
   from: string | null;
@@ -43,6 +43,41 @@ export interface MeetingMission {
   targets: SignalId[];
   /** Targets the deal proved in another meeting: they read "Re-test". */
   retest: SignalId[];
+}
+
+/** What the champion's note is chosen from, as the deal stands. */
+function noteStateOf(curriculum: Curriculum, trajectory: Trajectory, nameFor: (speakerRole: string) => string) {
+  const board = dealBoard(curriculum, trajectory);
+  const forecast = forecastFor(curriculum, trajectory);
+  const latest = trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
+  const lastVoice = latest?.transcript.filter((turn) => turn.speaker === 'buyer').at(-1)?.speakerRole ?? null;
+  const slippedRole = forecast.slipped && latest && !latest.passed ? lastVoice : null;
+  const proven = (signal: SignalId) => board.some((row) => row.signal === signal && row.state === 'proven');
+  const state = {
+    warned: dealWarned(trajectory),
+    postponed: dealPostponed(trajectory),
+    slippedBy: slippedRole ? nameFor(slippedRole) : null,
+    sized: proven('metrics'),
+    signerKnown: proven('economic_buyer'),
+    beforeProcurement: forecast.stage < 3
+  };
+  return { board, state, lastVoice };
+}
+
+/**
+ * The money notes are news once (Benney, 2026-12-26). "Put the 3-year view in front of the CFO" stood as the goal of up to
+ * seven meetings in a row, most of them without the CFO, so a well played deal had two or three goals in twelve meetings.
+ * After the note is sent, a meeting's goal is its own again. A warning, a delay or a slip is about the last meeting, so it
+ * is always said.
+ */
+function saidBefore(curriculum: Curriculum, trajectory: Trajectory, economics: DealEconomics, now: Parameters<typeof championNoteKind>[1], nameFor: (speakerRole: string) => string): boolean {
+  const kind = championNoteKind(economics, now);
+  if (kind !== 'cosign' && kind !== 'sized') return false;
+  return trajectory.sessions.some((_, held) => {
+    if (held === 0) return false;
+    const then = { ...trajectory, sessions: trajectory.sessions.slice(0, held) };
+    return championNoteKind(dealEconomics(curriculum, then), noteStateOf(curriculum, then, nameFor).state) === kind;
+  });
 }
 
 /**
@@ -67,28 +102,15 @@ export function meetingMission(
   const raw = meetingTargets(curriculum, trajectory, tier, drillIndex);
   // Board order, as the Deal card's chips read them.
   const targets = SIGNAL_IDS.filter((signal) => raw.includes(signal));
-  const board = dealBoard(curriculum, trajectory);
-  const forecast = forecastFor(curriculum, trajectory);
   const economics = dealEconomics(curriculum, trajectory);
   const provenBefore = provenOutside(trajectory, tier, drillId);
 
-  const latestDrill = trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
-  const sized = board.some((row) => row.signal === 'metrics' && row.state === 'proven');
+  const { board, state: noteState, lastVoice } = noteStateOf(curriculum, trajectory, nameFor);
   const rowBy = (signal: string) => board.find((row) => row.signal === signal && row.state === 'proven')?.by ?? null;
-  const warned = dealWarned(trajectory);
-  const lastVoice = latestDrill?.transcript.filter((turn) => turn.speaker === 'buyer').at(-1)?.speakerRole ?? null;
   // A warning is always sent, even on a deal that has proven nothing: the last person you met sends it.
-  const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics') ?? (warned ? lastVoice : null);
-  const ebRow = board.find((row) => row.signal === 'economic_buyer');
-  const slippedRole = forecast.slipped && latestDrill && !latestDrill.passed ? lastVoice : null;
-  const noteState = {
-    warned,
-    postponed: dealPostponed(trajectory),
-    slippedBy: slippedRole ? nameFor(slippedRole) : null,
-    sized,
-    signerKnown: ebRow?.state === 'proven',
-    beforeProcurement: forecast.stage < 3
-  };
+  const sender = saidBefore(curriculum, trajectory, economics, noteState, nameFor)
+    ? null
+    : (rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics') ?? (noteState.warned ? lastVoice : null));
   const note = sender ? championNote(economics, noteState, noteWords) : null;
   const goal =
     (note ? championGoal(economics, noteState, n, noteWords) : null) ??
@@ -104,7 +126,7 @@ export function meetingMission(
     headline: bare.charAt(0).toUpperCase() + bare.slice(1),
     note,
     from: note ? sender : null,
-    warned,
+    warned: noteState.warned,
     slippedBy: noteState.slippedBy,
     targets,
     retest: targets.filter((signal) => provenBefore.has(signal))

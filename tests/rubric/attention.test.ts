@@ -523,7 +523,7 @@ describe('Round 9 wave 1: subtract the hub duplicates, tell the truth in the hud
     const huddle = read('src/components/reveal/huddle.tsx');
     expect(huddle).toContain('disabled={!ready}');
     expect(huddle).toContain('sm:hidden empty:hidden">{footer}');
-    expect(room).toContain('const [huddlePicked, setHuddlePicked]');
+    expect(room).toContain('const huddlePicked = isBoss || pickedPrep !== null;');
     expect(room).toContain('if (!huddlePicked) return;');
   });
 

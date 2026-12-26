@@ -252,7 +252,285 @@
       }
     }
   ],
-  "prep": { "both": "This is for {ready}. {open} may still have a question.", "ready": "This is for {ready}.", "open": "{open} may still have a question.", "cue": "Reads what you brought", "weeks_lost": "{weeks} lost" },
+  "prep": {
+    "back": "This is how we win {ready} back.",
+    "guarded": "{name} still starts guarded.",
+    "open": "{open} may still have a question.",
+    "cue": "Reads what you brought",
+    "weeks_lost": "{weeks} lost",
+    "anchor": {
+      "guarded": "{name} · Guarded coming in",
+      "said": "{name}, meeting {n} · “{quote}”",
+      "measured": "{name} · Measured on {kpi}",
+      "first": "{name} · {role}",
+      "unheard": "{name} · Not heard from yet",
+      "silent": "{name} · Last spoke in meeting {n}",
+      "recent": "{name} · Spoke in the last meeting",
+      "link": "{name} · {why}",
+      "nobody": "Nobody in this meeting owns it"
+    },
+    "unnamed": {
+      "name": "their team",
+      "amount": "the volume",
+      "rival": "doing nothing"
+    },
+    "jobs": [
+      {
+        "ask": "How do we open?",
+        "work": {
+          "risk": {
+            "title": "Open on what could stop this",
+            "line": "I'll ask what a no looks like before we ask for a yes."
+          },
+          "money": {
+            "title": "Open on the volume and who signs",
+            "line": "I'll keep price out of it until they give us a number."
+          },
+          "tech": {
+            "title": "Open on how it runs today",
+            "line": "I'll draw their set-up as they talk, and leave the gaps blank."
+          },
+          "business": {
+            "title": "Open on a day when it went wrong",
+            "line": "I'll ask for one real case and write down who it hit."
+          }
+        }
+      },
+      {
+        "ask": "One page can go ahead of us tonight. Which?",
+        "sheet": true,
+        "work": {
+          "risk": {
+            "title": "Their controls, with an owner beside each",
+            "line": "I'll leave a blank where only they know the owner."
+          },
+          "money": {
+            "title": "Cost sheet for {amount} in Year 1",
+            "line": "Volume, Year 1 and the 3-year view on one page."
+          },
+          "tech": {
+            "title": "A blank scorecard they can mark us on",
+            "line": "I'll leave the weights empty, so the scores are theirs."
+          },
+          "business": {
+            "title": "Their steps to a yes, as we heard them",
+            "line": "I'll send our version and let them correct the order."
+          }
+        }
+      },
+      {
+        "ask": "I can get an hour with someone inside. Who, and for what?",
+        "work": {
+          "risk": {
+            "title": "Read the contract terms with {name}",
+            "line": "I'll bring the terms that usually come back marked."
+          },
+          "money": {
+            "title": "Walk {name} through how we charge",
+            "line": "No quote. Just what moves the bill up and down."
+          },
+          "tech": {
+            "title": "Show {name} a failure and the recovery",
+            "line": "I'll break it on purpose and show how it comes back."
+          },
+          "business": {
+            "title": "Rehearse the inside pitch with {name}",
+            "line": "I'll play the boss and ask the awkward question."
+          }
+        }
+      },
+      {
+        "ask": "We need one finding they have not seen. Where do I dig?",
+        "work": {
+          "risk": {
+            "title": "What an auditor would ask to see",
+            "line": "I'll list the evidence they would have to find by hand."
+          },
+          "money": {
+            "title": "What another quarter of waiting costs",
+            "line": "Only their figures, so nobody argues with the sum."
+          },
+          "tech": {
+            "title": "Where the work queues up today",
+            "line": "I'll mark each handover where somebody waits."
+          },
+          "business": {
+            "title": "What their people still do by hand",
+            "line": "I'll count the steps nobody put in the plan."
+          }
+        }
+      },
+      {
+        "ask": "They each want something different. Whose case do I write first?",
+        "work": {
+          "risk": {
+            "title": "A case that starts with the risks",
+            "line": "Each risk first, then what it takes to close it."
+          },
+          "money": {
+            "title": "A case Finance can check in five minutes",
+            "line": "Every figure carries the name of who gave it to us."
+          },
+          "tech": {
+            "title": "A case in the architects' own terms",
+            "line": "What it connects to, what it replaces, who runs it."
+          },
+          "business": {
+            "title": "A case built on the day job",
+            "line": "What changes on Monday for the people doing the work."
+          }
+        }
+      },
+      {
+        "ask": "The other option is {rival}. What do I put side by side?",
+        "work": {
+          "risk": {
+            "title": "Who carries the risk in each option",
+            "line": "The same questions to both, including the ones that hurt us."
+          },
+          "money": {
+            "title": "Three years of cost for both options",
+            "line": "I'll count the work their own team would do."
+          },
+          "tech": {
+            "title": "Where each option stops working",
+            "line": "I'll name our limit before they find it."
+          },
+          "business": {
+            "title": "How long before each one helps anyone",
+            "line": "Weeks until the first person notices, for both."
+          }
+        }
+      },
+      {
+        "ask": "This is heading for production. Which document do I finish?",
+        "work": {
+          "risk": {
+            "title": "The risk review pack, ready to file",
+            "line": "Every question they have asked, with its answer beside it."
+          },
+          "money": {
+            "title": "The spend request, step by step",
+            "line": "What goes up, when, and who approves each step."
+          },
+          "tech": {
+            "title": "The runbook for the first bad night",
+            "line": "Who gets the call, what gets switched off, how fast."
+          },
+          "business": {
+            "title": "The roll-out, one team at a time",
+            "line": "Who goes first, who waits, and what lets the next team in."
+          }
+        }
+      },
+      {
+        "ask": "Price comes up today. What do I back it with?",
+        "sheet": true,
+        "work": {
+          "risk": {
+            "title": "What the cheaper option leaves out",
+            "line": "The reviews and controls somebody still has to pay for."
+          },
+          "money": {
+            "title": "The cost sheet, row by row",
+            "line": "Three rows they can check: volume, Year 1, three years."
+          },
+          "tech": {
+            "title": "Two versions, one with less in it",
+            "line": "If they want it cheaper, they choose what goes."
+          },
+          "business": {
+            "title": "What they get for the money each month",
+            "line": "Their work on one side, the bill on the other."
+          }
+        }
+      },
+      {
+        "ask": "The ramp is on the table. Which part do I test first?",
+        "work": {
+          "risk": {
+            "title": "What would make us pause the ramp",
+            "line": "A stop rule, agreed before anyone needs it."
+          },
+          "money": {
+            "title": "What happens if usage comes in low",
+            "line": "The commit against a slow quarter, worked through."
+          },
+          "tech": {
+            "title": "The busiest week of their year",
+            "line": "I'll run it at their peak, not their average."
+          },
+          "business": {
+            "title": "Whether the second team is ready",
+            "line": "Who trains them, and who they call when stuck."
+          }
+        }
+      },
+      {
+        "ask": "You get one slide with the executives. Which?",
+        "work": {
+          "risk": {
+            "title": "The biggest risk left, and who owns it",
+            "line": "Said by us first, with the date it closes."
+          },
+          "money": {
+            "title": "The answer, the amount and the signature",
+            "line": "One line each. The detail stays in your bag."
+          },
+          "tech": {
+            "title": "Before and after, in one picture",
+            "line": "What gets switched off matters as much as what goes on."
+          },
+          "business": {
+            "title": "What changed for the people using it",
+            "line": "Their words from the earlier meetings, not ours."
+          }
+        }
+      },
+      {
+        "ask": "Somebody will pull the case apart. Which page do I harden?",
+        "work": {
+          "risk": {
+            "title": "The assumptions, and what breaks without them",
+            "line": "Each one gets a name beside it."
+          },
+          "money": {
+            "title": "The 3-year cost, cut back to their figures",
+            "line": "I'll take out anything they did not tell us themselves."
+          },
+          "tech": {
+            "title": "The scorecard, with our weak spots showing",
+            "line": "Where we scored lower, I'll say so and say why."
+          },
+          "business": {
+            "title": "The one result they already believe",
+            "line": "One they believe beats five they have to check."
+          }
+        }
+      },
+      {
+        "ask": "It is nearly signed. What do I line up for week one?",
+        "work": {
+          "risk": {
+            "title": "The first control check, with a date",
+            "line": "If something fails in week one, they hear it from us."
+          },
+          "money": {
+            "title": "The first usage report for Finance",
+            "line": "What they used, what it cost, what is left of the commit."
+          },
+          "tech": {
+            "title": "The cut-over, hour by hour",
+            "line": "Each hour has an owner and a way back."
+          },
+          "business": {
+            "title": "The first ten people, by name",
+            "line": "If those ten like it, the rest will ask for it."
+          }
+        }
+      }
+    ]
+  },
   "deal_desk": {
     "label": "Deal desk",
     "approved": "Approved at {amount} Year 1",

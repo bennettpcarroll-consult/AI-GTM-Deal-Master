@@ -11,11 +11,8 @@ import { TableStrip } from '../reveal/table-strip';
 import type { SeatTagInfo } from '../reveal/seat-tag';
 import { Huddle } from '../reveal/huddle';
 import { meetingMission } from '@/lib/deal-mission';
-import {
-  allocateAccountPod,
-  deriveDelegationOptions,
-  derivePreCallPlays
-} from '@/lib/account-pod';
+import { allocateAccountPod } from '@/lib/account-pod';
+import { prepAsk, sheetCaught, type PrepOption } from '@/lib/meeting-prep';
 import { forecastFor } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
 import { dealBrief } from '@/lib/brief';
@@ -50,10 +47,9 @@ export function HuddleView({
   lastMeeting,
   meetingModule,
   modulePlayed,
-  delegationOptions,
-  preCallPlays,
-  selectedDelegationId,
-  selectedPlay,
+  prepOptions,
+  picked,
+  rival,
   yearOne,
   huddlePicked,
   economics,
@@ -91,10 +87,10 @@ export function HuddleView({
   lastMeeting: { targets: SignalId[]; next: ReturnType<typeof whoIsNext> } | null;
   meetingModule: ReturnType<typeof moduleForMeeting>;
   modulePlayed: boolean;
-  delegationOptions: ReturnType<typeof deriveDelegationOptions>;
-  preCallPlays: ReturnType<typeof derivePreCallPlays>;
-  selectedDelegationId: string;
-  selectedPlay: ReturnType<typeof derivePreCallPlays>[number];
+  prepOptions: PrepOption[];
+  picked: PrepOption | null;
+  /** Who the deal is played against, by name. */
+  rival: string | null;
   yearOne: string | null;
   huddlePicked: boolean;
   economics: ReturnType<typeof dealEconomics>;
@@ -165,27 +161,24 @@ export function HuddleView({
         lastMeeting?.next?.joins ? fill(huddleCopy.joins, { name: memoryName(lastMeeting.next.role) }) : null,
         meetingModule && modulePlayed ? `${fill(curriculum.room.modules.huddle_carry, { title: meetingModule.title })} ${meetingModule.carry}` : null
       ].filter((line): line is string => Boolean(line));
-  // The SE asks the one question: how we open in meeting 1, which asset to bring after it. A capstone has no question.
-  const delegating = !isBoss && drillIndex > 0;
-  const ask = isBoss ? null : delegating ? huddleCopy.ask_asset : huddleCopy.ask_play;
-  const options = isBoss
-    ? []
-    : delegating
-      ? delegationOptions.map((option) => ({ id: option.id, label: option.title }))
-      : preCallPlays.map((option) => ({ id: option.id, label: option.label }));
-  const selectedId = delegating ? selectedDelegationId : selectedPlay.id;
-  const delegated = delegationOptions.find((option) => option.id === selectedDelegationId) ?? delegationOptions[0];
-  const reply = isBoss ? null : delegating ? fill(huddleCopy.bring, { asset: delegated.title.charAt(0).toLowerCase() + delegated.title.slice(1) }) : selectedPlay.preCallNote;
-  // Who the pick wins and who it leaves asking, by name (2026-12-26): the choice has a cost you can see before you walk in.
-  const reach = isBoss || !huddlePicked ? null : prepReach(setup.rc, (delegating ? delegated : selectedPlay).covers);
+  // The SE asks this meeting's own question (2026-12-26, meeting-prep.ts). A capstone has none.
+  const meetingN = dealMeeting(tier, drillIndex);
+  const ask = isBoss ? null : prepAsk(setup.rc, meetingN, rival);
+  const options = isBoss ? [] : prepOptions.map((option) => ({ id: option.id, label: option.title, note: option.anchor }));
+  // What the pick does, by name: who it wins back, and who it leaves asking. The choice has a cost you can see before you walk in.
+  const reach = picked && prepReach(setup.rc, picked.covers);
   const reachWords = curriculum.room.prep;
-  const reachLine = reach && (reach.ready || reach.open)
-    ? fill(reach.ready && reach.open ? reachWords.both : reach.ready ? reachWords.ready : reachWords.open, { ready: reach.ready ? memoryName(reach.ready) : '', open: reach.open ? memoryName(reach.open) : '' })
-    : null;
-  // Catch the row (Round 14, T8): once the deal is sized, the SE's cost sheet shows its three rows and one is wrong.
+  const leftGuarded = picked && setup.rc.guarded?.find((who) => who !== picked.who);
+  const reply = picked && [
+    picked.line,
+    picked.who && setup.rc.guarded?.includes(picked.who) ? fill(reachWords.back, { ready: memoryName(picked.who) }) : null,
+    leftGuarded ? fill(reachWords.guarded, { name: memoryName(leftGuarded) }) : null,
+    reach?.open && reach.open !== leftGuarded ? fill(reachWords.open, { open: memoryName(reach.open) }) : null
+  ].filter(Boolean).join(' ');
+  // Catch the row (Round 14, T8): once the deal is sized, the SE's cost sheet shows its three rows and one is wrong. Once a deal.
   const ebBy = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
   const sheet =
-    delegating && huddlePicked && yearOne && selectedId?.startsWith('del-roi') && ebBy
+    picked?.sheet && yearOne && ebBy && !sheetCaught(setup.rc, trajectory.pod?.delegatedAssets, meetingN)
       ? costSheet(economics, memoryName(ebBy), curriculum.room.cost_sheet, curriculum.room.deal_desk)
       : null;
 
@@ -233,9 +226,9 @@ export function HuddleView({
             se={pod.members.se}
             ask={ask}
             options={options}
-            selectedId={isBoss || !huddlePicked ? null : selectedId}
+            selectedId={picked?.id ?? null}
             onSelect={onSelect}
-            reply={huddlePicked ? [reply, reachLine].filter(Boolean).join(' ') || null : null}
+            reply={reply}
             sheet={sheet ? { ...sheet, title: curriculum.room.cost_sheet.title, ask: curriculum.room.cost_sheet.ask, right: curriculum.room.cost_sheet.right, notThat: curriculum.room.cost_sheet.not_that } : null}
             ready={huddlePicked}
             footer={

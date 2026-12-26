@@ -20,11 +20,9 @@ import type { SeatTagInfo } from './reveal/seat-tag';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { anchorFor } from '@/lib/anchor';
 import { meetingMission } from '@/lib/deal-mission';
-import {
-  allocateAccountPod,
-  deriveDelegationOptions,
-  derivePreCallPlays
-} from '@/lib/account-pod';
+import { allocateAccountPod } from '@/lib/account-pod';
+import { prepOptions } from '@/lib/meeting-prep';
+import { sessionMeeting } from '@/lib/deal-life';
 import { cutInForBeat, deriveBackchannelThread, deriveSignalLedgerStatuses, discountBand, priceMoveFor, pushbackForBeat, squeezeFor, type PushbackChoice } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
@@ -43,7 +41,7 @@ import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
 import { DEAL_MEETINGS, dealMeeting } from '@/lib/path';
 import { proofCount } from '@/lib/skills';
-import { drillKey, recordSession, setPodDelegatedAsset, setPodPreCallPlay, type SessionRecord, type Trajectory } from '@/lib/store';
+import { drillKey, recordSession, setPodDelegatedAsset, type SessionRecord, type Trajectory } from '@/lib/store';
 import { gradePlan, planDue, planRows, type PlanStep } from '@/lib/mutual-plan';
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
@@ -167,50 +165,31 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     [accountSeed, briefSeats, arcCast, tier]
   );
   const provenElsewhere = useMemo(() => provenOutside(trajectory, tier, rubric.drills[drillIndex]?.id), [trajectory, tier, rubric, drillIndex]);
-  const preCallPlays = useMemo(
-    () =>
-      derivePreCallPlays({
-        // Never asked twice (Round 12, A-017): a plan to qualify what the deal already proved is never offered again.
-        signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal)),
-        yearOne,
-        tier,
-        seName: pod.members.se.shortName,
-        rvpName: pod.members.rvp.shortName
-      }),
-    [setup.state.sim.targetSignals, provenElsewhere, yearOne, tier, pod.members.se.shortName, pod.members.rvp.shortName]
+  // The deal remembers (Round 7, T1): who the last meeting left guarded, and what it won, named the way the room names them.
+  const memoryName = (role: string) => {
+    const split = splitSpeaker(role);
+    return split.role ? split.name : (castLookup(briefSeats, accountSeed)(role)?.firstName ?? split.name);
+  };
+  const rival = useMemo(() => dealBrief(curriculum, trajectory).company?.rival?.name ?? null, [curriculum, trajectory]);
+  // The huddle's two pieces of work (2026-12-26): this meeting's own job, for two people in it, from the deal so far.
+  // Read once as the room opens: saving this meeting must not reword the pick that led into it.
+  const [work] = useState(() =>
+    prepOptions(setup.rc, setup.state.sim.targetSignals, dealMeeting(tier, drillIndex), {
+      sessions: trajectory.sessions.filter((session) => session.mode === 'drill' && sessionMeeting(session) < dealMeeting(tier, drillIndex)),
+      yearOne,
+      rival,
+      ...(carry?.quote ? { said: carry.quote.content } : {}),
+      nameFor: memoryName
+    })
   );
-  const delegationOptions = useMemo(
-    () =>
-      deriveDelegationOptions({
-        nextSignals: setup.state.sim.targetSignals,
-        yearOne,
-        tier,
-        nextDrillNumber: drillIndex + 1
-      }),
-    [setup.state.sim.targetSignals, yearOne, tier, drillIndex]
-  );
-  const savedPlayId = trajectory.pod?.selectedPlays?.[slotKey];
-  const [selectedPlayId, setSelectedPlayId] = useState<string>(
-    () => (savedPlayId && preCallPlays.some((p) => p.id === savedPlayId) ? savedPlayId : preCallPlays[0].id)
-  );
-  const selectedPlay = preCallPlays.find((p) => p.id === selectedPlayId) ?? preCallPlays[0];
-  const savedDelegationId = trajectory.pod?.delegatedAssets?.[slotKey];
-  const [selectedDelegationId, setSelectedDelegationId] = useState<string>(
-    () =>
-      savedDelegationId && delegationOptions.some((d) => d.id === savedDelegationId)
-        ? savedDelegationId
-        : delegationOptions[0].id
-  );
-  const [breakoutConfirmed, setBreakoutConfirmed] = useState(() => Boolean(savedDelegationId));
+  const savedPrepId = trajectory.pod?.delegatedAssets?.[slotKey];
   // The huddle's one pick arrives empty (Round 9, A-013): Walk in lights after you choose, or when a capstone asks nothing.
-  const [huddlePicked, setHuddlePicked] = useState(() => isBoss || Boolean(drillIndex > 0 ? savedDelegationId : savedPlayId));
-  const activeDelegatedOption =
-    !isBoss && drillIndex > 0 && breakoutConfirmed
-      ? (delegationOptions.find((d) => d.id === selectedDelegationId) ?? delegationOptions[0])
-      : null;
+  const [pickedId, setPickedId] = useState<string | null>(() => work.find((option) => option.id === savedPrepId)?.id ?? null);
+  const pickedPrep = isBoss ? null : (work.find((option) => option.id === pickedId) ?? null);
+  const huddlePicked = isBoss || pickedPrep !== null;
 
   // The pick changes the meeting (2026-12-26): it wins the person it was for and leaves the others their question.
-  const prep = isBoss ? null : drillIndex > 0 ? (activeDelegatedOption?.covers ?? null) : huddlePicked ? selectedPlay.covers : null;
+  const prep = pickedPrep?.covers ?? null;
   const rc = useMemo(() => withPrep(setup.rc, prep), [setup.rc, prep]);
 
   // One stop before every meeting (Round 8, T2): the huddle replaces the Strategy Room and the briefing.
@@ -359,11 +338,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const catching = Boolean(!reaction && beat?.catchLine && beat.catchLine.risk >= 0 && meeting.caughtBeat !== beat.id);
   const progress = roomProgress(view);
   const drill = rubric.drills[drillIndex];
-  // The deal remembers (Round 7, T1): who the last meeting left guarded, and what it won, named the way the room names them.
-  const memoryName = (role: string) => {
-    const split = splitSpeaker(role);
-    return split.role ? split.name : (castLookup(briefSeats, accountSeed)(role)?.firstName ?? split.name);
-  };
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_all, key: string) => String(values[key] ?? ''));
   const coldName = carry?.cold?.[0] ? memoryName(carry.cold[0]) : null;
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
@@ -401,28 +375,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
   const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, hints);
 
-  const selectPreCallPlay = (playId: string) => {
-    setSelectedPlayId(playId);
-    play('tick', effectiveSound);
-    update((current) => setPodPreCallPlay(current, trajectory.id, slotKey, playId));
-  };
-
   const pickInHuddle = (id: string) => {
-    setHuddlePicked(true);
-    if (drillIndex > 0) {
-      setSelectedDelegationId(id);
-      play('tick', effectiveSound);
-    } else selectPreCallPlay(id);
+    setPickedId(id);
+    play('tick', effectiveSound);
   };
 
-  // Walk in from the huddle: after meeting 1 the asset the SE brings is saved, then the room opens.
+  // Walk in from the huddle: the pick is saved, then the room opens.
   const walkIn = () => {
     if (!huddlePicked) return;
     completeOnboarding('onb_huddle_strategy');
-    if (!isBoss && drillIndex > 0) {
-      setBreakoutConfirmed(true);
-      update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, selectedDelegationId));
-    }
+    if (pickedPrep) update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, pickedPrep.id));
     dispatch({ type: 'enter' });
   };
 
@@ -680,8 +642,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     if (phase === 'huddle') {
       if (!isBoss && ['1', '2', '3'].includes(event.key)) {
         const idx = Number(event.key) - 1;
-        const delegating = drillIndex > 0;
-        const optionId = delegating ? delegationOptions[idx]?.id : preCallPlays[idx]?.id;
+        const optionId = isBoss ? undefined : work[idx]?.id;
         if (optionId) {
           event.preventDefault();
           pickInHuddle(optionId);
@@ -830,10 +791,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         lastMeeting={lastMeeting}
         meetingModule={meetingModule}
         modulePlayed={modulePlayed}
-        delegationOptions={delegationOptions}
-        preCallPlays={preCallPlays}
-        selectedDelegationId={selectedDelegationId}
-        selectedPlay={selectedPlay}
+        prepOptions={work}
+        picked={pickedPrep}
+        rival={rival}
         yearOne={yearOne}
         huddlePicked={huddlePicked}
         economics={economics}
@@ -943,18 +903,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // The huddle pick follows you in (2026-12-15): docked beside the win conditions, its contents one tap away. The cost
   // sheet comes in corrected, the way Meera would bring it once Finance's row was caught.
   const roomEb = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
-  const roomSheet = activeDelegatedOption?.id.startsWith('del-roi') && yearOne && roomEb ? costSheet(economics, memoryName(roomEb), curriculum.room.cost_sheet, curriculum.room.deal_desk) : null;
-  const carried: CarriedPick | null = isBoss
-    ? null
-    : activeDelegatedOption
-      ? {
-          label: activeDelegatedOption.title,
-          title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`,
-          ...(roomSheet ? { rows: roomSheet.fixed, short: curriculum.room.cost_sheet.chip } : { line: activeDelegatedOption.proof })
-        }
-      : drillIndex === 0 && huddlePicked
-        ? { label: selectedPlay.label, title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`, line: selectedPlay.preCallNote }
-        : null;
+  const roomSheet = pickedPrep?.sheet && yearOne && roomEb ? costSheet(economics, memoryName(roomEb), curriculum.room.cost_sheet, curriculum.room.deal_desk) : null;
+  const carried: CarriedPick | null = pickedPrep && {
+    label: pickedPrep.title,
+    title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`,
+    ...(roomSheet ? { rows: roomSheet.fixed, short: curriculum.room.cost_sheet.chip } : { line: pickedPrep.line })
+  };
   // The opening line (2026-12-15): what the title card used to flash, said once above the first buyer line, at your pace.
   const joiner = lastMeeting?.next?.joins ? fill(curriculum.room.deal_card.joins, { name: memoryName(lastMeeting.next.role) }) : null;
   const openingLine = !isBoss && room.picks.length === 0 && !reaction
@@ -974,11 +928,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const youLit = !reaction && !catching && !done && reveal.showOptions;
   const roomSignals = isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals;
   // The paper on the table (2026-12-21, painted props): what the SE carried in from the huddle (the cost sheet, the
-  // security and deployment brief), else the document the meeting turns on: the redlined MSA for paper process, the
+  // work on risk), else the document the meeting turns on: the redlined MSA for paper process, the
   // mutual action plan for decision process, the battlecard when the rival is in play. Desktop art only.
   const tableProp = carried?.rows?.length
     ? 'cost-sheet'
-    : activeDelegatedOption?.id.startsWith('del-vpc')
+    : prep === 'risk'
       ? 'security-brief'
       : roomSignals.includes('paper_process')
         ? 'redline-msa'
@@ -1032,8 +986,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     pushbackOutcome: pushbackChoice,
     ...(squeeze ? { band: squeeze.band } : {}),
     pod,
-    selectedPlay,
-    delegatedOption: activeDelegatedOption,
+    prep: pickedPrep,
     ended: done && (!reaction || reactionSettled)
   });
   const visibleMessages = hints

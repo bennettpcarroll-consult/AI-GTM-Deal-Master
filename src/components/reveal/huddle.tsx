@@ -10,6 +10,8 @@ import { spotArt } from '@/lib/art';
 export interface HuddleOption {
   id: string;
   label: string;
+  /** Who it is for and why them, from the deal so far. */
+  note?: string;
 }
 
 /**
@@ -92,7 +94,10 @@ export function Huddle({
                       <span className="keycap shrink-0" aria-hidden="true">
                         {index + 1}
                       </span>
-                      <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
+                      <span className="flex min-w-0 flex-col gap-1">
+                        <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
+                        {option.note && <span data-prep-anchor="" className="t-small leading-snug text-slate">{option.note}</span>}
+                      </span>
                     </span>
                     {active && <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2.25} aria-hidden="true" />}
                   </button>

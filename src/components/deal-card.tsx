@@ -13,6 +13,8 @@ import { boardSeenSnapshot, dealBoard, signalSignature, unseenBoardCounts } from
 import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
 import { dealEconomics, formatMoneyK, overLimitLine } from '@/lib/deal-economics';
 import { meetingMission, meetingTargets } from '@/lib/deal-mission';
+import { carryFrom } from '@/lib/deal-room';
+import { lastWords } from '@/lib/meeting-prep';
 import { dealHeader } from '@/lib/deal-header';
 import { DealBoard } from './deal-board';
 import { completeOnboarding, markOnboardingDeal } from './onboarding';
@@ -409,6 +411,11 @@ export function DealCard({
   const note = mission?.note ?? null;
   const sender = mission?.from ?? null;
   const noteState = { slippedBy: mission?.slippedBy ?? null };
+  // A money note is news once (2026-12-26). After it, the panel reads what a buyer proved in the last meeting, never the line
+  // the huddle reads out.
+  const last = drill && !note ? lastWords(trajectory.sessions, carryFrom(trajectory.sessions, tier, rubric.drills.map((each) => each.id), drillIndex)?.quote?.content) : null;
+  const signal = note ?? last?.content;
+  const lastFrom = last ? fill(words.said, { name: nameFor(last.speakerRole), n: last.meeting }) : '';
   const bannerGoal = mission?.headline ?? thesis;
 
   const vetoName = veto ? (veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name) : '';
@@ -612,11 +619,11 @@ export function DealCard({
   const signalTop = (
     <div data-deal-happened="" className="flex flex-col gap-3">
       <h2 className="t-heading text-ink">{words.signal_title}</h2>
-      {note && sender ? (
+      {signal ? (
         <>
-          <p className="t-small font-medium text-slate">{fill(noteWords.from, { name: nameFor(sender) })}</p>
-          <p data-deal-signal="" data-champion-note="" className="t-stage text-ink">
-            “{note}”
+          <p className="t-small font-medium text-slate">{note && sender ? fill(noteWords.from, { name: nameFor(sender) }) : lastFrom}</p>
+          <p data-deal-signal="" data-champion-note={note ? '' : undefined} className="t-stage text-ink">
+            “{signal}”
           </p>
           {tagLine && (
             <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
