@@ -82,7 +82,7 @@ describe('the deal desk replaces the floor and the percentages (Round 14, T2, T3
     expect(room).toContain('data-deal-desk');
     expect(room).toContain('deskLine(');
     expect(room).not.toMatch(/core_gate_pass_min\}%/);
-    expect(read('src/components/deal-card.tsx')).toContain('data-deal-money');
+    expect(read('src/components/deal-hairline.tsx')).toContain('data-deal-money');
     expect(read('src/components/reveal/deal-sheet.tsx')).toContain('data-money-line');
     for (const file of walk(join(ROOT, 'src'))) {
       const text = readFileSync(file, 'utf8');

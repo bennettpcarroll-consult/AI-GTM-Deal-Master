@@ -414,7 +414,8 @@ export function Debrief({
               ))}
             </ul>
             {record.plan && <PlanStrip plan={record.plan} />}
-            <div data-room-shift="" className="flex flex-col gap-5 pt-1 lg:pt-2">
+            {/* The room in its final light: the faces go cool once somebody has walked out. */}
+            <div data-room-shift="" data-light={room.walkedOut ? 'cool' : 'even'} className="debrief-plate flex flex-col gap-5 pt-1 lg:pt-2">
               {wonTurn && (
                 <WonQuote quote={wonTurn.content} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} face={castOf(wonTurn.speakerRole) ?? null} />
               )}
