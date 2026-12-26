@@ -27,7 +27,8 @@ export function roleDomain(role: string): ListenerDomain {
   return 'business';
 }
 
-const SIGNAL_DOMAINS: Partial<Record<SignalId, ListenerDomain>> = {
+/** The job each signal is about. */
+export const SIGNAL_DOMAINS: Partial<Record<SignalId, ListenerDomain>> = {
   metrics: 'money',
   economic_buyer: 'money',
   paper_process: 'risk',

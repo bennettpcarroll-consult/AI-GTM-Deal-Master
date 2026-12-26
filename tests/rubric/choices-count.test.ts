@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { deriveDelegationOptions, derivePreCallPlays } from '../../src/lib/account-pod';
 import { sessionMisses } from '../../src/components/room/meeting';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import type { Tier } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, prepReach, roomDone, seatPostureFor, setUpRoom, withPrep, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { weeksLost } from '../../src/lib/deal-calendar';
 import { roleDomain } from '../../src/lib/listeners';
+import { prepOptions } from '../../src/lib/meeting-prep';
 import { allPaths } from '../../src/lib/paths';
 import { playDeal } from '../helpers/play-deal';
 
@@ -21,9 +21,7 @@ const meetings = allPaths(curriculum).flatMap((path) =>
     const drillIndex = index % 3;
     const room = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex });
     const signals = room.state.sim.targetSignals;
-    const picks = drillIndex === 0
-      ? derivePreCallPlays({ signals, yearOne: null, tier, seName: 'Meera', rvpName: 'Darius' })
-      : deriveDelegationOptions({ nextSignals: signals, yearOne: null, tier, nextDrillNumber: drillIndex + 1 });
+    const picks = prepOptions(room.rc, signals, index + 1, { sessions: [], yearOne: null, rival: null, nameFor: (role) => role });
     return { where: `${path.where}, meeting ${index + 1}`, meeting: index + 1, picks, ...room };
   })
 );

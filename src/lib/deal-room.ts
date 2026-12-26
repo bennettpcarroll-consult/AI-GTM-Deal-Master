@@ -170,6 +170,8 @@ export interface RoomContext {
   calm?: true;
   /** The job the huddle pick covers (`withPrep`): nobody who guards it has a question left to raise on a soft answer. */
   prep?: ListenerDomain;
+  /** People who walk in guarded, from the last meeting or from an event nobody answered. */
+  guarded?: string[];
   /** Which attempt at this meeting this is. A retry turns the order of every beat's moves (QA round 4, A-410). */
   attempt?: number;
 }
@@ -313,7 +315,7 @@ export function withPrep(rc: RoomContext, prep: ListenerDomain | null): RoomCont
 }
 
 /** The job somebody at this table guards. An authored person's own question says it, where they have one. */
-function guards(rc: RoomContext, who: string): ListenerDomain {
+export function guards(rc: RoomContext, who: string): ListenerDomain {
   return Object.values(rc.answers).find((answer) => rc.arc && answer.by === who)?.asks ?? roleDomain(who);
 }
 
@@ -335,6 +337,9 @@ function readyFor(rc: RoomContext, prep: ListenerDomain): string | null {
   const table = atTable(rc);
   const signer = rc.arc ? null : rc.vertical.buyer_reveals.economic_buyer.speaker;
   const guarding = table.filter((who) => guards(rc, who) === prep);
+  // Somebody who comes in guarded needs it most.
+  const back = guarding.find((who) => rc.guarded?.includes(who));
+  if (back) return back;
   if (prep === 'money') return guarding[0] ?? table.find((who) => who === signer) ?? null;
   const stand = rc.arc ? null : rc.vertical.veto_holder.role;
   return guarding.find((who) => who !== signer) ?? table.find((who) => who === stand && who !== signer && guards(rc, who) !== 'money') ?? guarding[0] ?? null;
@@ -798,6 +803,8 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   }
   // What you brought wins the person it was for, on the first strong move.
   const readied = rc.prep && move.kind === 'elite' && !rs.picks.some((pick) => pick.kind === 'elite') ? readyFor(rc, rc.prep) : null;
+  // Somebody who came in guarded is won back by work done for them, unless this same move cooled them.
+  if (readied && rc.guarded?.includes(readied) && cooled?.role !== readied) cold.delete(readied);
   if (readied && !cold.has(readied)) warm.add(readied);
   // A "hears" line is said once per meeting; a repeat is dropped rather than shown twice (QA round 4, A-404).
   const thought = outcome.heard?.thought;
@@ -1078,6 +1085,11 @@ function openingWords(line: string): string {
   return enough < 0 ? line : parts.slice(0, enough + 1).join(' ');
 }
 
+/** A buyer's line short enough to quote back: whole, or cut to its first sentence when long. */
+export function firstQuote(content: string): string {
+  return wordCount(content) > 24 ? openingWords(content) : content;
+}
+
 const NUMBERISH = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i;
 
 /**
@@ -1106,7 +1118,7 @@ export function carryFrom(
   if (!last) return undefined;
   const proof = last.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
   const turn = proof.find((candidate) => NUMBERISH.test(candidate.content)) ?? proof[0];
-  const content = turn && wordCount(turn.content) > 24 ? openingWords(turn.content) : turn?.content;
+  const content = turn && firstQuote(turn.content);
   return {
     meeting: here - 1,
     ...(turn && content ? { quote: { content, speakerRole: turn.speakerRole } } : {}),
@@ -1291,7 +1303,8 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     const left = input.mode === 'drill' ? (input.carry?.cold ?? []) : [];
     // In this meeting: seated, cast in its arc, or someone who only speaks (a finance lead who joins for one line).
     const voices = left.length > 0 ? speakers(rc, state) : [];
-    const cold = left.filter((role) => rc.roles.includes(role) || voices.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role)).map((role) => seatOf(rc, role)!);
+    const cold = left.filter((role) => rc.roles.includes(role) || voices.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role || castLabel(member) === role)).map((role) => seatOf(rc, role)!);
+    if (cold.length) rc.guarded = cold;
     const mood = hostileInitialMood(state.mood, input.difficulty);
     return {
       ...state,

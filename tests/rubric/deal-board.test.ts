@@ -152,7 +152,8 @@ describe('never asked twice', () => {
     const room = roomSource();
     expect(card.match(/provenOutside\(/g)?.length).toBeGreaterThanOrEqual(2);
     expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
-    expect(room).toContain('signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal))');
+    // The huddle's prep is a new job each meeting, so nothing proven is prepared for again (meeting-prep.test.ts, 2026-12-26).
+    expect(room).toContain('prepOptions(setup.rc, setup.state.sim.targetSignals, dealMeeting(tier, drillIndex), {');
     expect(room).not.toMatch(/next: nextSentence/);
     // The RVP names the last meeting by its deal number (pillar 2's first huddle said "meeting 0").
     expect(room).toContain('memory.breakout, { name: coldName, n: carry?.meeting ?? dealMeeting(tier, drillIndex) - 1 }');

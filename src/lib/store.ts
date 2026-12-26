@@ -105,16 +105,16 @@ export interface Trajectory {
   between?: BetweenMeetings[];
   /** The deal is over and was not won (deal-life.ts). Written once, by the meeting that ended it. */
   ending?: Ending;
-  /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets). */
+  /** Persistent Account Pod selections (the huddle's picks). */
   pod?: TrajectoryPodState;
   /** Last inspected MEDDPICC signal signatures keyed by SignalId, so New / Re-test badges clear once viewed. */
   seenSignals?: Partial<Record<SignalId, string>>;
 }
 
 export interface TrajectoryPodState {
-  /** Selected Pre-Call Play id keyed by `${tier}:${drillIndex}`. */
+  /** The first meeting's opening play, in saves made before 2026-12-26. Every pick is a prep option now. */
   selectedPlays?: Record<string, string>;
-  /** Delegated breakout option id keyed by `${tier}:${drillIndex}` (goes into that meeting on the table). */
+  /** The huddle's pick (meeting-prep.ts), keyed by `${tier}:${drillIndex}`. */
   delegatedAssets?: Record<string, string>;
 }
 
@@ -463,30 +463,7 @@ export function recordPersonalBest(
   };
 }
 
-/** Saves the selected Pre-Call Play for a specific drill on one trajectory. */
-export function setPodPreCallPlay(
-  state: AppState,
-  trajectoryIdToUpdate: string,
-  slotKey: string,
-  playId: string
-): AppState {
-  return {
-    ...state,
-    trajectories: state.trajectories.map((trajectory) =>
-      trajectory.id === trajectoryIdToUpdate
-        ? {
-            ...trajectory,
-            pod: {
-              ...trajectory.pod,
-              selectedPlays: { ...trajectory.pod?.selectedPlays, [slotKey]: playId }
-            }
-          }
-        : trajectory
-    )
-  };
-}
-
-/** Saves a delegated breakout asset for an upcoming drill on one trajectory. */
+/** Saves the huddle's pick for one meeting of one trajectory. */
 export function setPodDelegatedAsset(
   state: AppState,
   trajectoryIdToUpdate: string,

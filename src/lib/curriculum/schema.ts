@@ -579,6 +579,9 @@ const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.
 /** Deal-room rules: the hidden buyer state and the words every room shares. */
 const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
 
+/** One piece of prep: its title and the SE's line on it. */
+const prepWork = z.object({ title: nonEmpty, line: nonEmpty }).strict();
+
 export const roomSchema = z.object({
   id: z.literal('room'),
   mood: z.object({
@@ -630,7 +633,21 @@ export const roomSchema = z.object({
   /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
   coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty, strong: z.string().includes('{total}') }),
   /** What the huddle pick does at the table, and what a slow meeting cost: who it wins, who it leaves asking, the seat's cue, the weeks lost. */
-  prep: z.object({ both: nonEmpty, ready: nonEmpty, open: nonEmpty, cue: nonEmpty, weeks_lost: nonEmpty }).strict(),
+  prep: z
+    .object({
+      back: nonEmpty,
+      /** Somebody the pick leaves guarded. */
+      guarded: nonEmpty,
+      open: nonEmpty,
+      cue: nonEmpty,
+      weeks_lost: nonEmpty,
+      /** Why the work is for this person, from the deal so far (meeting-prep.ts). */
+      anchor: z.object({ guarded: nonEmpty, said: nonEmpty, measured: nonEmpty, link: nonEmpty, first: nonEmpty, unheard: nonEmpty, silent: nonEmpty, recent: nonEmpty, nobody: nonEmpty }).strict(),
+      unnamed: z.object({ name: nonEmpty, amount: nonEmpty, rival: nonEmpty }).strict(),
+      /** One job a meeting, 1 to 12, with a piece of work for each person's job at the table. */
+      jobs: z.array(z.object({ ask: nonEmpty, sheet: z.literal(true).optional(), work: z.object({ risk: prepWork, money: prepWork, tech: prepWork, business: prepWork }).strict() }).strict()).length(12)
+    })
+    .strict(),
   deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, sized: nonEmpty, need: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, over: nonEmpty, over_signs: nonEmpty, over_co_signs: nonEmpty, term_co_signs: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
@@ -651,9 +668,6 @@ export const roomSchema = z.object({
     open: nonEmpty,
     /** Someone who was not at the last meeting's table (Round 11, A-013): the RVP names them, so the debrief's promise is kept. */
     joins: nonEmpty,
-    ask_play: nonEmpty,
-    ask_asset: nonEmpty,
-    bring: nonEmpty,
     walk_in: nonEmpty,
     /** The room, carried from the huddle (2026-12-15): the win conditions' label, the team chip, the opening line. */
     win: nonEmpty,
@@ -785,6 +799,8 @@ export const roomSchema = z.object({
   unsaved: z.string().min(1),
   deal_card: z.object({
     position: nonEmpty,
+    /** Who said the newest proof, when the champion has no news. */
+    said: nonEmpty,
     meeting: nonEmpty,
     prep: nonEmpty,
     retry: nonEmpty,

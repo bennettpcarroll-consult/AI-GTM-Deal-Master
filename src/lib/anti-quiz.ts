@@ -1,6 +1,7 @@
 import { signerPhrase } from './deal-economics';
 import { standingPrice, type PriceAnswer, type PriceMove, type PricedSession } from './meeting-result';
-import type { AccountPod, DelegationOption, PodRole, PreCallPlay } from './account-pod';
+import type { AccountPod, PodRole } from './account-pod';
+import type { PrepOption } from './meeting-prep';
 import type { SignalId, Tier } from './curriculum/schema';
 import type { DealDebt } from './deal-debt';
 import type { Beat, Pick } from './deal-room';
@@ -195,8 +196,7 @@ export function deriveBackchannelThread({
   pushbackOutcome,
   band = discountBand(0),
   pod,
-  selectedPlay,
-  delegatedOption,
+  prep,
   ended
 }: {
   picks: Pick[];
@@ -211,8 +211,8 @@ export function deriveBackchannelThread({
   /** The band this deal's size allows, for what the RVP says about the answer. */
   band?: DiscountBand;
   pod?: AccountPod;
-  selectedPlay?: PreCallPlay | null;
-  delegatedOption?: DelegationOption | null;
+  /** The work picked in the huddle. */
+  prep?: PrepOption | null;
   /** The meeting is over (closed or walked out): the pod stops coaching the next turn (Round 7, T2). */
   ended?: boolean;
 }): BackchannelMessage[] {
@@ -253,20 +253,16 @@ export function deriveBackchannelThread({
       tag: 'Deal Debt',
       isUnread: false
     });
-  } else if (picks.length === 0 && (delegatedOption || selectedPlay)) {
-    // Carry Stage 1 Pre-Call Play or Stage 3 Delegated Asset cleanly into Turn 1 backchannel.
-    const openingRole: PodRole =
-      selectedPlay?.focusTag === 'economic_buyer' && !delegatedOption ? 'rvp' : 'se';
+  } else if (picks.length === 0 && prep) {
+    // The huddle's pick is the first thing on the backchannel.
     messages.push({
-      id: `bc-opening-${delegatedOption?.id ?? selectedPlay?.id ?? 'start'}`,
+      id: `bc-opening-${prep.id}`,
       turnIndex: 0,
-      ...senderFor(openingRole),
+      ...senderFor('se'),
       timestampLabel: 'Opening',
-      body: delegatedOption
-        ? `Your ${delegatedOption.title} is on the table: ${delegatedOption.proof}.`
-        : selectedPlay!.openingBackchannelHint,
+      body: `${prep.title}. ${prep.line}`,
       severity: 'coach',
-      tag: delegatedOption ? 'Delegated asset' : 'Pre-call play',
+      tag: 'Prep',
       isUnread: false
     });
   }

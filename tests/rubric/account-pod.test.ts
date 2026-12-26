@@ -2,11 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PORTRAIT_MANIFEST } from '@/data/cast/cast-registry';
-import {
-  allocateAccountPod,
-  deriveDelegationOptions,
-  derivePreCallPlays
-} from '@/lib/account-pod';
+import { allocateAccountPod } from '@/lib/account-pod';
+import { prepOptions } from '@/lib/meeting-prep';
 import { deriveBackchannelThread } from '@/lib/anti-quiz';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { setUpRoom } from '@/lib/deal-room';
@@ -15,8 +12,7 @@ import { assignRoomArchetypes, type CastSeat } from '@/lib/role-archetypes';
 import {
   addOrActivateTrajectory,
   emptyAppState,
-  setPodDelegatedAsset,
-  setPodPreCallPlay
+  setPodDelegatedAsset
 } from '@/lib/store';
 import { roomSource } from '../helpers/room';
 
@@ -82,32 +78,12 @@ describe('Account Pod (`SellerTeam`) system', () => {
     }
   });
 
-  it('derives Pre-Call Plays and Strategy Breakout Delegation Options that say what each asset proves', () => {
-    const pod = allocateAccountPod({
-      accountSeed: 'foundation_models__banking_fsi',
-      buyerSeats: [{ key: 'CFO', name: 'CFO', role: 'CFO' }],
-      tier: 2
-    });
-    const plays = derivePreCallPlays({
-      signals: ['economic_buyer', 'paper_process'],
-      yearOne: 'A$1M',
-      tier: 2,
-      seName: pod.members.se.shortName,
-      rvpName: pod.members.rvp.shortName
-    });
-    expect(plays).toHaveLength(2);
-    expect(plays[0].id).not.toBe(plays[1].id);
-    expect(plays[0].preCallNote.length).toBeGreaterThan(20);
-
-    const delegations = deriveDelegationOptions({
-      nextSignals: ['paper_process', 'metrics'],
-      yearOne: 'A$1M',
-      tier: 2,
-      nextDrillNumber: 3
-    });
-    expect(delegations).toHaveLength(2);
-
-    for (const option of delegations) expect(option.proof.length).toBeGreaterThan(5);
+  it('derives two pieces of prep that say what each one brings', () => {
+    const { rc, state } = setUpRoom(loadCurriculum(), { clusterId: 'foundation_models', verticalId: 'banking_fsi', tier: 2, mode: 'drill', drillIndex: 2 });
+    const options = prepOptions(rc, state.sim.targetSignals, 6, { sessions: [], yearOne: 'A$1M', rival: null, nameFor: (role) => role });
+    expect(options).toHaveLength(2);
+    expect(options[0].id).not.toBe(options[1].id);
+    for (const option of options) expect(option.line.length).toBeGreaterThan(20);
   });
 
   it('routes multi-person #call-backchannel coaching across named SE, RVP, and Deal Desk pod members', () => {
@@ -172,19 +148,18 @@ describe('Account Pod (`SellerTeam`) system', () => {
     expect(legalThread.at(-1)?.senderName).toBe(pod.members.deal_desk.shortName);
   });
 
-  it('persists Pre-Call Plays, and Delegated Breakout Assets with strict trajectory isolation', () => {
+  it('persists the huddle picks with strict trajectory isolation', () => {
     let state = addOrActivateTrajectory(emptyAppState(), 'compute_infra', 'banking_fsi', []);
     const firstId = state.activeTrajectoryId!;
     state = addOrActivateTrajectory(state, 'foundation_models', 'healthcare', []);
     const secondId = state.activeTrajectoryId!;
 
-    state = setPodPreCallPlay(state, firstId, '1:0', 'play-commercial-t1');
-    state = setPodDelegatedAsset(state, firstId, '1:1', 'del-vpc-t1-d2');
+    state = setPodDelegatedAsset(state, firstId, '1:0', 'prep-1-money');
+    state = setPodDelegatedAsset(state, firstId, '1:1', 'prep-2-risk');
 
     const first = state.trajectories.find((t) => t.id === firstId)!;
     const second = state.trajectories.find((t) => t.id === secondId)!;
-    expect(first.pod?.selectedPlays?.['1:0']).toBe('play-commercial-t1');
-    expect(first.pod?.delegatedAssets?.['1:1']).toBe('del-vpc-t1-d2');
+    expect(first.pod?.delegatedAssets).toEqual({ '1:0': 'prep-1-money', '1:1': 'prep-2-risk' });
     expect(second.pod).toBeUndefined();
   });
 
@@ -202,11 +177,10 @@ describe('Account Pod (`SellerTeam`) system', () => {
     for (const file of ['strategy-breakout', 'pod-alignment-card', 'deal-pod-card', 'pre-call-play-selector']) {
       expect(existsSync(join(ROOT, `src/components/reveal/${file}.tsx`))).toBe(false);
     }
-    // The pick is still the pod's: the opening play in meeting 1, the SE's asset after, and the asset still feeds the proof chip.
-    expect(room).toContain('preCallPlays.map(');
-    expect(room).toContain('delegationOptions.map(');
+    // The pick is still the pod's (meeting-prep.ts, 2026-12-26): it is saved, and it opens the backchannel in the room.
+    expect(room).toContain('prepOptions.map(');
     expect(room).toContain('setPodDelegatedAsset(');
-    expect(room).toContain('delegatedOption: activeDelegatedOption');
+    expect(room).toContain('prep: pickedPrep');
     // The room's light, the faces, ink selection, one action.
     expect(huddle).toContain('lit-set');
     expect(huddle).toContain('<RolePortrait');

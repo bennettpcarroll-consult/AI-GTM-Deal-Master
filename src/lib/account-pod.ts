@@ -1,6 +1,5 @@
-import type { ListenerDomain } from './listeners';
 import { PORTRAIT_MANIFEST, type CastMember } from '@/data/cast/cast-registry';
-import type { SignalId, Tier } from './curriculum/schema';
+import type { Tier } from './curriculum/schema';
 import { assignRoomArchetypes, type ArchetypeAssignment, type CastSeat } from './role-archetypes';
 import { MINERAL_WASH } from './tokens';
 
@@ -15,7 +14,6 @@ import { MINERAL_WASH } from './tokens';
 
 export type PodRole = 'se' | 'rvp' | 'deal_desk';
 export type PodPresence = 'on_call' | 'listening' | 'on_standby';
-export type PreCallFocusTag = 'economic_buyer' | 'model_risk' | 'consumption' | 'security';
 
 export interface PodMember {
   id: string;
@@ -37,26 +35,6 @@ export interface AccountPod {
   members: Record<PodRole, PodMember>;
   ordered: [PodMember, PodMember, PodMember];
   activeCount: number;
-}
-
-export interface PreCallPlay {
-  /** The job at the buyer's table this answers: the people who guard it have less to ask (deal-room.ts, `withPrep`). */
-  covers: ListenerDomain;
-  id: string;
-  label: string;
-  focusTag: PreCallFocusTag;
-  openingBackchannelHint: string;
-  preCallNote: string;
-}
-
-export interface DelegationOption {
-  /** The job at the buyer's table this answers: the people who guard it have less to ask (deal-room.ts, `withPrep`). */
-  covers: ListenerDomain;
-  id: string;
-  title: string;
-  /** What the asset proves, in a few words: shown when the carried pick is opened in the room. */
-  proof: string;
-  assignedTo: PodRole;
 }
 
 function hashSeed(input: string): number {
@@ -245,116 +223,4 @@ export function allocateAccountPod({
     ordered,
     activeCount
   };
-}
-
-/**
- * Derives 2 mutually exclusive Pre-Call Plays from the current drill's target signals and deal value.
- * Selecting a play customizes the SE's Pre-Call Alignment Note, opening `#call-backchannel` cue,
- * and Proof Chip focus inside the call.
- */
-export function derivePreCallPlays({
-  signals,
-  yearOne,
-  tier,
-  seName,
-  rvpName
-}: {
-  signals: SignalId[];
-  /** The Year 1 commit once the buyer has proven the volume ("A$336k"), else null (Round 14, T4): the plan names the gap. */
-  yearOne: string | null;
-  tier: Tier;
-  seName: string;
-  rvpName: string;
-}): [PreCallPlay, PreCallPlay] {
-  const hasEconomic = signals.includes('economic_buyer') || signals.includes('metrics');
-  const hasPaperOrComp = signals.includes('paper_process') || signals.includes('competition');
-
-  const commercialPlay: PreCallPlay = hasEconomic
-    ? {
-        id: `play-commercial-t${tier}`,
-        covers: 'money',
-        label: yearOne ? `Who signs above ${yearOne} Year 1` : 'Find the volume and who signs',
-        focusTag: 'economic_buyer',
-        openingBackchannelHint: yearOne
-          ? `Opening play locked: find the signing limit before ${yearOne} Year 1 goes to Finance, and hold price until then.`
-          : 'Opening play locked: pin the volume first, then who signs above the cap.',
-        preCallNote: `I've prepped the cost sheet. Push early on who signs above the cap. ${rvpName} is on the backchannel with you.`
-      }
-    : {
-        id: `play-consumption-t${tier}`,
-        covers: 'money',
-        label: yearOne ? `Anchor the ramp behind ${yearOne} Year 1` : 'Find the volume and the Year 1 share',
-        focusTag: 'consumption',
-        openingBackchannelHint: yearOne
-          ? `Opening play locked: tie the ${yearOne} Year 1 commit to measured throughput so Finance approves it.`
-          : 'Opening play locked: get the volume and how much of it they commit in year one.',
-        preCallNote: `Let's pin a hard workload baseline in the first two turns. Once they name the volume, ${rvpName} and I have the pricing frame ready.`
-      };
-
-  const technicalPlay: PreCallPlay = hasPaperOrComp
-    ? {
-        id: `play-security-t${tier}`,
-        covers: 'risk',
-        label: 'Lead with zero-retention & audit architecture',
-        focusTag: 'security',
-        openingBackchannelHint: `Opening play locked: neutralize InfoSec and incumbent FUD early with zero-data-retention and sovereign deployment proof.`,
-        preCallNote: `I've staged the zero-retention and VPC deployment brief. Put compliance on the table early so Legal doesn't ambush us at close.`
-      }
-    : {
-        id: `play-model-risk-t${tier}`,
-        covers: 'risk',
-        label: 'Lead with production accuracy and audit proof',
-        focusTag: 'model_risk',
-        openingBackchannelHint: `Opening play locked: ground evaluation criteria in audited production accuracy and frozen version governance, not demo polish.`,
-        preCallNote: `I've staged the production accuracy brief. Anchor them on audit gates before they compare list prices.`
-      };
-
-  return [commercialPlay, technicalPlay];
-}
-
-/**
- * Generates 2 side-by-side Delegation Options for the Internal Strategy Breakout Room
- * between Drill 1->2 and Drill 2->3. The chosen option persists per trajectory+drill and
- * goes into the next meeting on the table.
- */
-export function deriveDelegationOptions({
-  nextSignals,
-  yearOne,
-  tier,
-  nextDrillNumber
-}: {
-  nextSignals: SignalId[];
-  /** As in derivePreCallPlays: the proven Year 1 commit, or null while the volume is not sized. */
-  yearOne: string | null;
-  tier: Tier;
-  nextDrillNumber: number;
-}): [DelegationOption, DelegationOption] {
-  const sheet = yearOne ? `Cost sheet for ${yearOne} in Year 1` : 'Cost sheet for the volume and Year 1 share';
-  const hasSecurity = nextSignals.includes('paper_process') || nextSignals.includes('decision_criteria');
-
-  const first: DelegationOption = hasSecurity
-    ? {
-        id: `del-vpc-t${tier}-d${nextDrillNumber}`,
-        covers: 'risk',
-        title: 'Security and deployment brief',
-        assignedTo: 'se',
-        proof: 'Audited VPC & zero-retention proof'
-      }
-    : {
-        id: `del-eval-t${tier}-d${nextDrillNumber}`,
-        covers: 'tech',
-        title: 'Production eval and latency dossier',
-        assignedTo: 'se',
-        proof: 'Production accuracy & SLA proof'
-      };
-
-  const second: DelegationOption = {
-    id: `del-roi-t${tier}-d${nextDrillNumber}`,
-    covers: 'money',
-    title: sheet,
-    assignedTo: 'se',
-    proof: sheet
-  };
-
-  return [first, second];
 }
