@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { ChevronRight, MessageSquareWarning, Repeat, X, Zap } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
-import { carryFrom, committeeSeats, setUpRoom, whoIsNext, type ArcScene } from '@/lib/deal-room';
+import { carryFrom, committeeSeats, prepReach, setUpRoom, whoIsNext, type ArcScene } from '@/lib/deal-room';
 import { BriefSheet } from '../brief/brief-sheet';
 import { TableStrip } from '../reveal/table-strip';
 import type { SeatTagInfo } from '../reveal/seat-tag';
@@ -176,6 +176,12 @@ export function HuddleView({
   const selectedId = delegating ? selectedDelegationId : selectedPlay.id;
   const delegated = delegationOptions.find((option) => option.id === selectedDelegationId) ?? delegationOptions[0];
   const reply = isBoss ? null : delegating ? fill(huddleCopy.bring, { asset: delegated.title.charAt(0).toLowerCase() + delegated.title.slice(1) }) : selectedPlay.preCallNote;
+  // Who the pick wins and who it leaves asking, by name (2026-12-26): the choice has a cost you can see before you walk in.
+  const reach = isBoss || !huddlePicked ? null : prepReach(setup.rc, (delegating ? delegated : selectedPlay).covers);
+  const reachWords = curriculum.room.prep;
+  const reachLine = reach && (reach.ready || reach.open)
+    ? fill(reach.ready && reach.open ? reachWords.both : reach.ready ? reachWords.ready : reachWords.open, { ready: reach.ready ? memoryName(reach.ready) : '', open: reach.open ? memoryName(reach.open) : '' })
+    : null;
   // Catch the row (Round 14, T8): once the deal is sized, the SE's cost sheet shows its three rows and one is wrong.
   const ebBy = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
   const sheet =
@@ -229,7 +235,7 @@ export function HuddleView({
             options={options}
             selectedId={isBoss || !huddlePicked ? null : selectedId}
             onSelect={onSelect}
-            reply={huddlePicked ? reply : null}
+            reply={huddlePicked ? [reply, reachLine].filter(Boolean).join(' ') || null : null}
             sheet={sheet ? { ...sheet, title: curriculum.room.cost_sheet.title, ask: curriculum.room.cost_sheet.ask, right: curriculum.room.cost_sheet.right, notThat: curriculum.room.cost_sheet.not_that } : null}
             ready={huddlePicked}
             footer={

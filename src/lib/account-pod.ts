@@ -1,3 +1,4 @@
+import type { ListenerDomain } from './listeners';
 import { PORTRAIT_MANIFEST, type CastMember } from '@/data/cast/cast-registry';
 import type { SignalId, Tier } from './curriculum/schema';
 import { assignRoomArchetypes, type ArchetypeAssignment, type CastSeat } from './role-archetypes';
@@ -39,6 +40,8 @@ export interface AccountPod {
 }
 
 export interface PreCallPlay {
+  /** The job at the buyer's table this answers: the people who guard it have less to ask (deal-room.ts, `withPrep`). */
+  covers: ListenerDomain;
   id: string;
   label: string;
   focusTag: PreCallFocusTag;
@@ -47,6 +50,8 @@ export interface PreCallPlay {
 }
 
 export interface DelegationOption {
+  /** The job at the buyer's table this answers: the people who guard it have less to ask (deal-room.ts, `withPrep`). */
+  covers: ListenerDomain;
   id: string;
   title: string;
   /** What the asset proves, in a few words: shown when the carried pick is opened in the room. */
@@ -267,6 +272,7 @@ export function derivePreCallPlays({
   const commercialPlay: PreCallPlay = hasEconomic
     ? {
         id: `play-commercial-t${tier}`,
+        covers: 'money',
         label: yearOne ? `Who signs above ${yearOne} Year 1` : 'Find the volume and who signs',
         focusTag: 'economic_buyer',
         openingBackchannelHint: yearOne
@@ -276,6 +282,7 @@ export function derivePreCallPlays({
       }
     : {
         id: `play-consumption-t${tier}`,
+        covers: 'money',
         label: yearOne ? `Anchor the ramp behind ${yearOne} Year 1` : 'Find the volume and the Year 1 share',
         focusTag: 'consumption',
         openingBackchannelHint: yearOne
@@ -287,6 +294,7 @@ export function derivePreCallPlays({
   const technicalPlay: PreCallPlay = hasPaperOrComp
     ? {
         id: `play-security-t${tier}`,
+        covers: 'risk',
         label: 'Lead with zero-retention & audit architecture',
         focusTag: 'security',
         openingBackchannelHint: `Opening play locked: neutralize InfoSec and incumbent FUD early with zero-data-retention and sovereign deployment proof.`,
@@ -294,6 +302,7 @@ export function derivePreCallPlays({
       }
     : {
         id: `play-model-risk-t${tier}`,
+        covers: 'risk',
         label: 'Lead with production accuracy and audit proof',
         focusTag: 'model_risk',
         openingBackchannelHint: `Opening play locked: ground evaluation criteria in audited production accuracy and frozen version governance, not demo polish.`,
@@ -326,12 +335,14 @@ export function deriveDelegationOptions({
   const first: DelegationOption = hasSecurity
     ? {
         id: `del-vpc-t${tier}-d${nextDrillNumber}`,
+        covers: 'risk',
         title: 'Security and deployment brief',
         assignedTo: 'se',
         proof: 'Audited VPC & zero-retention proof'
       }
     : {
         id: `del-eval-t${tier}-d${nextDrillNumber}`,
+        covers: 'tech',
         title: 'Production eval and latency dossier',
         assignedTo: 'se',
         proof: 'Production accuracy & SLA proof'
@@ -339,6 +350,7 @@ export function deriveDelegationOptions({
 
   const second: DelegationOption = {
     id: `del-roi-t${tier}-d${nextDrillNumber}`,
+    covers: 'money',
     title: sheet,
     assignedTo: 'se',
     proof: sheet

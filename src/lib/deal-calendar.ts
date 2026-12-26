@@ -88,6 +88,12 @@ export function dealCalendar(curriculum: Curriculum, trajectory: Trajectory): De
   };
 }
 
+/** The weeks one meeting cost the deal past the one it takes: the calendar with it beside the calendar without it. */
+export function weeksLost(curriculum: Curriculum, trajectory: Trajectory, sessionId: string): number {
+  const before = { ...trajectory, sessions: trajectory.sessions.filter((session) => session.id !== sessionId) };
+  return Math.max(0, dealCalendar(curriculum, trajectory).week - dealCalendar(curriculum, before).week - WEEKS.won);
+}
+
 /** The weeks past the quarter, in words. */
 export function calendarFacts(calendar: Pick<DealCalendar, 'late'>): { late: string } {
   return { late: calendar.late === 1 ? '1\u00a0week' : `${calendar.late}\u00a0weeks` };

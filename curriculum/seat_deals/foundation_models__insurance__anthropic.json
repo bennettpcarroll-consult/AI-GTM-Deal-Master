@@ -29,7 +29,7 @@
       "line": "Your rate on long submissions is higher than the others. Why pay a premium for every page we send?",
       "moves": {
         "elite": "Fair. Is the issue the price per page, or not knowing yet which pages actually need the stronger model?",
-        "weak": "Higher accuracy pays for itself, because one missed location costs more than a year of tokens.",
+        "weak": "Higher accuracy pays for itself, because one missed detail costs more than a year of tokens.",
         "trap": "We can match the cheapest rate if you commit to a larger volume this year. Shall we look at that?"
       },
       "replies": {
@@ -48,7 +48,7 @@
       "line": "Our underwriters already use ChatGPT. Why should they learn another tool for summaries?",
       "moves": {
         "elite": "Understood. Do the summaries need to sit in a chat tool, or inside the underwriting system they already work in?",
-        "weak": "Claude is easy to pick up. Most teams find it familiar within a day or two of using it.",
+        "weak": "Claude is easy to pick up. Most teams feel at home within a day or two of using it.",
         "trap": "Claude is the better model. Once underwriters see that, the switch will not be a problem."
       },
       "replies": {

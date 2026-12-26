@@ -629,6 +629,8 @@ export const roomSchema = z.object({
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
   /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
   coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty, strong: z.string().includes('{total}') }),
+  /** What the huddle pick does at the table, and what a slow meeting cost: who it wins, who it leaves asking, the seat's cue, the weeks lost. */
+  prep: z.object({ both: nonEmpty, ready: nonEmpty, open: nonEmpty, cue: nonEmpty, weeks_lost: nonEmpty }).strict(),
   deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, sized: nonEmpty, need: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, over: nonEmpty, over_signs: nonEmpty, over_co_signs: nonEmpty, term_co_signs: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
@@ -1142,7 +1144,9 @@ export const arcSchema = z.object({
       })
     )
     .length(4),
-  interrupts: interruptsSchema.optional()
+  interrupts: interruptsSchema.optional(),
+  /** What the people who sit silent ask, once each, when a soft answer touches their job. `by` is "Name, Role" from the cast. */
+  silent_objections: z.array(z.object({ line: nonEmpty, by: nonEmpty, asks: z.enum(['risk', 'money', 'tech', 'business']), ...objectionAnswerShape }).strict()).optional()
 });
 export type Arc = z.infer<typeof arcSchema>;
 export type ArcPillar = Arc['pillars'][number];

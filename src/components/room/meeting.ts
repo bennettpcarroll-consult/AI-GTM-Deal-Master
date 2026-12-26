@@ -83,12 +83,13 @@ export function meetingReducer(state: MeetingState, action: MeetingAction): Meet
 /**
  * The missed beats of a session, once each, with the failure mode of the last wrong pick. An authored beat is found again
  * by its id; a generated one carries its line and options, under an id unique to this meeting (QA round 5, LU-19: misses
- * on generated paths never came back).
+ * on generated paths never came back). So does a silent person's question in an authored room: no beat of the arc holds it.
  */
-export function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
+export function sessionMisses(picks: Pick[], meeting: string, authored: boolean): SessionMiss[] {
   const misses = new Map<string, SessionMiss>();
   for (const pick of picks) {
     if (pick.kind === 'elite' || !pick.skillId) continue;
+    const scope = authored && pick.beatKind !== 'objection' ? null : meeting;
     const answer = pick.options?.indexOf(pick.elite) ?? -1;
     const replay = scope && pick.options && answer >= 0 ? { line: pick.prompt, ...(pick.speaker ? { speaker: pick.speaker } : {}), options: pick.options, answer } : undefined;
     if (scope && !replay) continue;

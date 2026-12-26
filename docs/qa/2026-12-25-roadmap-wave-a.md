@@ -21,10 +21,10 @@ One assertion in `deal-truth.test.ts` looked for the word "Confirmed" in the deb
 
 | Claim | Checked |
 | --- | --- |
-| The huddle pick never changes the meeting | True. `setUpRoom` has no input for it: it shows as a chip and in the opening line only |
-| Most meetings seat a silent buyer | True: 908 of 1,044 after this wave |
+| The huddle pick never changes the meeting | True. `setUpRoom` has no input for it: it shows as a chip and in the opening line only. **Built 2026-12-26** (`choices-count.test.ts`) |
+| Most meetings seat a silent buyer | True: 908 of 1,044 after this wave. **Built 2026-12-26:** one of them can object |
 | A retry shows the same choices reordered | True. The opener changes, the options do not. New options for every beat would be a large writing job |
 | The after-scene runs in one meeting | True, but it is not only wiring: its lines are written for that one account and its four people |
-| The debrief never says what a miss cost in weeks | True. The calendar already counts it (`WEEKS`) |
+| The debrief never says what a miss cost in weeks | True. The calendar already counts it (`WEEKS`). **Built 2026-12-26** |
 | Skills and debrief are not linked | Mostly built already: the debrief names the module for the meeting (`moduleOutcome`) |
 | Turn `/deal` into a manager coaching page | Conflicts with Benney's 2026-12-22 decision that Dealmaster is for practising alone |

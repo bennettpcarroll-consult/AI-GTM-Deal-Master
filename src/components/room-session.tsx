@@ -7,7 +7,7 @@ import { ArrowRight, Check, Lightbulb, LightbulbOff, Volume2, VolumeX, X } from 
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
-import { carryFrom, championOf, chooseMove, commitmentOf, committeeSeats, seated, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
+import { carryFrom, championOf, chooseMove, commitmentOf, committeeSeats, seated, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, prepReach, withPrep, type Beat } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
@@ -125,8 +125,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const economics = useMemo(() => dealEconomics(curriculum, trajectory), [curriculum, trajectory]);
   const sizedBefore = useMemo(() => dealBoard(curriculum, trajectory).some((row) => row.signal === 'metrics' && row.state === 'proven'), [curriculum, trajectory]);
   const yearOne = sizedBefore ? formatMoneyK(economics.yearOneK) : null;
-  const { payload, rc } = setup;
-  const scene = rc.arc;
+  const { payload } = setup;
+  const scene = setup.rc.arc;
   // One cited proof point before a drill, tied to the skills it practices. Never inside the room itself.
   const fieldSignal = useMemo(() => {
     if (isBoss) return undefined;
@@ -208,6 +208,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     !isBoss && drillIndex > 0 && breakoutConfirmed
       ? (delegationOptions.find((d) => d.id === selectedDelegationId) ?? delegationOptions[0])
       : null;
+
+  // The pick changes the meeting (2026-12-26): it wins the person it was for and leaves the others their question.
+  const prep = isBoss ? null : drillIndex > 0 ? (activeDelegatedOption?.covers ?? null) : huddlePicked ? selectedPlay.covers : null;
+  const rc = useMemo(() => withPrep(setup.rc, prep), [setup.rc, prep]);
 
   // One stop before every meeting (Round 8, T2): the huddle replaces the Strategy Room and the briefing.
   // The one price squeeze this meeting can bring (wave 6): one a pillar, from the signer or the seat that guards the money.
@@ -550,7 +554,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       hintsUsed: 0,
       missedSkills: missedSkillIds(room.picks),
       playedSkills: playedSkillIds(room.picks),
-      ...(scene ? { misses: sessionMisses(room.picks, null), variant: scene.variant } : { misses: sessionMisses(room.picks, `${tier}:${mode}:${drill?.id ?? 'boss'}`) }),
+      misses: sessionMisses(room.picks, `${tier}:${mode}:${drill?.id ?? 'boss'}`, Boolean(scene)),
+      ...(scene ? { variant: scene.variant } : {}),
       ...(room.cold?.length ? { cold: room.cold } : {}),
       ...(room.walkedOut ? { walkedOut: true as const } : {}),
       ...(commitment !== undefined ? { commitment } : {}),
@@ -1083,12 +1088,17 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           : null;
   // The rest of the table listens (R2, T9 / AG-UX-21): up to two silent seats whose job the move touched react once settled.
   const lastPick = view.picks.at(-1);
-  const listening =
+  const heardOut =
     reaction && reactionSettled && lastPick && !view.walkedOut
       ? listenerCues(curriculum.room.listener_cues, atTable, replier, lastPick).filter(
           (cue) => !seatMatchesSpeaker(table.find((seat) => seat.key === cue.key)!, reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
         )
       : [];
+  // The person your pick was for keeps reading it until your next move: a strong reaction clears in half a second.
+  const firstStrong = lastPick?.kind === 'elite' && view.picks.filter((pick) => pick.kind === 'elite').length === 1;
+  const reader = firstStrong && rc.prep && !done && (!reaction || reactionSettled) ? prepReach(rc, rc.prep).ready : null;
+  const readied = reader && view.warm?.includes(reader) ? reader : undefined;
+  const listening = readied ? [{ key: readied, cue: curriculum.room.prep.cue, tone: 'up' as const }, ...heardOut.filter((cue) => cue.key !== readied)].slice(0, 2) : heardOut;
   const unreadCount = visibleMessages.filter((message) => !seenMessageIds.has(message.id)).length;
   visibleIdsRef.current = visibleMessages.map((message) => message.id);
   const tableSpeaker = tableTurn?.speaker === 'buyer' ? splitSpeaker(tableTurn.speakerRole) : null;

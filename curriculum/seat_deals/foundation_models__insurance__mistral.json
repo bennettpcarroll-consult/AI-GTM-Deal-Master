@@ -29,7 +29,7 @@
       "line": "Self-hosting means my team runs the model. Who patches it, upgrades it and answers at two in the morning?",
       "moves": {
         "elite": "Understood. Is it the upgrades that worry you, or being on call for an outage during renewals?",
-        "weak": "Self-hosting is straightforward with our deployment tools, and most teams manage it with a small crew.",
+        "weak": "Self-hosting is straightforward with our setup tools, and most teams manage it with a small crew.",
         "trap": "We can host it all for you in our own cloud. Would that remove the concern?"
       },
       "replies": {
@@ -47,8 +47,8 @@
     {
       "line": "Our reinsurer has never heard of you. How many insurers run you in production?",
       "moves": {
-        "elite": "A fair test. Would a reference at a European insurer or bank, on a similar document workload, answer it?",
-        "weak": "We work with many large European enterprises, and our customer list grows every quarter.",
+        "elite": "A fair test. Would a reference at an insurer or bank your size, on a similar document workload, answer it?",
+        "weak": "We work with many large enterprises overseas, and our customer list grows every quarter.",
         "trap": "Our models are open, so your reinsurer can inspect them. Does that settle it?"
       },
       "replies": {

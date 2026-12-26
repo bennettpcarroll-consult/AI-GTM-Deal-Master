@@ -69,11 +69,11 @@
       "variants": {
         "weak": [
           "How would your team describe a win this year, in your own words?",
-          "In your own words, what does a good year look like for your team on this?"
+          "In your own words, what does a good year look like for your team on this?", "If this goes well, how would your team talk about it a year from now?"
         ],
         "off_move": [
           "How about 40 percent as the target? That is what customers like you usually see.",
-          "Can we use 40 percent as the target? Customers like you usually see about that."
+          "Can we use 40 percent as the target? Customers like you usually see about that.", "Most customers your size get to 40 percent. Is that a fair number to aim for?"
         ],
         "settle": [
           "Sounds like efficiency is the priority. Can we firm up the numbers later?",
@@ -225,7 +225,7 @@
       "variants": {
         "weak": [
           "What features matter most to your team when you look at vendors?",
-          "How does your team rank the features you look at in a vendor?"
+          "How does your team rank the features you look at in a vendor?", "Is there a list of features your team wants from a vendor?"
         ],
         "off_move": [
           "How about a side-by-side? Most buyers find us ahead on accuracy in their trials.",
@@ -442,7 +442,7 @@
         ],
         "off_move": [
           "Can I show you how our platform takes that headache away?",
-          "Would a quick look at how our platform takes that headache away help?"
+          "Would a quick look at how our platform takes that headache away help?", "We built our platform for that headache. Is now a good time to see it?"
         ],
         "settle": [
           "Makes sense. Can I walk you through how we solved this for others?",
