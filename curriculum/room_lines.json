@@ -564,18 +564,245 @@
     "band": "Desk band: {own}% alone, {band}% with a 3-year term"
   },
   "repair": {
+    "verdict": "Second chance earned",
+    "goal": "Win back the room before you go on",
     "walked_out": [
-      "I ended our last one early.",
-      "I left last time with nothing I could use.",
-      "We walked away from this once.",
-      "I told my team we were done here."
+      {
+        "line": "I ended our last one early. Tell me why I should stay for this one.",
+        "moves": {
+          "elite": "I {did}, and you were right to go. What do you need from me before anything else today?",
+          "weak": "I'm sorry about last time. I know I {did}. Shall we pick up from where we stopped?",
+          "trap": "Last time got away from both of us. I have a much better version to show you today."
+        },
+        "replies": {
+          "elite": "A straight answer. Keep that up and I will stay to the end.",
+          "weak": "Where we stopped is why I left. Go on, then.",
+          "trap": "Both of us? I remember it differently."
+        },
+        "heard": {
+          "elite": "They know exactly what they did.",
+          "weak": "Sorry, and then the same again.",
+          "trap": "They think it was my fault too."
+        },
+        "why": "Own the miss in one line, then ask what would earn the time.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "defensive"
+        }
+      },
+      {
+        "line": "I left last time with nothing I could use. What is different today?",
+        "moves": {
+          "elite": "What I do first. I {did}, so today I start from what you need. Where should that be?",
+          "weak": "I {did}, I know. We have worked hard on the material since then, and I think you will like it.",
+          "trap": "The offer is. I can take something off the price to make up for the lost time."
+        },
+        "replies": {
+          "elite": "From my side of the table, for once. Good.",
+          "weak": "I did not leave because of the material.",
+          "trap": "A discount for wasting my time. Interesting."
+        },
+        "heard": {
+          "elite": "Something has changed, and it is them.",
+          "weak": "New slides, same habit.",
+          "trap": "They pay for mistakes with margin."
+        },
+        "why": "Change what you do, not what you bring.",
+        "failures": {
+          "weak": "feature_dump",
+          "trap": "discount_before_value"
+        }
+      },
+      {
+        "line": "We walked away from this once. I am only back because my team asked me to be.",
+        "moves": {
+          "elite": "Then I owe them too. I {did}. What would make you stop this for good, so I deal with that first?",
+          "weak": "I appreciate that. I {did}, and I would love the chance to walk you through all of it again.",
+          "trap": "Your team can see the value, then. Could they take it from here and save you the time?"
+        },
+        "replies": {
+          "elite": "Nobody has asked me that. Answer it before the end and we are fine.",
+          "weak": "All of it? No. The part that matters.",
+          "trap": "So I am in the way. Noted."
+        },
+        "heard": {
+          "elite": "They asked for my no before my yes.",
+          "weak": "They want the whole hour back.",
+          "trap": "They would rather I was not here."
+        },
+        "why": "Find out what a no rests on, and deal with that first.",
+        "failures": {
+          "weak": "feature_dump",
+          "trap": "go_around"
+        }
+      },
+      {
+        "line": "I told my team we were done here. You have one go at changing my mind.",
+        "moves": {
+          "elite": "I {did}, and I won't argue it. Which part did the damage for you?",
+          "weak": "Thank you for seeing me. I {did}, so tell me how you would like to run today and I will follow.",
+          "trap": "I'm glad you came, because our quarter closes soon and I would hate you to miss this price."
+        },
+        "replies": {
+          "elite": "That you ask at all tells me you might listen this time.",
+          "weak": "You asked for the meeting. You run it.",
+          "trap": "Your quarter is not my problem."
+        },
+        "heard": {
+          "elite": "They want to know, not to win.",
+          "weak": "They have no plan for this either.",
+          "trap": "The rush is theirs."
+        },
+        "why": "Ask what did the damage, and don't defend it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "fake_urgency"
+        }
+      }
     ],
     "no_step": [
-      "We left too much open last time.",
-      "So we are doing this one again.",
-      "Our last one settled less than I hoped.",
-      "I still had questions after last time."
-    ]
+      {
+        "line": "We left too much open last time. What did you take from it?",
+        "moves": {
+          "elite": "That I {did}, so you left without what you needed. What was the biggest gap for you?",
+          "weak": "That I {did}, and that there is a lot of interest here. We can build on that today.",
+          "trap": "That we are nearly there. If today goes well, could we talk about a start date?"
+        },
+        "replies": {
+          "elite": "The one you just named. Close it and we move.",
+          "weak": "Interest is not what I said.",
+          "trap": "Nearly there? We settled nothing."
+        },
+        "heard": {
+          "elite": "They noticed what I noticed.",
+          "weak": "They heard what they wanted to.",
+          "trap": "They skipped the part that failed."
+        },
+        "why": "Name the gap you left before you ask for anything new.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "premature_close"
+        }
+      },
+      {
+        "line": "So we are doing this one again. Convince me it is worth the hour.",
+        "moves": {
+          "elite": "Only if we settle what I missed. I {did}. Can we close that first, and stop if we can't?",
+          "weak": "I {did}, so I have blocked out extra time and brought everything I think you might need.",
+          "trap": "It will be. Other companies like yours have moved on this already, and they are pulling ahead."
+        },
+        "replies": {
+          "elite": "An hour with a way out. I can live with that.",
+          "weak": "More is not the answer to that.",
+          "trap": "Then go and sell to them."
+        },
+        "heard": {
+          "elite": "They put a stop on their own meeting.",
+          "weak": "Everything, again.",
+          "trap": "They are trying to scare me."
+        },
+        "why": "Offer to settle one thing, and let them leave if you can't.",
+        "failures": {
+          "weak": "feature_dump",
+          "trap": "fear_without_numbers"
+        }
+      },
+      {
+        "line": "Our last one settled less than I hoped. I had to explain that to the others.",
+        "moves": {
+          "elite": "That is my doing. I {did}. What do the others need to hear from you this time?",
+          "weak": "I'm sorry you had to do that. I {did}, and it won't happen again, I promise you.",
+          "trap": "I could go to the others directly, if that would take some of the pressure off you."
+        },
+        "replies": {
+          "elite": "One clear answer I can repeat. Get me that.",
+          "weak": "Don't promise me. Show me.",
+          "trap": "No. That would make it worse."
+        },
+        "heard": {
+          "elite": "They asked what I have to carry back.",
+          "weak": "A promise. I have heard those.",
+          "trap": "They would go over my head."
+        },
+        "why": "Ask what they have to carry back, and give them that.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "go_around"
+        }
+      },
+      {
+        "line": "I still had questions after last time. Do you know which ones?",
+        "moves": {
+          "elite": "I think so. I {did}, so yours never got an answer. Which one matters most to you?",
+          "weak": "I {did}, so probably quite a few. Send them over and we will answer them all in writing.",
+          "trap": "Most people ask about price at this point, and I think you will be happy with ours."
+        },
+        "replies": {
+          "elite": "You are about to get it. Take your time with it.",
+          "weak": "I am sitting in front of you. Ask me.",
+          "trap": "I had not asked about price."
+        },
+        "heard": {
+          "elite": "They worked out what they skipped.",
+          "weak": "They want an email, not an answer.",
+          "trap": "They are bargaining with themselves."
+        },
+        "why": "Ask which question matters most, and stay for the answer.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "negotiate_against_self"
+        }
+      }
+    ],
+    "did_unknown": "talked past what you needed",
+    "open": {
+      "identify_pain": "never got to what was really wrong",
+      "metrics": "left without a number from you",
+      "economic_buyer": "left without asking who signs",
+      "decision_criteria": "never asked how you would judge us",
+      "decision_process": "never asked what happens after a yes",
+      "paper_process": "left the contract out of it",
+      "champion": "never asked who would carry this inside",
+      "competition": "never asked what else you are looking at"
+    },
+    "did": {
+      "early_pitch": "pitched before I had asked what was wrong",
+      "leading_question": "put the answer in my own question",
+      "benchmark": "used other people's numbers instead of yours",
+      "accept_vague": "let a vague answer stand",
+      "single_threading": "leaned on one person and never asked who else decides",
+      "coach_as_champion": "took a friendly face for a yes",
+      "wrong_person": "asked the wrong person",
+      "premature_close": "asked for a yes before we had agreed anything",
+      "feature_dump": "listed features nobody had asked about",
+      "discount_before_value": "talked price before we had agreed what it was worth",
+      "unbounded_pilot": "offered a pilot with no end to it",
+      "trash_competitor": "ran down your other option",
+      "sequential_paper": "left the paperwork to the end",
+      "over_promise": "promised more than I can control",
+      "vanity_metric": "showed you a number nobody here is measured on",
+      "hand_over_control": "left the next step for you to work out",
+      "not_listening": "moved past what you had just told me",
+      "go_around": "went around you",
+      "work_around_veto": "tried to work around the person who can say no",
+      "assumed_authority": "assumed who signs instead of asking",
+      "vendor_template": "brought our plan instead of asking for yours",
+      "lower_the_bar": "tried to talk your standard down",
+      "fake_urgency": "pushed a deadline that was only ours",
+      "rate_card": "quoted a rate card and left you to do the sums",
+      "average_customer": "planned for an average customer, not for you",
+      "max_commit": "asked for more commitment than your usage supports",
+      "bury_the_answer": "made you wait for the answer",
+      "no_recommendation": "gave you options and no recommendation",
+      "fear_without_numbers": "talked about risk without a number",
+      "dodge_governance": "looked for a way past your controls",
+      "skip_adoption": "talked about the signature and not about who uses it",
+      "generic_value": "said we were good and never showed you why",
+      "defensive": "defended us before I understood the concern",
+      "deferral": "put off the hard question",
+      "negotiate_against_self": "offered a better price before you had asked",
+      "commit_without_forecast": "named a commitment without your volumes"
+    }
   },
   "co_sign": [
     {
@@ -1019,5 +1246,28 @@
     "stuck": "I can't start yet. Nobody has told us how their contract runs.",
     "retest": "They told us {weeks} for the contract. Make sure that still holds.",
     "date": "Their contract takes {weeks}. If nothing slips, we sign in week {week} of {close}."
+  },
+  "stakes": {
+    "strong": "Strong pull · the last meeting moved it on",
+    "holding": "Holding · room for one weak meeting",
+    "slowing": "Slowing · another weak meeting puts it at risk",
+    "thin": "Thin ice · win the next meeting",
+    "last": "Thin ice · a miss now can end it",
+    "table": "In the room",
+    "working": {
+      "volume": "{volume}, {forecast} a year at full use.",
+      "share": "Year 1 commits {pct}% of it{off}, and the rest runs on demand.",
+      "off": " at {off}% off"
+    }
+  },
+  "career": {
+    "title": "Your record",
+    "closed": "{year} Year 1 closed · {three} over 3 years",
+    "of": "{n} of {of}",
+    "won": "Deals won",
+    "on_time": "Signed in the quarter",
+    "calls": "Forecast calls right",
+    "price": "Price held or traded",
+    "hostile": "Hostile Board rooms won"
   }
 }

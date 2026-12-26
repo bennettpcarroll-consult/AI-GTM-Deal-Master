@@ -122,7 +122,7 @@ export default function ReviewPage() {
         update((current) =>
           recordActivity(queueMisses(recordFinalReview(current, trajectory.id, Math.round((100 * correct) / total), passed), trajectory.id, misses, dayKey()), { reps: 1, proofs: 0 })
         );
-        if (passed) play('bell', state.sound !== false);
+        if (passed) play('close', state.sound !== false);
         window.scrollTo({ top: 0 });
         setResult({ correct, total });
       }}

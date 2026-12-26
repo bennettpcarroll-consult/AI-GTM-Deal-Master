@@ -236,10 +236,13 @@ describe('deal progression: money, memory and mood', () => {
         const lost = { tier, mode: 'drill', drillId: ids[(meeting - 1) % 3]!, passed: false, ...(walkedOut ? { walkedOut: true as const } : {}), transcript: [], cold: [] };
         const carry = carryFrom([lost], tier, ids, (meeting - 1) % 3);
         expect(carry?.repair, where).toBe(walkedOut ? 'walked_out' : 'no_step');
-        const again = buyerLines(open(path, meeting, { attempt: 1, carry }).state);
-        // One line, because the table shows one: how it was lost, then the opening as planned.
-        const repair = curriculum.room.repair[walkedOut ? 'walked_out' : 'no_step'].find((line) => again[0] === `${line} ${buyerLines(state)[0]}`);
-        expect(repair, `${where}: held again on "${again[0]}"`).toBeTruthy();
+        const held = open(path, meeting, { attempt: 1, carry });
+        // One line, because the table shows one: how it was lost. Answer it, and the opening comes as planned.
+        const again = buyerLines(held.state);
+        expect(again, where).toHaveLength(1);
+        expect(curriculum.room.repair[walkedOut ? 'walked_out' : 'no_step'].map((set) => set.line), where).toContain(again[0]);
+        const answered = chooseMove(held.rc, held.state, 0).state;
+        expect(buyerLines(answered), `${where}: the opening follows`).toContain(buyerLines(state)[0]);
       }
     }
   });

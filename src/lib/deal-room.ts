@@ -19,7 +19,7 @@ import { moveDomain, roleDomain, type ListenerDomain } from './listeners';
  */
 
 export type MoveKind = 'elite' | 'weak' | 'trap';
-export type BeatKind = 'rep' | 'open' | 'pin' | 'objection' | 'interrupt';
+export type BeatKind = 'rep' | 'open' | 'pin' | 'objection' | 'interrupt' | 'repair';
 
 /** Three strong moves in a row, and the committee stops being polite: it asks a harder question (rigor audit, wave 6). */
 export const STREAK = 3;
@@ -119,6 +119,10 @@ export interface RoomState {
   walkedOut: boolean;
   /** Authored scenes only: how many beats are in play. */
   arcLength?: number;
+  /** A meeting held again: its first move is the repair, and the opening as planned waits behind it. */
+  repairing?: Turn[];
+  /** The repair has been answered. It counts as a move of this meeting. */
+  repaired?: true;
   /** The mid-room interrupt is on the table, and every other beat waits for it. */
   interrupting?: boolean;
   /** The interrupt has been answered. It comes once per room. */
@@ -156,6 +160,8 @@ export interface RoomContext {
   arc: ArcScene | null;
   /** Set on the pillar's interrupt drill: someone new cuts in after the midpoint and changes the frame. */
   interrupt: (Interrupt & { hardStop?: true }) | null;
+  /** Set on a meeting held again after a loss: who it lost, and the one move that has to come first. */
+  repair?: RepairBeat;
   /** The meeting where a run of strong moves draws a harder question: one a pillar, from Pillar 2. */
   streak: boolean;
   /** The pillar in play, so a skill practised in two pillars plays this pillar's own lines. */
@@ -174,6 +180,12 @@ export interface RoomContext {
   guarded?: string[];
   /** Which attempt at this meeting this is. A retry turns the order of every beat's moves (QA round 4, A-410). */
   attempt?: number;
+}
+
+/** The move that comes before a lost meeting starts again (deal craft, 2026-12-26). */
+export interface RepairBeat extends Omit<Interrupt, 'speaker' | 'catch'> {
+  id: string;
+  by: string;
 }
 
 /** One authored scene: a drill, a capstone, a fast-track capstone or a targeted retry. */
@@ -485,7 +497,7 @@ export function startRoom(rc: RoomContext, sim: SimState, plan: PlanItem[]): Roo
 }
 
 export function roomDone(rs: RoomState): boolean {
-  return rs.walkedOut || (rs.cursor >= (rs.arcLength ?? rs.plan.length) && !rs.objection && !rs.interrupting);
+  return rs.walkedOut || (rs.cursor >= (rs.arcLength ?? rs.plan.length) && !rs.objection && !rs.interrupting && !rs.repairing);
 }
 
 function shuffleKey(seed: string, index: number, text: string): number {
@@ -526,6 +538,7 @@ export function currentBeat(rc: RoomContext, rs: RoomState): Beat | null {
 
 function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
   if (roomDone(rs)) return null;
+  if (rs.repairing && rc.repair) return repairBeat(rc, rc.repair);
   if (rs.interrupting && rc.interrupt) return interruptBeat(rc, rc.interrupt, rs);
   if (rc.arc && !rs.objection) return arcBeat(rc.arc, rs, rc.attempt);
   if (rs.objection) {
@@ -773,7 +786,8 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   const move = beat?.moves[index];
   if (!beat || !move) throw new Error('No move to choose');
   const { state, outcome } =
-    beat.kind === 'interrupt' && rc.interrupt ? chooseInterruptMove(rc, rc.interrupt, rs, beat, move)
+    beat.kind === 'repair' && rc.repair ? chooseRepairMove(rc, rc.repair, rs, beat, move)
+      : beat.kind === 'interrupt' && rc.interrupt ? chooseInterruptMove(rc, rc.interrupt, rs, beat, move)
       : rc.arc && rs.objection ? chooseArcAnswer(rc, rc.arc, rs, beat, move)
       : rc.arc ? chooseArcMove(rc, rc.arc, rs, beat, move)
       : planned?.kind === 'commit' && !rs.objection ? chooseCommitMove(rc, planned, rs, beat, move)
@@ -999,7 +1013,7 @@ export function missedSkillIds(picks: Pick[]): string[] {
  */
 export function firstPickScore(rs: RoomState): number {
   // An interrupt that fired is one more move the meeting offered.
-  const interrupts = rs.interrupted || rs.interrupting ? 1 : 0;
+  const interrupts = (rs.interrupted || rs.interrupting ? 1 : 0) + (rs.repaired || rs.repairing ? 1 : 0);
   if (rs.arcLength !== undefined) {
     const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
     const asked = rs.sim.turns.filter((turn) => turn.objection).length;
@@ -1030,14 +1044,21 @@ export function trustLabel(mood: Mood, walkedOut: boolean): string {
   return 'Low';
 }
 
-/** A meeting held again opens on how the last try ended, then goes on as planned: one line, because the table shows one. */
-function reopened(rc: RoomContext, sim: SimState, input: RoomInput): SimState {
+/**
+ * What a lost meeting left to repair: who it lost, and their first line with the learner's own miss in the answers. The
+ * set turns with every try, so holding a meeting again never opens on moves already played.
+ */
+function repairFor(curriculum: Curriculum, input: RoomInput, opener: Turn | undefined): RepairBeat | undefined {
   const kind = input.mode === 'drill' ? input.carry?.repair : undefined;
-  const opener = sim.turns[0];
-  if (!kind || !opener) return sim;
-  const lines = rc.curriculum.room.repair[kind];
-  const line = lines[(shuffleKey(`${input.clusterId}__${input.verticalId}__${input.seatId ?? ''}`, input.tier * 3 + input.drillIndex, 'repair') + (input.attempt ?? 1)) % lines.length]!;
-  return { ...sim, turns: [{ ...opener, content: `${line} ${opener.content}` }, ...sim.turns.slice(1)] };
+  if (!kind || !opener) return undefined;
+  const words = curriculum.room.repair;
+  const sets = words[kind];
+  const at = (shuffleKey(`${input.clusterId}__${input.verticalId}__${input.seatId ?? ''}`, input.tier * 3 + input.drillIndex, 'repair') + (input.attempt ?? 1)) % sets.length;
+  const { failure, open, lostTo } = input.carry!;
+  const did = (failure && words.did[failure]) || (open && words.open[open]) || words.did_unknown;
+  const set = sets[at]!;
+  const say = (text: string) => text.replace('{did}', did);
+  return { ...set, id: `repair-${kind}-${at + 1}`, by: lostTo ?? opener.speakerRole, moves: { elite: say(set.moves.elite), weak: say(set.moves.weak), trap: say(set.moves.trap) } };
 }
 
 /** Everything a session needs: the composed scenario, the room context and the opening state. */
@@ -1076,6 +1097,11 @@ export interface Carry {
   meeting?: number;
   /** This same meeting was held before and not won: how it ended. The buyers open on that. */
   repair?: 'walked_out' | 'no_step';
+  /** Who that lost meeting lost: the buyer who left, else somebody it left guarded. */
+  lostTo?: string;
+  /** The learner's own miss in it, by failure mode, and the first signal it came for and never got. */
+  failure?: string;
+  open?: SignalId;
 }
 
 /** The start of a long line, cut at a sentence that still says something: "Yes." alone is not what anyone remembers. */
@@ -1097,7 +1123,7 @@ const NUMBERISH = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty
  * first, cut to its first sentence when long) and the people it left cold. None before drill 2.
  */
 export function carryFrom(
-  sessions: { tier: number; mode: string; drillId: string | null; passed?: boolean; walkedOut?: true; transcript: { speaker: string; speakerRole: string; reveal?: string; content: string }[]; cold?: string[] }[],
+  sessions: { tier: number; mode: string; drillId: string | null; passed?: boolean; walkedOut?: true; transcript: { speaker: string; speakerRole: string; reveal?: string; content: string }[]; cold?: string[]; misses?: { failure?: string }[]; tested?: SignalId[]; bindings?: Partial<Record<SignalId, { bars: number }>> }[],
   tier: number,
   drillIds: string[],
   drillIndex: number
@@ -1114,7 +1140,20 @@ export function carryFrom(
   const again = [...sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === drillIds[drillIndex]);
   const lost = again && again.passed === false ? again : undefined;
   const here = (tier - 1) * 3 + drillIndex + 1;
-  if (lost) return { meeting: here, repair: lost.walkedOut ? 'walked_out' : 'no_step', ...(lost.cold?.length ? { cold: lost.cold } : {}) };
+  if (lost) {
+    const buyers = lost.transcript.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
+    const lostTo = lost.walkedOut ? buyers.at(-1) : (lost.cold?.at(-1) ?? buyers.at(-1));
+    const failure = lost.misses?.filter((miss) => miss.failure).at(-1)?.failure;
+    const open = lost.tested?.find((signal) => (lost.bindings?.[signal]?.bars ?? 1) < 4);
+    return {
+      meeting: here,
+      repair: lost.walkedOut ? 'walked_out' : 'no_step',
+      ...(lostTo ? { lostTo } : {}),
+      ...(failure ? { failure } : {}),
+      ...(open ? { open } : {}),
+      ...(lost.cold?.length ? { cold: lost.cold } : {})
+    };
+  }
   if (!last) return undefined;
   const proof = last.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
   const turn = proof.find((candidate) => NUMBERISH.test(candidate.content)) ?? proof[0];
@@ -1300,6 +1339,8 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   };
   // A person the last drill left cold opens this one Guarded (QA round 4, selection 4).
   const carried = (state: RoomState): RoomState => {
+    const repair = repairFor(curriculum, input, state.sim.turns[0]);
+    if (repair) rc.repair = repair;
     const left = input.mode === 'drill' ? (input.carry?.cold ?? []) : [];
     // In this meeting: seated, cast in its arc, or someone who only speaks (a finance lead who joins for one line).
     const voices = left.length > 0 ? speakers(rc, state) : [];
@@ -1309,7 +1350,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     return {
       ...state,
       mood,
-      sim: reopened(rc, state.sim, input),
+      ...(rc.repair ? { repairing: state.sim.turns, sim: { ...state.sim, turns: [{ id: 'turn-1', speaker: 'buyer' as const, speakerRole: rc.repair.by, content: rc.repair.line }] } } : {}),
       ...(cold.length ? { cold } : {})
     };
   };
@@ -1682,6 +1723,61 @@ function cutIn(rc: RoomContext, rs: RoomState): RoomState {
   const item = rc.arc ? undefined : rs.plan[rs.cursor];
   if (item && (item.kind === 'signal' ? rs.sim.bindings[item.signal].bars === 3 : item.kind === 'evidence' && Boolean(rs.sim.skillEvidence[item.skillId]))) return rs;
   return { ...rs, interrupting: true, sim: addBuyerTurn(rs.sim, { speakerRole: rc.interrupt.speaker, content: rc.interrupt.line, interrupt: true }) };
+}
+
+function repairBeat(rc: RoomContext, repair: RepairBeat): Beat {
+  return {
+    id: repair.id,
+    kind: 'repair',
+    skillId: null,
+    signal: null,
+    moves: shuffle((['elite', 'weak', 'trap'] as const).map((kind) => ({ kind, text: repair.moves[kind] })), repair.id, rc.attempt),
+    goal: rc.rules.repair.goal
+  };
+}
+
+/** Answers the person the last try lost. Then the meeting opens as it was planned, whatever they made of it. */
+function chooseRepairMove(rc: RoomContext, repair: RepairBeat, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
+  const { rules } = rc;
+  const reply = repair.replies[move.kind];
+  const turns: Turn[] = [
+    ...rs.sim.turns,
+    { id: 'turn-2', speaker: 'learner', speakerRole: 'You', content: move.text },
+    { id: 'turn-3', speaker: 'buyer', speakerRole: repair.by, content: reply }
+  ];
+  const effect = rules.effects[move.kind];
+  const mood: Mood = { trust: clamp(rs.mood.trust + effect.trust), risk: clamp(rs.mood.risk + effect.risk), urgency: clamp(rs.mood.urgency + effect.urgency) };
+  const failure = move.kind === 'elite' ? undefined : repair.failures[move.kind];
+  const pick: Pick = { beatId: beat.id, beatKind: 'repair', skillId: null, signal: null, kind: move.kind, text: move.text, elite: repair.moves.elite, prompt: repair.line, ...(failure ? { failure } : {}) };
+  const walks = mood.trust <= rules.mood.walkout_trust;
+  const opening = walks ? [] : (rs.repairing ?? []).map((turn, index) => ({ ...turn, id: `turn-${turns.length + index + 1}` }));
+  const sim: SimState = { ...rs.sim, turns: [...turns, ...opening], learnerMessages: [...rs.sim.learnerMessages, move.text] };
+  const next: RoomState = {
+    ...rs,
+    sim: walks ? addBuyerTurn(sim, { speakerRole: repair.by, content: rules.walkout }) : sim,
+    mood,
+    picks: [...rs.picks, pick],
+    repairing: undefined,
+    repaired: true,
+    ...(walks ? { walkedOut: true } : {})
+  };
+  const mode = failure ? rc.curriculum.failureModes[failure] : undefined;
+  return {
+    state: next,
+    outcome: {
+      kind: move.kind,
+      beatKind: 'repair',
+      verdict: move.kind === 'elite' ? rules.repair.verdict : rules.verdicts[move.kind],
+      why: repair.why,
+      elite: repair.moves.elite,
+      evidence: null,
+      trust: effect.trust >= 0 ? 'up' : 'down',
+      reply,
+      posture: posture(next.mood, next.walkedOut),
+      heard: { by: repair.by, thought: repair.heard[move.kind] },
+      ...(mode ? { failure: mode } : {})
+    }
+  };
 }
 
 function interruptBeat(rc: RoomContext, interrupt: NonNullable<RoomContext['interrupt']>, rs: RoomState): Beat {

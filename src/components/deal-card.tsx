@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, ChevronRight, Repeat } from 'lucide-react';
@@ -16,7 +17,7 @@ import { meetingMission, meetingTargets } from '@/lib/deal-mission';
 import { carryFrom } from '@/lib/deal-room';
 import { lastWords } from '@/lib/meeting-prep';
 import { dealHeader } from '@/lib/deal-header';
-import { DealBoard } from './deal-board';
+import { dealStanding, tableFor } from '@/lib/deal-stakes';
 import { DealHairline } from './deal-hairline';
 import { completeOnboarding, markOnboardingDeal } from './onboarding';
 import type { Curriculum } from '@/lib/curriculum/load';
@@ -27,11 +28,16 @@ import { dealMeeting, type PathNode } from '@/lib/path';
 import type { Trajectory } from '@/lib/store';
 import { COLOR } from '@/lib/tokens';
 
+/** The ledger opens on a tap, or once a meeting has moved it, so the page does not wait for it. */
+const DealBoard = dynamic(() => import('./deal-board').then((module) => module.DealBoard));
+
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
 export interface DealActiveStepSlot {
   goalNode: ReactNode;
+  /** Who is in the meeting, by face. */
+  tableNode: ReactNode;
   actionButton: ReactNode;
   prepFooter: ReactNode;
 }
@@ -133,6 +139,8 @@ export function DealCard({
   const boardWords = curriculum.room.board;
   const economics = dealEconomics(curriculum, trajectory);
   const calendar = dealCalendar(curriculum, trajectory);
+  const stakes = curriculum.room.stakes;
+  const standing = dealStanding(trajectory);
 
   const drill = node.kind === 'drill' ? /\/drill-(\d+)$/.exec(node.href) : null;
   const drillIndex = drill ? Number(drill[1]) - 1 : -1;
@@ -303,6 +311,7 @@ export function DealCard({
       centerTitle={words.center_title}
       calendar={calendarLine(calendar, curriculum.room.calendar)}
       late={calendar.late > 0}
+      standing={standing && { line: stakes[standing], thin: standing === 'thin' || standing === 'last' }}
       kpiLabels={{
         segment: brief.account.name !== curriculum.verticals[trajectory.verticalId]?.display_name ? 'Account' : words.kpi_segment,
         yearOne: words.kpi_year_one,
@@ -412,6 +421,21 @@ export function DealCard({
     </p>
   );
 
+  const table = drill ? tableFor(curriculum, trajectory, tier, drillIndex) : [];
+  const tableNode = table.length > 0 && (
+    <ul data-next-table="" aria-label={stakes.table} className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hairline pt-3 sm:flex sm:flex-wrap sm:gap-x-6">
+      {table.map((person) => (
+        <li key={person.key} {...(person.guarded ? { 'data-guarded': '' } : {})} className="flex items-center gap-2 t-small font-medium text-ink">
+          {person.face && <RolePortrait assignment={person.face} size="md" posture={person.guarded ? 'guarded' : 'open'} />}
+          <span>
+            {person.name}
+            {person.guarded && <span className="block text-small text-leak-ink">{curriculum.room.posture.guarded}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+
   const targetsBlock =
     header.targets.length > 0 ? (
       <div data-deal-next="" className="flex flex-col gap-2 border-t border-hairline pt-4">
@@ -500,7 +524,7 @@ export function DealCard({
   );
 
   const sequenceContent = renderSequence
-    ? renderSequence({ goalNode, actionButton, prepFooter })
+    ? renderSequence({ goalNode, tableNode, actionButton, prepFooter })
     : sequence;
 
   return (
