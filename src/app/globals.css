@@ -983,6 +983,12 @@
 .scene .lit-set {
   background-color: theme('colors.paper / 94%');
 }
+/* Over a scene the action row stands in the room: no band of page colour behind it on a desktop. */
+@media (min-width: 1024px) {
+  .scene [data-flow-footer] {
+    background-color: transparent;
+  }
+}
 /* A blur makes its card the frame for anything fixed inside it, so the card that holds the docked button has none. */
 @media (max-width: 639px) {
   .scene section[data-deal-timeline]:has([data-phone-dock]) {

@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { preload } from 'react-dom';
@@ -7,7 +8,6 @@ import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealEntryBrief } from '@/components/deal-entry-brief';
 import { DealCard, type DealActiveStepSlot } from '@/components/deal-card';
-import { LossReview } from '@/components/loss-review';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
@@ -20,12 +20,15 @@ import { ALL_VERTICAL_IDS, CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type Marke
 import { drillIdOf, meetingState, meetingStateWord } from '@/lib/meeting-state';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { addOrActivateTrajectory, markSignalsSeen, setReviewer } from '@/lib/store';
-import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
 import { publicAsset } from '@/lib/logos';
 import { resolveRoomStage } from '@/lib/room-stages';
+
+/** Only a deal that is over needs these pages, so an open one never downloads them. */
+const LossReview = dynamic(() => import('@/components/loss-review').then((module) => module.LossReview), { loading: () => <Loading /> });
+const WinReview = dynamic(() => import('@/components/win-review').then((module) => module.WinReview), { loading: () => <Loading /> });
 
 export default function PathPage() {
   const { state, update } = useAppState();
@@ -278,12 +281,7 @@ export default function PathPage() {
     <SurfaceCard data-deal-timeline="" aria-label={dealWords.sequence_title} className="flex flex-col gap-4 py-6 shadow-sm">
       <div className="flex flex-col gap-1">
         <h2 className="t-heading text-ink">{dealWords.sequence_title}</h2>
-        {trajectory.finalReview?.passed && (
-          <p data-deal-calendar="" className="t-small font-medium tabular-nums text-slate">
-            {calendarLine(dealCalendar(curriculum, trajectory), curriculum.room.calendar)}
-          </p>
-        )}
-        {(trajectory.finalReview?.passed || trajectory.ending) && (
+        {trajectory.ending && (
           <Link href="/deal" data-deal-brief="" className="self-start t-small font-medium text-forest-ink underline-offset-2 hover:underline">
             {curriculum.room.deal_brief.open}
           </Link>
@@ -298,7 +296,7 @@ export default function PathPage() {
   return (
     <AppShell state={state} trajectory={trajectory} backdrop="dealCenter">
       <WorkspacePage>
-        <PageShellHeader title="Deal" hidden={Boolean(upNext || trajectory.ending)} />
+        <PageShellHeader title="Deal" hidden={Boolean(upNext || trajectory.ending || trajectory.finalReview?.passed)} />
 
         {state.reviewer && (
           <p className="t-small flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-medium text-ink lg:border lg:border-hairline lg:bg-paper">
@@ -316,6 +314,11 @@ export default function PathPage() {
             {trajectory.ending ? (
               <>
                 <LossReview curriculum={curriculum} trajectory={trajectory} ending={trajectory.ending} />
+                {renderTimeline()}
+              </>
+            ) : trajectory.finalReview?.passed ? (
+              <>
+                <WinReview curriculum={curriculum} trajectory={trajectory} />
                 {renderTimeline()}
               </>
             ) : upNext ? (

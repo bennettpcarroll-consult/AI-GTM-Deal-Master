@@ -133,12 +133,15 @@ function pickUnusedMember(
 export function allocateAccountPod({
   accountSeed,
   buyerSeats,
+  otherTables = [],
   arcCast,
   tier,
   preCallNote
 }: {
   accountSeed: string;
   buyerSeats: CastSeat[];
+  /** The deal's other meetings, so a teammate never changes face because of who sits in one of them (deal-team.ts). */
+  otherTables?: CastSeat[][];
   arcCast?: Array<{ id: string; name: string; role: string }>;
   tier: Tier;
   preCallNote?: string;
@@ -146,9 +149,9 @@ export function allocateAccountPod({
   const blockedIds = new Set<string>();
   const blockedFirstNames = new Set<string>();
 
-  // Block every portrait and first name drawn for the active Buying Committee.
-  const assignedBuyers = assignRoomArchetypes(buyerSeats, accountSeed);
-  for (const buyer of Object.values(assignedBuyers)) {
+  // Block every portrait and first name drawn for the Buying Committee, table by table: each meeting draws its own.
+  const tables = [buyerSeats, ...otherTables];
+  for (const buyer of tables.flatMap((seats) => Object.values(assignRoomArchetypes(seats, accountSeed)))) {
     if (buyer.src) {
       const match = buyer.src.match(/(cast-\d+)/);
       if (match?.[1]) blockedIds.add(match[1]);
@@ -165,7 +168,7 @@ export function allocateAccountPod({
       if (manifestMatch) blockedIds.add(manifestMatch.id);
     }
   }
-  for (const seat of buyerSeats) {
+  for (const seat of tables.flat()) {
     const fw = firstWord(seat.name);
     if (fw) blockedFirstNames.add(fw);
   }

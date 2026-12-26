@@ -11,7 +11,7 @@ import { TableStrip } from '../reveal/table-strip';
 import type { SeatTagInfo } from '../reveal/seat-tag';
 import { Huddle } from '../reveal/huddle';
 import { meetingMission } from '@/lib/deal-mission';
-import { allocateAccountPod } from '@/lib/account-pod';
+import type { AccountPod } from '@/lib/account-pod';
 import { prepAsk, sheetCaught, type PrepOption } from '@/lib/meeting-prep';
 import { forecastFor } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
@@ -101,7 +101,7 @@ export function HuddleView({
   briefSeats: ReturnType<typeof committeeSeats>;
   accountSeed: string;
   tagsFor: (list: { key: string; name: string; role: string }[]) => Record<string, SeatTagInfo>;
-  pod: ReturnType<typeof allocateAccountPod>;
+  pod: AccountPod;
   headline: string;
   fieldSignal?: FieldSignal;
   scene?: ArcScene | null;

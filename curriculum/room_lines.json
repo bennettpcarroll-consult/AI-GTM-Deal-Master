@@ -766,6 +766,11 @@
       "champion_away": "{champion} felt left alone with this. There is less cover if a meeting goes badly.",
       "legal": "The terms sat unread. Signature moves back a week.",
       "rival": "{target} took the rival's meeting, and opens yours guarded."
+    },
+    "channel": {
+      "champion": "No reply",
+      "legal": "Contract terms",
+      "rival": "Rival's invitation"
     }
   },
   "deal_brief": {
@@ -826,5 +831,68 @@
       "rival": "Three things landed. The buyer a rival called got the time."
     },
     "call_frame": "Forecast call after meeting {n}"
+  },
+  "vp": {
+    "after": "Forecast call · after meeting {n}",
+    "press": "Answer the VP",
+    "press_call": "Make the call",
+    "on": "Go on",
+    "see": "See the deal review",
+    "holds": "Holds up",
+    "fails": "Does not hold up",
+    "source": "{name}, meeting {n}",
+    "held": {
+      "identify_pain": "That is a reason with a cost behind it. I can use that upstairs.",
+      "economic_buyer": "A name and a limit. That is what I will be asked for.",
+      "competition": "Good. We know who we are up against, and they told us themselves.",
+      "champion": "That is somebody who will argue for us with the door shut.",
+      "decision_process": "Those are steps, not hopes. I can plan around them.",
+      "paper_process": "Then legal is work, not a surprise."
+    },
+    "honest": {
+      "identify_pain": "Thank you. Then finding the reason is your next meeting.",
+      "economic_buyer": "Better I hear it from you. Find out who signs before we talk price.",
+      "competition": "Fine. Somebody else is in there, so go and ask who.",
+      "champion": "Then we have friends and no champion yet. Go and test one.",
+      "decision_process": "Then nobody can give me a date. Get the steps, in order.",
+      "paper_process": "Then ask for their legal contact this week."
+    },
+    "off": "That is about {picked}. I asked about {asked}.",
+    "missed": "You do have that one. {name} told you in meeting {n}.",
+    "topics": {
+      "identify_pain": "why they buy",
+      "metrics": "the size of it",
+      "economic_buyer": "who signs",
+      "decision_criteria": "how they will choose",
+      "decision_process": "their steps to a yes",
+      "paper_process": "legal",
+      "champion": "who argues for us",
+      "competition": "who we are up against"
+    },
+    "agree": "So would I.",
+    "differ": "I am putting it down as {truth}.",
+    "committee": "Who you carry forward"
+  },
+  "win": {
+    "title": "Closed won",
+    "late": "Closed won, past the quarter",
+    "who": "Who got it signed",
+    "signs": "Signed Year 1",
+    "veto": "Could have stopped it",
+    "said": "{name}, who made the case inside",
+    "said_signer": "{name}, on who signs",
+    "price": "Price",
+    "none": "Never pushed",
+    "held": "Held",
+    "traded": "Traded for a longer term",
+    "conceded": "{pct}% given away",
+    "quarter": "Quarter",
+    "forecast": "Forecast",
+    "calls": "{right} of {of} calls right",
+    "no_calls": "No calls made",
+    "proof": "Proof",
+    "review": "Final review {n}%",
+    "next": "Start a new account",
+    "brief": "Open the deal brief"
   }
 }
