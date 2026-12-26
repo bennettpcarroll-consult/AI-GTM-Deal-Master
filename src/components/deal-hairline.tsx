@@ -106,7 +106,7 @@ export function DealHairline({
               </p>
             )}
             {standing && (
-              <p data-deal-standing="" className={`t-small font-medium ${standing.thin ? 'text-leak-ink' : 'text-charcoal'}`}>
+              <p data-deal-standing="" className={`t-small font-medium ${standing.thin ? 'text-caution-ink' : 'text-charcoal'}`}>
                 {standing.line}
               </p>
             )}
