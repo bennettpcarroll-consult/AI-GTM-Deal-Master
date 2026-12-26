@@ -209,6 +209,7 @@ export function FocusScreen({
         </div>
         {footer && (
           <div
+            data-flow-footer=""
             data-room-footer={layout === 'stage' ? '' : undefined}
             className={`sticky bottom-0 pb-1 pt-3 ${adopted ? 'bg-paper shadow-fade lg:bg-deep lg:pb-6 lg:pt-2 lg:shadow-none' : '-mx-5 bg-paper px-5 shadow-fade'}`}
           >

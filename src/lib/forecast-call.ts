@@ -6,7 +6,6 @@ import { dealBoard } from './deal-board';
 import { forecastFor, needLabel } from './forecast';
 import { firstWords } from './mutual-plan';
 import type { Trajectory } from './store';
-import type { FlowQuestion } from '@/components/question-flow';
 
 /**
  * The forecast call (rigor audit 2026-12-21, wave 7). After meetings 6 and 12 the regional VP asks three questions and
@@ -67,27 +66,62 @@ export function callDue(trajectory: Trajectory, meeting: number): CallMeeting | 
   return trajectory.sessions.some((session) => session.mode === 'drill' && sessionMeeting(session) > due) ? null : due;
 }
 
+/** A buyer's own line, offered as the answer: who said it, in which meeting, and what it really is about. */
+export interface Evidence {
+  signal: SignalId;
+  role: string;
+  quote: string;
+  meeting: number;
+}
+
+/** One thing the VP asks, and what you could answer it with. */
+export interface CallQuestion {
+  /** The signal asked about, or `call` for the call itself. */
+  id: SignalId | 'call';
+  prompt: string;
+  options: string[];
+  /** The buyer's line behind each option; null for the honest gap and for the three calls. */
+  evidence: (Evidence | null)[];
+  answer: number;
+  why: string;
+}
+
 const rank = (text: string) => [...text].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261);
 
 /** The VP's three questions, then the call. */
-export function callQuestions(curriculum: Curriculum, trajectory: Trajectory, meeting: CallMeeting, nameFor: (role: string) => string): FlowQuestion[] {
+export function callQuestions(curriculum: Curriculum, trajectory: Trajectory, meeting: CallMeeting, nameFor: (role: string) => string): CallQuestion[] {
   const words = curriculum.room.forecast_call;
   const proven = new Set(dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').map((row) => row.signal));
-  const said = (signal: SignalId) => {
+  const said = (signal: SignalId): Evidence | null => {
     const turn = proven.has(signal) ? firstWords(trajectory.sessions, signal) : undefined;
-    return turn ? `${nameFor(turn.speakerRole)}: “${turn.content}”` : null;
+    const session = turn && trajectory.sessions.find((candidate) => candidate.transcript.includes(turn));
+    return turn && session ? { signal, role: turn.speakerRole, quote: turn.content, meeting: sessionMeeting(session) } : null;
   };
-  const asks = ASKS[meeting].flatMap(({ signal, beside }): FlowQuestion[] => {
+  const line = (evidence: Evidence) => `${nameFor(evidence.role)}: “${evidence.quote}”`;
+  const asks = ASKS[meeting].flatMap(({ signal, beside }): CallQuestion[] => {
     const answer = said(signal);
-    const others = beside.map(said).filter((line): line is string => line !== null).slice(0, answer ? 2 : 3);
-    const quotes = [...(answer ? [answer] : []), ...others].sort((a, b) => rank(`${signal}${a}`) - rank(`${signal}${b}`));
+    const others = beside.map(said).filter((other): other is Evidence => other !== null).slice(0, answer ? 2 : 3);
+    const quotes = [...(answer ? [answer] : []), ...others].sort((a, b) => rank(`${signal}${line(a)}`) - rank(`${signal}${line(b)}`));
     // With nothing said yet there is nothing to choose between.
     if (quotes.length === 0) return [];
-    const options = [...quotes, words.gap];
-    return [{ id: signal, kicker: words.asker, prompt: words.asks[signal as keyof typeof words.asks]!, options, answer: answer ? options.indexOf(answer) : options.length - 1, why: answer ? '' : words.honest, kind: 'fact' }];
+    return [{ id: signal, prompt: words.asks[signal as keyof typeof words.asks]!, options: [...quotes.map(line), words.gap], evidence: [...quotes, null], answer: answer ? quotes.indexOf(answer) : quotes.length, why: answer ? '' : words.honest }];
   });
   const { call, why } = evidenceCall(curriculum, trajectory);
-  return [...asks, { id: 'call', kicker: words.asker, prompt: words.question, options: CALLS.map((option) => words.options[option]), answer: CALLS.indexOf(call), why, kind: 'fact' }];
+  return [...asks, { id: 'call', prompt: words.question, options: CALLS.map((option) => words.options[option]), evidence: CALLS.map(() => null), answer: CALLS.indexOf(call), why }];
+}
+
+/** What the VP says back to the answer you gave: about that answer, and from this deal. */
+export function vpReply(curriculum: Curriculum, question: CallQuestion, picked: number, nameFor: (role: string) => string): string {
+  const { vp, forecast_call: words } = curriculum.room;
+  const right = picked === question.answer;
+  if (question.id === 'call') return `${right ? vp.agree : vp.differ.replace('{truth}', words.names[CALLS[question.answer]!])} ${question.why}`;
+  const asked = question.id as keyof typeof vp.held;
+  const answer = question.evidence[question.answer];
+  if (right) return answer ? vp.held[asked] : vp.honest[asked];
+  const given = question.evidence[picked];
+  if (!given) return vp.missed.replace('{name}', nameFor(answer!.role)).replace('{n}', String(answer!.meeting));
+  const off = vp.off.replace('{picked}', vp.topics[given.signal]!).replace('{asked}', vp.topics[question.id]!);
+  return answer ? off : `${off} ${words.honest}`;
 }
 
 /** Calls that matched the evidence, across every deal: the skill a sales manager reads first. */

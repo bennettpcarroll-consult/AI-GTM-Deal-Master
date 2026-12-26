@@ -20,7 +20,7 @@ import type { SeatTagInfo } from './reveal/seat-tag';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { anchorFor } from '@/lib/anchor';
 import { meetingMission } from '@/lib/deal-mission';
-import { allocateAccountPod } from '@/lib/account-pod';
+import { dealTeam } from '@/lib/deal-team';
 import { prepOptions } from '@/lib/meeting-prep';
 import { sessionMeeting } from '@/lib/deal-life';
 import { cutInForBeat, deriveBackchannelThread, deriveSignalLedgerStatuses, discountBand, priceMoveFor, pushbackForBeat, squeezeFor, type PushbackChoice } from '@/lib/anti-quiz';
@@ -150,20 +150,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const input = { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex: drillIndex - 1 };
     return { targets: setUpRoom(curriculum, { ...input, attempt: 0 }).state.sim.targetSignals, next: whoIsNext(curriculum, input) };
   }, [isBoss, mode, drillIndex, cluster.id, vertical.id, seatId, tier, curriculum]);
-  const arcCast = useMemo(
-    () => scene?.arc.pillars.flatMap((pillar) => pillar.cast),
-    [scene?.arc.pillars]
-  );
-  const pod = useMemo(
-    () =>
-      allocateAccountPod({
-        accountSeed,
-        buyerSeats: briefSeats,
-        arcCast,
-        tier
-      }),
-    [accountSeed, briefSeats, arcCast, tier]
-  );
+  const pod = useMemo(() => dealTeam(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId }, tier), [curriculum, cluster.id, vertical.id, seatId, tier]);
   const provenElsewhere = useMemo(() => provenOutside(trajectory, tier, rubric.drills[drillIndex]?.id), [trajectory, tier, rubric, drillIndex]);
   // The deal remembers (Round 7, T1): who the last meeting left guarded, and what it won, named the way the room names them.
   const memoryName = (role: string) => {

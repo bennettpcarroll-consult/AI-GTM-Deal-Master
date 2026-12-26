@@ -14,8 +14,10 @@ import { TIERS, type Tier } from '@/lib/curriculum/ids';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref, dealMeeting } from '@/lib/path';
 import { queuedSharpen } from '@/lib/sharpen';
-import { CALLS, callDue, callQuestions, evidenceCall, forecastAccuracy } from '@/lib/forecast-call';
-import { QuestionFlow } from '@/components/question-flow';
+import { callDue, forecastAccuracy } from '@/lib/forecast-call';
+import { dealPeople } from '@/lib/deal-people';
+import { FaceStrip } from '@/components/face-strip';
+import { ForecastCallScene } from '@/components/room/forecast-call-scene';
 import { completePillar, drillsHeld, recordCall } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { forecastFor, needLabel } from '@/lib/forecast';
@@ -111,25 +113,20 @@ export function RecapPage() {
     const comma = speakerRole.indexOf(', ');
     return comma > 0 ? speakerRole.slice(0, comma) : standingFaces[speakerRole]?.firstName ?? speakerRole;
   };
-  // A buyer's name and role as the room shows them: an arc speaker is "Name, Role"; a generated one is seated by role.
-  const speaker = (speakerRole: string) => {
-    const [named, ...rest] = speakerRole.split(', ');
-    return rest.length > 0 ? { name: named!.split(' ')[0]!, role: rest.join(', ') } : { name: standingFaces[speakerRole]?.firstName ?? speakerRole, role: speakerRole };
-  };
+  // Who the deal stands on, by face (deal craft, 2026-12-26).
+  const people = dealPeople(curriculum, trajectory).slice(0, 6);
   const callWords = curriculum.room.forecast_call;
   const call = trajectory.calls?.find((made) => made.meeting === dealMeeting(tier, 2));
   if (due) {
-    const questions = callQuestions(curriculum, trajectory, due, (role) => speaker(role).name);
     return (
-      <QuestionFlow
-        questions={questions}
+      <ForecastCallScene
+        curriculum={curriculum}
+        trajectory={trajectory}
+        meeting={due}
         exitHref={dealCenterHref}
-        progressLabel={callWords.title}
-        stepLabel={callWords.step}
-        onDone={(answers, { picks }) => {
-          const { call: truth } = evidenceCall(curriculum, trajectory);
-          const { call: _call, ...asked } = answers;
-          update((current) => recordCall(current, trajectory.id, { meeting: due, call: CALLS[picks.call!]!, truth, backed: Object.values(asked).filter(Boolean).length, of: Object.keys(asked).length }));
+        soundOn={state.sound !== false}
+        onDone={(made) => {
+          update((current) => recordCall(current, trajectory.id, made));
           window.scrollTo({ top: 0 });
         }}
       />
@@ -186,6 +183,23 @@ export function RecapPage() {
               )}
               {ledger && <DealBoard rows={board} words={curriculum.room.board} nameFor={nameFor} highlight={rubric.drills.flatMap((drill) => drill.target_signals)} />}
             </div>
+
+            {people.length > 0 && (
+              <div data-review-people="" className="mt-6 flex flex-col gap-3 border-t border-hairline pt-5">
+                <h2 className="t-small font-medium text-ink">{curriculum.room.vp.committee}</h2>
+                <FaceStrip
+                  label={curriculum.room.vp.committee}
+                  people={people.map((person) => ({
+                    key: person.speaker,
+                    name: person.name,
+                    role: person.role,
+                    face: person.face,
+                    posture: person.cold ? 'guarded' : 'open',
+                    ...(person.cold ? { note: curriculum.room.posture.guarded, tone: 'caution' as const } : {})
+                  }))}
+                />
+              </div>
+            )}
 
             {queued > 0 && (
               <p className="mt-4 flex items-center gap-2 rounded-panel px-4 py-3 t-small font-medium" style={{ background: tint, color }}>

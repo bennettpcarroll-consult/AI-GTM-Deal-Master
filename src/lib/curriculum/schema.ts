@@ -580,6 +580,7 @@ const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.
 const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
 
 /** One piece of prep: its title and the SE's line on it. */
+const vpLines = z.object({ identify_pain: nonEmpty, economic_buyer: nonEmpty, competition: nonEmpty, champion: nonEmpty, decision_process: nonEmpty, paper_process: nonEmpty });
 const prepWork = z.object({ title: nonEmpty, line: nonEmpty }).strict();
 
 export const roomSchema = z.object({
@@ -722,8 +723,56 @@ export const roomSchema = z.object({
     late: z.object({ test: nonEmpty, legal: nonEmpty, approvals: nonEmpty })
   }),
   /** Three events before meetings 5 and 9, and time for one (between.ts). */
+  /** The regional VP on the forecast call (forecast-call.ts): what they say back to each answer, in their own words. */
+  vp: z
+    .object({
+      after: nonEmpty,
+      press: nonEmpty,
+      press_call: nonEmpty,
+      on: nonEmpty,
+      see: nonEmpty,
+      holds: nonEmpty,
+      fails: nonEmpty,
+      source: nonEmpty,
+      held: vpLines,
+      honest: vpLines,
+      off: nonEmpty,
+      missed: nonEmpty,
+      topics: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs a topic'),
+      agree: nonEmpty,
+      differ: nonEmpty,
+      committee: nonEmpty
+    })
+    .strict(),
+  /** The page a won deal ends on (win-review.tsx). */
+  win: z
+    .object({
+      title: nonEmpty,
+      late: nonEmpty,
+      who: nonEmpty,
+      signs: nonEmpty,
+      veto: nonEmpty,
+      said: nonEmpty,
+      said_signer: nonEmpty,
+      price: nonEmpty,
+      none: nonEmpty,
+      held: nonEmpty,
+      traded: nonEmpty,
+      conceded: nonEmpty,
+      quarter: nonEmpty,
+      forecast: nonEmpty,
+      calls: nonEmpty,
+      no_calls: nonEmpty,
+      proof: nonEmpty,
+      review: nonEmpty,
+      next: nonEmpty,
+      brief: nonEmpty
+    })
+    .strict(),
   between: z.object({
     label: nonEmpty,
+    /** How each of the three reached you. */
+    channel: z.object({ champion: nonEmpty, legal: nonEmpty, rival: nonEmpty }),
     title: nonEmpty,
     sent_title: nonEmpty,
     send: nonEmpty,

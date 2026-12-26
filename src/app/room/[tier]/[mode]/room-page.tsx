@@ -61,6 +61,7 @@ export function RoomPage() {
         trajectory={trajectory}
         meeting={open.current}
         update={update}
+        soundOn={state.sound !== false}
         onDone={() => {
           open.current = null;
           setAttempt((count) => count + 1);
