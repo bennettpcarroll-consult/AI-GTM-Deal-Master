@@ -18,6 +18,7 @@ import { DEAL_MEETINGS } from '@/lib/constants';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { needLabel, type Forecast } from '@/lib/forecast';
 import { dealWarned, outcomeOf } from '@/lib/deal-life';
+import { calendarFacts, calendarLine, dealCalendar, weeksLost } from '@/lib/deal-calendar';
 import { dealBoard, fillBoard, meetingDelta, type BoardRow, type ProofLevel } from '@/lib/deal-board';
 import { dealEconomics, deskLine, deskStamp, deskVerdict, formatMoneyK, type DeskOutcome } from '@/lib/deal-economics';
 import { DealBoard } from '../deal-board';
@@ -256,6 +257,8 @@ export function Debrief({
   const coachWords = curriculum.room.coach;
   // In Procurement the deal moves on dated steps, one a meeting, until the last one is agreed.
   const dated = after.dates && after.dates.agreed < after.dates.total ? `${after.label} · ${fillBoard(curriculum.room.board.dates, { n: after.dates.agreed, total: after.dates.total })}` : null;
+  // What a slow meeting cost, in weeks (2026-12-26): the calendar with this meeting beside the one without it.
+  const slowed = trajectory && !isBoss && !ended ? weeksLost(curriculum, trajectory, record.id) : 0;
   const stageAdvanced = after.stage > before.stage;
   const gateReadout = stageAdvanced
     ? `${before.label} complete → Deal advanced to ${after.label}`
@@ -348,6 +351,11 @@ export function Debrief({
               {warned && (
                 <li data-deal-warned="" className="rounded-full bg-leak-soft px-3 py-1 text-small font-medium text-leak-ink">
                   {curriculum.room.forecast.at_risk}
+                </li>
+              )}
+              {trajectory && slowed > 0 && (
+                <li data-weeks-lost="" className="rounded-full bg-caution-soft px-3 py-1 text-small font-medium text-caution-ink">
+                  {fillBoard(curriculum.room.prep.weeks_lost, { weeks: calendarFacts({ late: slowed }).late })} · {calendarLine(dealCalendar(curriculum, trajectory), curriculum.room.calendar)}
                 </li>
               )}
               {deltaRows.map((row) => (

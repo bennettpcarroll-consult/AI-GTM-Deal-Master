@@ -252,6 +252,7 @@
       }
     }
   ],
+  "prep": { "both": "This is for {ready}. {open} may still have a question.", "ready": "This is for {ready}.", "open": "{open} may still have a question.", "cue": "Reads what you brought", "weeks_lost": "{weeks} lost" },
   "deal_desk": {
     "label": "Deal desk",
     "approved": "Approved at {amount} Year 1",

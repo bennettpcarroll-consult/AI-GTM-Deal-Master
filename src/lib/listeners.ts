@@ -16,9 +16,9 @@ export interface ListenerCue {
 }
 
 const ROLE_DOMAINS: Array<[RegExp, ListenerDomain]> = [
-  [/risk|security|ciso|counsel|legal|litigation|compliance|privacy|trust|governance|accreditation|irb|claims counsel/i, 'risk'],
-  [/cfo|financ(?!ial crime)|procurement|vendor management|finops|cloud cost|cloud economics|actuary|commercial/i, 'money'],
-  [/cio|cto|technolog|platform|engineer|architect|data|cloud|informatics|ai product|applied ai|ai engineering|search|digital|information|marketing technology/i, 'tech']
+  [/risk|security|ciso|counsel|legal|litigation|compliance|privacy|data protection|trust|governance|accreditation|irb|claims counsel/i, 'risk'],
+  [/\bcfo\b|financ(?!ial crime)|procurement|vendor management|finops|cloud cost|cloud economics|actuary|commercial/i, 'money'],
+  [/\bcio\b|\bcto\b|technolog|platform|engineer|architect|data|cloud|informatics|ai product|applied ai|ai engineering|search|digital|information|marketing technology/i, 'tech']
 ];
 
 /** The job a role guards: risk, money, tech, or the business that owns the outcome. */

@@ -29,7 +29,7 @@
       "line": "Half our underwriters already use ChatGPT for free on their own accounts. Why would we pay for seats they already have?",
       "moves": {
         "elite": "That is the right question. Is the bigger worry the spend, or broker data sitting in accounts you cannot see?",
-        "weak": "Business seats add better models and admin features, so the paid version does a lot more for them.",
+        "weak": "Paid seats add better models and admin features, so that version does a lot more for them.",
         "trap": "Most insurers your size roll out to everyone at once. Should we price every underwriter from day one?"
       },
       "replies": {
