@@ -102,7 +102,7 @@ describe('one deal board', () => {
   });
 
   it('every deal screen reads the 4-stage board, supports inline pillar dossier & Beat 3 return auto-peek, and keeps retired counts gone', () => {
-    const card = read('src/components/deal-card.tsx');
+    const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
     const boardUi = read('src/components/deal-board.tsx');
     const shell = read('src/components/app-shell.tsx');
     const room = roomSource();
@@ -148,7 +148,7 @@ describe('never asked twice', () => {
   });
 
   it('every screen passes what was proven elsewhere, and the follow-up and pushback use the buyer\'s words', () => {
-    const card = read('src/components/deal-card.tsx');
+    const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
     const room = roomSource();
     expect(card.match(/provenOutside\(/g)?.length).toBeGreaterThanOrEqual(2);
     expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
@@ -169,7 +169,7 @@ describe('the hero agrees with itself', () => {
   const labels = Object.fromEntries(SIGNAL_IDS.map((signal) => [signal, signal])) as Record<SignalId, string>;
 
   it('chips, Needs and highlights are the meeting targets, on every path', () => {
-    const card = read('src/components/deal-card.tsx');
+    const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
     expect(card).toContain('highlight={header.targets}');
     expect(card).toContain('header.needsLabels');
     expect(card).toContain('header.targets.map');
@@ -287,7 +287,7 @@ describe('the debrief says each thing once', () => {
   });
 
   it('the ticket opens the ledger, and the forward arrow stays on the one action', () => {
-    const card = read('src/components/deal-card.tsx');
+    const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
     expect(card).toContain('onLedger');
     expect(card).toContain('whitespace-nowrap');
     // Phone chips read the curriculum's short names; no hardcoded label map, and the ledger control keeps the 44px tap floor.

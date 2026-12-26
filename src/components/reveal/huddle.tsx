@@ -26,6 +26,7 @@ export function Huddle({
   rvp,
   rvpLines,
   se,
+  legal = null,
   ask,
   options,
   selectedId,
@@ -46,6 +47,8 @@ export function Huddle({
   rvp: PodMember;
   rvpLines: string[];
   se: PodMember;
+  /** Your Legal, on the meetings the contract is open (after-you-left.ts). */
+  legal?: { member: PodMember; line: string } | null;
   ask: string | null;
   options: HuddleOption[];
   selectedId: string | null;
@@ -126,6 +129,7 @@ export function Huddle({
 
           <ol className="flex flex-col gap-4" aria-label="Your team">
             {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
+            {legal && <HuddleLine member={legal.member} lines={[legal.line]} data-legal-line="" />}
             {/* Meera once (2026-12-20, redesign spec 4.7): her one bubble asks, and after the pick the same bubble
                 answers, so the question is never said twice and the right column holds only the picks. */}
             {ask && <HuddleLine member={se} lines={[reply || ask]} live data-se-line={reply ? 'answer' : 'ask'} />}
@@ -151,15 +155,17 @@ function HuddleLine({
   member,
   lines,
   live = false,
-  'data-se-line': seLine
+  'data-se-line': seLine,
+  'data-legal-line': legalLine
 }: {
   member: PodMember;
   lines: string[];
   live?: boolean;
   'data-se-line'?: string;
+  'data-legal-line'?: string;
 }) {
   return (
-    <li className="flex items-start gap-3" aria-live={live ? 'polite' : undefined} data-se-line={seLine}>
+    <li className="flex items-start gap-3" aria-live={live ? 'polite' : undefined} data-se-line={seLine} data-legal-line={legalLine}>
       <RolePortrait assignment={member.assignment} size="md" />
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-small font-medium text-slate">

@@ -894,5 +894,130 @@
     "review": "Final review {n}%",
     "next": "Start a new account",
     "brief": "Open the deal brief"
+  },
+  "after": {
+    "label": "After you left, {name} said",
+    "leaned": "Leaned in",
+    "moved": "Moved it",
+    "lines": {
+      "metrics": {
+        "proven": [
+          "They left with our number, not theirs. That is harder to argue with.",
+          "I can take that figure upstairs. It came from us."
+        ],
+        "partial": [
+          "They got close to a number, then moved on.",
+          "We talked about the gain. Nobody wrote a figure down."
+        ],
+        "missing": [
+          "They never asked what it is worth to us. So I can't tell you either.",
+          "If Finance asks me for the figure, I have nothing."
+        ]
+      },
+      "economic_buyer": {
+        "proven": [
+          "They know who signs, and up to how much. Nobody gets a surprise later.",
+          "They asked who signs, straight out. I liked that."
+        ],
+        "partial": [
+          "They asked about sign-off, then let it drop.",
+          "They know it needs a signature. I'm not sure they know whose."
+        ],
+        "missing": [
+          "They still don't know who signs this. I didn't bring it up.",
+          "They could be pricing this for the wrong person."
+        ]
+      },
+      "decision_criteria": {
+        "proven": [
+          "They wrote down how we will judge this. Now we have to judge it that way.",
+          "They know what they will be scored on. That makes my job easier."
+        ],
+        "partial": [
+          "They know we will compare. They don't know on what.",
+          "They heard half of what we will judge them on."
+        ],
+        "missing": [
+          "They pitched without asking how we choose.",
+          "They never asked what good looks like to us."
+        ]
+      },
+      "decision_process": {
+        "proven": [
+          "They have our steps in order. I won't have to chase them.",
+          "They know who has to say yes, and when."
+        ],
+        "partial": [
+          "They know there are steps. They don't know which comes first.",
+          "They got part of the path. Someone will have to tell them the rest."
+        ],
+        "missing": [
+          "They think we can just say yes. We can't.",
+          "They never asked what happens after they leave."
+        ]
+      },
+      "paper_process": {
+        "proven": [
+          "They asked about the paperwork before we had to. Legal will be pleased.",
+          "They know how our contracts work. That saves us both an argument."
+        ],
+        "partial": [
+          "They mentioned the contract. They didn't ask who reads it.",
+          "They know there is paperwork. They don't know how long it takes."
+        ],
+        "missing": [
+          "Nobody has told them how our paperwork runs. I suppose I should have.",
+          "They haven't asked about the contract. That will cost them."
+        ]
+      },
+      "identify_pain": {
+        "proven": [
+          "They got us to say what it costs when this goes wrong. I hadn't heard it put that way.",
+          "They understood the problem before they talked about the product."
+        ],
+        "partial": [
+          "They know something hurts. They didn't ask how much.",
+          "They stopped one question short of the real problem."
+        ],
+        "missing": [
+          "That was about their product. It wasn't about us.",
+          "We never got to the problem. I'm not sure they noticed."
+        ]
+      },
+      "champion": {
+        "proven": [
+          "Someone here will argue for them now.",
+          "They gave us something to defend them with."
+        ],
+        "partial": [
+          "They have a friend here. They haven't asked that friend for anything.",
+          "We were polite. I'm not sure anyone would fight for them."
+        ],
+        "missing": [
+          "Nobody here is going to stick their neck out for that.",
+          "Who speaks for them when they are not in the room? I couldn't say."
+        ]
+      },
+      "competition": {
+        "proven": [
+          "They asked who else we are seeing, and didn't flinch.",
+          "They know what they are up against. Good. So do we."
+        ],
+        "partial": [
+          "They know there is another option. They didn't ask why we like it.",
+          "They guessed about the others. They got about half of it."
+        ],
+        "missing": [
+          "They didn't ask who else we are talking to. I would have told them.",
+          "They act as if they are the only one in the running."
+        ]
+      }
+    }
+  },
+  "legal": {
+    "ask": "Ask how their contract runs and how long it takes. I can start the day we know.",
+    "stuck": "I can't start yet. Nobody has told us how their contract runs.",
+    "retest": "They told us {weeks} for the contract. Make sure that still holds.",
+    "date": "Their contract takes {weeks}. If nothing slips, we sign in week {week} of {close}."
   }
 }

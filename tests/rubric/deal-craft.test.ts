@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { betweenCast } from '../../src/components/room/between-meetings';
+import { betweenCast } from '../../src/lib/between-cast';
 import { winReview } from '../../src/components/win-review';
 import { EVENT_MEETINGS } from '../../src/lib/between';
 import { loadCurriculum } from '../../src/lib/curriculum/load';

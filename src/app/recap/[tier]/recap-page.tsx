@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -17,14 +18,16 @@ import { queuedSharpen } from '@/lib/sharpen';
 import { callDue, forecastAccuracy } from '@/lib/forecast-call';
 import { dealPeople } from '@/lib/deal-people';
 import { FaceStrip } from '@/components/face-strip';
-import { ForecastCallScene } from '@/components/room/forecast-call-scene';
 import { completePillar, drillsHeld, recordCall } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { forecastFor, needLabel } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
-import { DealHairline } from '@/components/deal-card';
+import { DealHairline } from '@/components/deal-hairline';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { DealBoard } from '@/components/deal-board';
+
+/** Only two reviews a deal end on the call, so it is fetched for those. */
+const ForecastCallScene = dynamic(() => import('@/components/room/forecast-call-scene').then((module) => module.ForecastCallScene), { loading: () => <Loading /> });
 
 /**
  * The end of a pillar: one screen that shows what the learner can now do and the buyer proof

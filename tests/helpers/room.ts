@@ -12,6 +12,7 @@ export const ROOM_FILES = [
   'src/components/room/say-it.tsx',
   'src/components/room/after-scene.tsx',
   'src/components/room/debrief.tsx',
+  'src/components/room/debrief-parts.tsx',
   'src/components/room/meeting.ts'
 ] as const;
 

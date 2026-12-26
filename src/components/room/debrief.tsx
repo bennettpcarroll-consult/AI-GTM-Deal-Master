@@ -12,6 +12,11 @@ import { COLOR, MOTION } from '@/lib/tokens';
 import { WonLine } from '../reveal/thinking-bubble';
 import { RolePortrait } from '../reveal/role-portrait';
 import { shortRole } from '../reveal/wide-table-stage';
+import { play } from '../sound';
+import { FaceStrip, type FaceItem } from '../face-strip';
+import { DoorCloses, PlanStrip, VpRead, WonQuote } from './debrief-parts';
+import type { PodMember } from '@/lib/account-pod';
+import { afterYouLeft, heardAs } from '@/lib/after-you-left';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { coachRead } from '@/lib/coach-read';
 import { DEAL_MEETINGS } from '@/lib/constants';
@@ -51,6 +56,8 @@ export function Debrief({
   castSpeakers,
   away,
   accountSeed,
+  vp,
+  soundOn,
   onRetry
 }: {
   grade: GradeResult;
@@ -73,6 +80,9 @@ export function Debrief({
   /** Committee members who were not in this meeting. */
   away: string[];
   accountSeed: string;
+  /** The VP who briefed you walks you out. */
+  vp: PodMember;
+  soundOn: boolean;
   onRetry?: (beatIds: string[]) => void;
 }) {
   const curriculum = loadCurriculum();
@@ -202,6 +212,13 @@ export function Debrief({
   const approved = deskVerdict(deskOutcome) === 'approved';
   // Slipped is for a deal that fell a stage. A first meeting lost at Discovery had nowhere to fall: it is on hold.
   const stamp = deskStamp(deskVerdict(deskOutcome), Boolean(after.slipped));
+  // The stamp comes down once, as the debrief opens: only a stamp you earned makes a sound.
+  const stamped = Boolean(stamp && grade.passed && !isBoss);
+  useEffect(() => {
+    if (stamped) play('stamp', soundOn);
+    // Only ever as it opens: turning sound on later must not replay it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
   const committedHere = record.commitment?.signal ?? null;
@@ -234,6 +251,29 @@ export function Debrief({
         detail: [...wonOver, ...troubled].map((seat) => `${nameOf(seat.key)} ${room.walkedOut && walkoutRole === seat.key ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[seatPostureFor(room, seat.key)]}`).join(', ') || cardWords.room_open
       });
   const roomLine = mover && !roomBase.includes(mover) ? `${roomBase} · ${fillBoard(cardWords.room_moved, { name: mover })}` : roomBase;
+  // Everyone at the table and how you left them (deal craft, 2026-12-26): a clean win has faces too, not only a walk-out.
+  const leftAt = (key: string): FaceItem['tone'] => (troubled.some((seat) => seat.key === key) ? 'leak' : wonOver.some((seat) => seat.key === key) ? 'profit' : 'slate');
+  const shift: FaceItem[] = debriefSeats.map((seat) => {
+    const walked = room.walkedOut && walkoutRole === seat.key;
+    const posture = seatPostureFor(room, seat.key);
+    const note = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
+    const tone = leftAt(seat.key);
+    // Once one of them has walked out, the mood of the rest is not a reading anyone took.
+    return {
+      key: seat.key,
+      name: nameOf(seat.key),
+      role: shortRole(seat.role || seat.key),
+      face: castOf(seat.key) ?? assignmentForRole(seat.key),
+      ...(walked || !room.walkedOut ? { note } : {}),
+      tone,
+      posture: tone === 'leak' ? 'guarded' : tone === 'profit' ? 'leaning_in' : 'open'
+    };
+  });
+  // The door closes: one line from somebody who stayed, about what this meeting did or did not prove.
+  const closed = !isBoss && trajectory && !ended ? afterYouLeft(curriculum, trajectory, dealMeeting(tier, drillIndex), (signal) => heardAs(grade.bindings[signal]?.bars)) : null;
+  const moverKey = debriefSeats.find((seat) => seat.key === (wonTurn?.speakerRole ?? walkoutRole))?.key;
+  const others = debriefSeats.filter((seat) => seat.key !== moverKey);
+  const whisperer = (closed?.state === 'proven' ? others.find((seat) => wonOver.includes(seat)) : others.find((seat) => troubled.includes(seat))) ?? others[0] ?? debriefSeats[0];
   const barBoard = boardRows;
   const barProven = barBoard.filter((row) => row.state === 'proven').length;
   // Every move by its own result: a lost meeting still shows the ones that worked.
@@ -317,7 +357,7 @@ export function Debrief({
                   {...stampArt(stamp)}
                   alt=""
                   aria-hidden="true"
-                  className="desk-stamp-art"
+                  className={`desk-stamp-art ${stamped ? 'animate-stamp' : ''}`}
                 />
               )}
             </div>
@@ -343,7 +383,7 @@ export function Debrief({
               {!ended && <li
                 data-stage-gate-readout=""
                 className={`rounded-full px-3 py-1 text-small font-medium ${
-                  stageAdvanced ? 'bg-profit-soft text-profit-ink' : slippedText ? 'bg-caution-soft text-caution-ink' : 'border border-hairline bg-paper text-charcoal'
+                  stageAdvanced ? 'animate-stamp bg-profit-soft text-profit-ink' : slippedText ? 'bg-caution-soft text-caution-ink' : 'border border-hairline bg-paper text-charcoal'
                 }`}
               >
                 {gateReadout}
@@ -373,27 +413,18 @@ export function Debrief({
                 </li>
               ))}
             </ul>
+            {record.plan && <PlanStrip plan={record.plan} />}
+            <div data-room-shift="" className="flex flex-col gap-5 pt-1 lg:pt-2">
+              {wonTurn && (
+                <WonQuote quote={wonTurn.content} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} face={castOf(wonTurn.speakerRole) ?? null} />
+              )}
+              <FaceStrip people={shift} label={coachWords.room} compact />
+              {closed && whisperer && <DoorCloses name={nameOf(whisperer.key)} line={closed.line} />}
+            </div>
           </div>
           {coach && (
-            <section data-coach-read="" aria-label={coachWords.title} className="flex flex-col gap-3 rounded-panel border border-hairline bg-coolPaper p-4 lg:p-5">
-              <h2 className="t-small font-medium text-ink">{coachWords.title}</h2>
-              <dl className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
-                <div className="flex flex-col gap-1">
-                  <dt className="text-small font-medium text-slate">{coach.won ? coachWords.earned : coachWords.turned}</dt>
-                  <dd className="t-body text-ink">“{coach.move}”</dd>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <dt className="text-small font-medium text-slate">{fillBoard(coachWords.heard, { name: nameOf(coach.by) })}</dt>
-                  <dd className="t-body text-ink">{coach.heard}</dd>
-                </div>
-                <div data-coach-next="" className="flex flex-col gap-1">
-                  <dt className="text-small font-medium text-slate">{coachWords.next}</dt>
-                  <dd className="t-body font-medium text-ink">
-                    {coach.next}
-                    {coach.returnsWith && !ended && <span data-coach-returns="" className="mt-1 block t-small font-medium text-caution-ink">{fillBoard(coachWords.returns, { name: nameOf(coach.returnsWith) })}</span>}
-                  </dd>
-                </div>
-              </dl>
+            <section data-coach-read="" aria-label={coachWords.title}>
+              <VpRead coach={coach} vp={vp} nameOf={nameOf} quoted={wonTurn?.content ?? null} ended={Boolean(ended)} />
             </section>
           )}
           <div className="flex flex-col gap-3 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -509,25 +540,6 @@ export function Debrief({
               {debriefSeats.length > 0 && (
                 <div className="flex flex-col gap-3">
                   <p data-room-line="" className="t-small font-medium text-ink">{roomLine}</p>
-                  {troubled.length > 0 && (
-                    <ul className="flex flex-wrap items-end gap-3">
-                      {troubled.map((seat) => {
-                        const walked = room.walkedOut && walkoutRole === seat.key;
-                        const posture = walked ? 'gone' : seatPostureFor(room, seat.key);
-                        const postureLabel = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
-                        return (
-                          <li key={seat.key} data-light="cool" className="debrief-plate flex items-center gap-3 rounded-panel border border-tableHairline bg-stagePaper px-3 py-2">
-                            <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="md" posture={posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture} />
-                            <div className="min-w-0">
-                              <p className="t-small font-medium text-ink">{nameOf(seat.key)}</p>
-                              <p className="text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
-                              <p className="text-small font-medium text-leak-ink">{postureLabel}</p>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
                 </div>
               )}
               {debriefModule && outcome === 'paid' && (

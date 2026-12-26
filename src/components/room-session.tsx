@@ -57,12 +57,13 @@ import { CatchVerdict, MissLesson, ReactionCard, YouStatus } from './room/dock';
 import { HuddleView } from './room/huddle-view';
 import { meetingReducer, openMeeting, sessionMisses } from './room/meeting';
 import { CatchTheLine, createMoveHover, TargetedTable, YourMoves } from './room/moves';
-import { PlanBeat } from './room/plan-beat';
 import { LastMeeting, QuoteDock, SignalTracker, SignalVerdict } from './room/table';
 
 /** The debrief is its own download, fetched while the meeting plays, so the room opens sooner. */
 const loadDebrief = () => import('./room/debrief').then((module) => module.Debrief);
 const Debrief = dynamic(loadDebrief, { loading: () => <Loading /> });
+/** Once a deal, as meeting 7 closes. */
+const PlanBeat = dynamic(() => import('./room/plan-beat').then((module) => module.PlanBeat));
 /** The living meeting trial (src/lib/living.ts): fetched only on that one meeting. */
 const SayIt = dynamic(() => import('./room/say-it').then((module) => module.SayIt));
 const AfterScene = dynamic(() => import('./room/after-scene').then((module) => module.AfterScene), { loading: () => <Loading /> });
@@ -542,7 +543,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     });
     const before = forecastFor(curriculum, trajectory);
     const after = forecastWithMeeting(curriculum, trajectory, record);
-    if (after.stage > before.stage) play('bell', soundOn);
+    if (after.stage > before.stage) play('bell', effectiveSound);
     const firstPass = record.passed && !isBoss && Boolean(drill) && !trajectory.drills[drillKey(tier, drill!.id)]?.passed;
     dispatch({ type: 'finish', debrief: { grade: result, record, room, before, after, firstPass } });
     window.scrollTo({ top: 0 });
@@ -842,6 +843,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         castSpeakers={castSpeakers}
         away={rc.away}
         accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
+        vp={pod.members.rvp}
+        soundOn={effectiveSound}
         onRetry={onRetry}
       />
       </div>

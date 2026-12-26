@@ -65,6 +65,8 @@ const config: Config = {
         rise: { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
         drop: { from: { transform: 'translateY(-6px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
         pop: { '0%': { transform: 'scale(0.92)' }, '100%': { transform: 'scale(1)' } },
+        /** The desk's stamp coming down on the paper. Won meetings only. */
+        stamp: { '0%': { opacity: '0', transform: 'scale(1.35)' }, '55%': { opacity: '1', transform: 'scale(0.97)' }, '100%': { transform: 'scale(1)' } },
         'settle-out': { from: { opacity: '1' }, to: { opacity: '0' } },
         /** A verified quote settling into its record row. Same 320ms as a posture change. */
         'dock-settle': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
@@ -87,6 +89,7 @@ const config: Config = {
         rise: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} both`,
         drop: `drop ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
         pop: `pop ${MOTION.dur.pop}ms ${MOTION.ease.spring} both`,
+        stamp: `stamp ${MOTION.dur.scene}ms ${MOTION.ease.out} both`,
         'settle-out': `settle-out ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
         'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.spring} both`,
         enter: `enter ${MOTION.dur.rise}ms ${MOTION.ease.out} backwards`,

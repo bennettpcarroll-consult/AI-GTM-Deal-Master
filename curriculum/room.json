@@ -150,11 +150,12 @@
     "why_commit": "They commit {pct}% in year one; the rest runs on demand."
   },
   "coach": {
-    "title": "The CRO's read",
-    "earned": "The move that earned it",
-    "turned": "The move that turned it",
-    "heard": "What {name} heard",
-    "next": "Next time",
+    "title": "Your VP's read",
+    "earned": "This is what earned it:",
+    "turned": "This is where it turned:",
+    "heard": "What {name} took from it:",
+    "next": "Next time:",
+    "room": "How you left them",
     "returns": "{name} will raise this again.",
     "conceded": "Trade the discount for a longer term. Never give it for nothing.",
     "record": "Meeting record",
