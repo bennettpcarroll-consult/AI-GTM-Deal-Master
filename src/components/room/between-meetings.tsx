@@ -2,17 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, TrendingDown } from 'lucide-react';
-import { answerEvent, EVENTS, eventPeople, eventTone, type EventKind, type BetweenMeetings as Made, type EventMeeting } from '@/lib/between';
-import { DRILL_IDS } from '@/lib/constants';
+import { answerEvent, EVENTS, eventTone, type EventKind, type EventMeeting } from '@/lib/between';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import type { Tier } from '@/lib/curriculum/ids';
 import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
-import { committeeSeats, meetingSpeakers, setUpRoom } from '@/lib/deal-room';
+import { betweenCast, eventCosts } from '@/lib/between-cast';
 import { fillBoard } from '@/lib/deal-board';
-import { dealNames } from '@/lib/deal-people';
-import { firstWords } from '@/lib/mutual-plan';
 import { splitSpeaker } from '@/lib/reveal';
-import { castLookup } from '@/lib/role-archetypes';
 import { recordBetween, type Trajectory } from '@/lib/store';
 import type { UpdateAppState } from '@/lib/use-app-state';
 import { RolePortrait } from '../reveal/role-portrait';
@@ -20,54 +15,8 @@ import { SceneBackdrop } from '../scene-backdrop';
 import { play } from '../sound';
 import { FocusScreen, StepBar } from '../ui';
 
-/** Who the three events name, in the words the next meeting uses for them. */
-export function betweenCast(trajectory: Trajectory, meeting: EventMeeting) {
-  const curriculum = loadCurriculum();
-  const words = curriculum.room.between;
-  const { rc, state, payload } = setUpRoom(curriculum, {
-    clusterId: trajectory.clusterId,
-    verticalId: trajectory.verticalId,
-    ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}),
-    tier: Math.ceil(meeting / DRILL_IDS.length) as Tier,
-    mode: 'drill',
-    drillIndex: (meeting - 1) % DRILL_IDS.length
-  });
-  const inRoom = meetingSpeakers(rc, state);
-  const said = (signal: 'champion' | 'paper_process' | 'economic_buyer') => firstWords(trajectory.sessions, signal)?.speakerRole ?? null;
-  const people = eventPeople(said('champion'), said('paper_process'), said('economic_buyer'), inRoom);
-  const castOf = castLookup(committeeSeats(rc.arc, payload.personas, inRoom), `${trajectory.clusterId}__${trajectory.verticalId}`);
-  const nameOf = (role: string | null, fallback: string) => {
-    if (!role) return fallback;
-    const split = splitSpeaker(role);
-    return split.role ? split.name : (castOf(role)?.firstName ?? split.name);
-  };
-  const names = {
-    champion: nameOf(people.champion, words.unnamed.champion),
-    legal: nameOf(people.legal, words.unnamed.legal),
-    target: nameOf(people.target, words.unnamed.target)
-  };
-  // Somebody who sits this meeting out still has a face in the deal.
-  const named = dealNames(curriculum, trajectory);
-  const faceOf = (role: string | null) => (role ? (castOf(role) ?? named(role).face) : null);
-  const faces = { champion: faceOf(people.champion), legal: faceOf(people.legal), target: faceOf(people.target) };
-  return { people, inRoom, names, faces };
-}
-
 /** The person each event is about. */
 const ABOUT = { champion: 'champion', legal: 'legal', rival: 'target' } as const;
-
-/** What leaving an event cost, in the order they landed. The huddle repeats these lines and nothing else. */
-export function eventCosts(picked: EventKind, cold: readonly string[], people: { champion: string | null }, names: Record<string, string>): string[] {
-  const { cost } = loadCurriculum().room.between;
-  const line = { champion: people.champion && cold.includes(people.champion) ? cost.champion : cost.champion_away, legal: cost.legal, rival: cost.rival };
-  return EVENTS.filter((kind) => kind !== picked).map((kind) => fillBoard(line[kind], names));
-}
-
-/** The same lines for the huddle, read back from the record. */
-export function betweenLines(trajectory: Trajectory, made: Made): string[] {
-  const { people, names } = betweenCast(trajectory, made.meeting);
-  return eventCosts(made.picked, made.cold, people, names);
-}
 
 /** Three things landed, and there is time for one (wave 7). It stands before the huddle and never comes back. */
 export function BetweenMeetings({ trajectory, meeting, update, soundOn, onDone }: { trajectory: Trajectory; meeting: EventMeeting; update: UpdateAppState; soundOn: boolean; onDone: () => void }) {

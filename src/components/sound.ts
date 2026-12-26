@@ -1,11 +1,13 @@
 'use client';
 
+import { MOTION } from '@/lib/tokens';
+
 /**
  * Quiet, synthesized feedback: a soft tick when a move lands, a low note and a short buzz on a
  * miss, and a two-note deal bell when the forecast moves up. No audio files, nothing loud, and
  * it is skipped entirely when the learner turns sound off in Settings.
  */
-export type Cue = 'tick' | 'miss' | 'bell' | 'tension';
+export type Cue = 'tick' | 'miss' | 'bell' | 'tension' | 'stamp';
 
 let context: AudioContext | null = null;
 
@@ -39,7 +41,8 @@ const HAPTIC_PATTERN: Record<Cue, number | number[]> = {
   tick: 8,
   miss: [18, 24, 18],
   bell: [12, 30, 24],
-  tension: 25
+  tension: 25,
+  stamp: 30
 };
 
 export function play(cue: Cue, enabled: boolean): void {
@@ -58,6 +61,10 @@ export function play(cue: Cue, enabled: boolean): void {
   if (cue === 'bell') {
     tone(ctx, 1046.5, 0, 0.9, 0.07, 'sine');
     tone(ctx, 1568, 0.12, 1.1, 0.05, 'sine');
+  }
+  // The stamp hits the paper as its animation lands: a low knock with no ring to it.
+  if (cue === 'stamp') {
+    tone(ctx, 92.5, MOTION.dur.scene / 2000, 0.16, 0.09, 'triangle');
   }
   if (cue === 'tension') {
     tone(ctx, 130.8, 0, 0.28, 0.04, 'triangle');

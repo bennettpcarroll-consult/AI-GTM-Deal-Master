@@ -74,7 +74,7 @@ describe('Round 10 wave 2: mission control and nested intel', () => {
   // Superseded by the Deal Pulse (2026-12-15): the 8/4 split left a floating right-hand island, so the card is one
   // column of four beats: the spine, what happened, what's next, the footer.
   it('T3 (Deal Pulse): the card is one column with the spine, its drawers and one action', () => {
-    const card = read('src/components/deal-card.tsx');
+    const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
     expect(card).not.toMatch(/lg:grid-cols-12|lg:col-span-(4|8)/);
     expect(card).not.toContain('data-deal-stakes');
     for (const mark of ['data-deal-spine', 'data-spine-drawer', 'data-anchor-line', 'data-deal-action']) expect(card, mark).toContain(mark);
@@ -90,7 +90,7 @@ describe('Round 10 wave 2: mission control and nested intel', () => {
     expect(path).not.toContain('<DealIntel');
     expect(path).not.toContain('intel-chip');
     expect(existsSync('src/components/deal-intel.tsx')).toBe(false);
-    const card = read('src/components/deal-card.tsx');
+    const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
     // The veto link became the account brief drawer on the spine (Deal Pulse); the prep rail keeps the module and the rival.
     for (const mark of ['data-deal-module', 'data-rival-module', 'data-spine-drawer="brief"']) expect(card, mark).toContain(mark);
   });
@@ -148,7 +148,7 @@ describe('Round 10 wave 3: the huddle on the grid', () => {
 });
 
 describe('Deal page, one action and one type system (Benney, 2026-12-14)', () => {
-  const card = read('src/components/deal-card.tsx');
+  const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
   const path = read('src/app/path/page.tsx');
   // Deal card cleanup (Benney, 2026-12-15): Today's reps moved inside the card as one quiet row above the button,
   // never a second action. The floating strip between two cards is gone.

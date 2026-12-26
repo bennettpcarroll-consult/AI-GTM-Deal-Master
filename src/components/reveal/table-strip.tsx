@@ -25,7 +25,8 @@ export function TableStrip({
   pulsedSpeaker,
   preview = false,
   accountSeed,
-  tags = {}
+  tags = {},
+  leaned = []
 }: {
   seats: TableSeat[];
   active?: string;
@@ -36,9 +37,17 @@ export function TableStrip({
   accountSeed?: string;
   /** Carried seat tags by seat key (2026-12-15): Veto and New, the same tags the room's seats wear. */
   tags?: Record<string, SeatTagInfo>;
+  /** Who the last meeting won over, for the huddle: said in the past, because today they start Open. */
+  leaned?: string[];
 }) {
   if (seats.length === 0) return null;
   const words = { ...loadCurriculum().room.posture, new_label: loadCurriculum().room.huddle.seat_new };
+  // How each person comes in to the meeting: guarded from last time, or won over last time.
+  const comesIn = (seat: TableSeat): { text: string; tone: string } | null => {
+    const mood = presencePosture(state, seat.key, false);
+    if (mood !== 'open') return { text: words[mood], tone: 'text-leak-ink' };
+    return preview && leaned.some((role) => matchesSpeaker(seat, role)) ? { text: loadCurriculum().room.after.leaned, tone: 'text-profit-ink' } : null;
+  };
   const archetypes = assignRoomArchetypes(seats, accountSeed);
 
   return (
@@ -50,6 +59,8 @@ export function TableStrip({
             <li key={seat.key} className="flex w-16 shrink-0 flex-col items-center gap-1 text-center">
               <RolePortrait assignment={archetypes[seat.key]!} size="md" posture="open" ringClass="ring-1 ring-rule-strong" />
               <span className="line-clamp-1 w-full text-small font-medium text-ink">{archetypes[seat.key]!.firstName}</span>
+              {comesIn(seat) && <span data-comes-in="" className={`text-small font-medium ${comesIn(seat)!.tone}`}>{comesIn(seat)!.text}</span>}
+              <SeatTag tag={tags[seat.key]} newLabel={words.new_label} />
             </li>
           ))}
         </ul>
@@ -108,7 +119,10 @@ export function TableStrip({
                   {/* The first name sits above, so the line under it is the role alone. */}
                   {seat.role || seat.name}
                 </span>
-                {mood !== 'open' && (
+                {preview && comesIn(seat) && (
+                  <span data-comes-in="" className={`mt-0.5 text-small font-medium ${comesIn(seat)!.tone}`}>{comesIn(seat)!.text}</span>
+                )}
+                {!preview && mood !== 'open' && (
                   <span className={`mt-0.5 text-small font-medium ${postureTone}`}>
                     {words[mood]}
                   </span>

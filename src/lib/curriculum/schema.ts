@@ -580,6 +580,8 @@ const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.
 const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
 
 /** One piece of prep: its title and the SE's line on it. */
+const afterPair = z.array(nonEmpty).length(2);
+const afterLines = z.object({ proven: afterPair, partial: afterPair, missing: afterPair }).strict();
 const vpLines = z.object({ identify_pain: nonEmpty, economic_buyer: nonEmpty, competition: nonEmpty, champion: nonEmpty, decision_process: nonEmpty, paper_process: nonEmpty });
 const prepWork = z.object({ title: nonEmpty, line: nonEmpty }).strict();
 
@@ -632,7 +634,7 @@ export const roomSchema = z.object({
   ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
   /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
-  coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty, strong: z.string().includes('{total}') }),
+  coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, room: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty, strong: z.string().includes('{total}') }),
   /** What the huddle pick does at the table, and what a slow meeting cost: who it wins, who it leaves asking, the seat's cue, the weeks lost. */
   prep: z
     .object({
@@ -769,6 +771,17 @@ export const roomSchema = z.object({
       brief: nonEmpty
     })
     .strict(),
+  /** What a buyer says once the door closes: two lines for each signal, by how far this meeting got it (after-you-left.ts). */
+  after: z
+    .object({
+      label: nonEmpty,
+      leaned: nonEmpty,
+      moved: nonEmpty,
+      lines: z.record(signalIdSchema, afterLines).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs its lines')
+    })
+    .strict(),
+  /** What your own Legal says in the huddle while the contract is open (after-you-left.ts). */
+  legal: z.object({ ask: nonEmpty, stuck: nonEmpty, retest: nonEmpty, date: nonEmpty }).strict(),
   between: z.object({
     label: nonEmpty,
     /** How each of the three reached you. */

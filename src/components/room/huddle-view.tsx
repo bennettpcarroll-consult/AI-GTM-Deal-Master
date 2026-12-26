@@ -12,11 +12,12 @@ import type { SeatTagInfo } from '../reveal/seat-tag';
 import { Huddle } from '../reveal/huddle';
 import { meetingMission } from '@/lib/deal-mission';
 import type { AccountPod } from '@/lib/account-pod';
+import { legalLine } from '@/lib/after-you-left';
 import { prepAsk, sheetCaught, type PrepOption } from '@/lib/meeting-prep';
 import { forecastFor } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
 import { dealBrief } from '@/lib/brief';
-import { DealHairline } from '../deal-card';
+import { DealHairline } from '../deal-hairline';
 import { costSheet, dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { DealBoard } from '../deal-board';
 import { type FieldSignal } from '@/lib/field-signals';
@@ -25,7 +26,7 @@ import { dealMeeting } from '@/lib/path';
 import { type Trajectory } from '@/lib/store';
 import { moduleForMeeting, moduleHref } from '@/lib/modules';
 import type { BetweenMeetings as BetweenMade } from '@/lib/between';
-import { betweenLines } from './between-meetings';
+import { betweenLines } from '@/lib/between-cast';
 import { FocusScreen } from '../ui';
 import { SceneBackdrop } from '../scene-backdrop';
 import { completeOnboarding, HintStrip, useOnboardingCue } from '../onboarding';
@@ -161,9 +162,18 @@ export function HuddleView({
         lastMeeting?.next?.joins ? fill(huddleCopy.joins, { name: memoryName(lastMeeting.next.role) }) : null,
         meetingModule && modulePlayed ? `${fill(curriculum.room.modules.huddle_carry, { title: meetingModule.title })} ${meetingModule.carry}` : null
       ].filter((line): line is string => Boolean(line));
+  // Whoever proved something at the last table and did not leave it guarded. Said in the past: today they start open.
+  const last = isBoss ? undefined : trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
+  const leaned = last?.passed
+    ? Object.values(last.bindings).flatMap((binding) => {
+        const by = binding.bars === 4 ? last.transcript.find((turn) => turn.id === binding.transcript_turn_id)?.speakerRole : undefined;
+        return by && !last.cold?.includes(by) ? [by] : [];
+      })
+    : [];
   // The SE asks this meeting's own question (2026-12-26, meeting-prep.ts). A capstone has none.
   const meetingN = dealMeeting(tier, drillIndex);
   const ask = isBoss ? null : prepAsk(setup.rc, meetingN, rival);
+  const legalSays = isBoss ? null : legalLine(curriculum, trajectory, meetingN);
   const options = isBoss ? [] : prepOptions.map((option) => ({ id: option.id, label: option.title, note: option.anchor }));
   // What the pick does, by name: who it wins back, and who it leaves asking. The choice has a cost you can see before you walk in.
   const reach = picked && prepReach(setup.rc, picked.covers);
@@ -220,10 +230,11 @@ export function HuddleView({
           <Huddle
             label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
             anchor={headline}
-            faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} tags={tagsFor(briefSeats)} />}
+            faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} tags={tagsFor(briefSeats)} leaned={leaned} />}
             rvp={pod.members.rvp}
             rvpLines={rvpLines}
             se={pod.members.se}
+            legal={legalSays ? { member: pod.members.deal_desk, line: legalSays } : null}
             ask={ask}
             options={options}
             selectedId={picked?.id ?? null}
@@ -250,7 +261,7 @@ export function HuddleView({
             conditions={(mission?.targets ?? []).map((signal) => ({ signal, label: signalLabel(signal), retest: Boolean(mission?.retest.includes(signal)) }))}
             retestLabel={curriculum.room.deal_card.retest}
             hint={
-              huddleCue ? (
+              huddleCue && firstRoom ? (
                 <HintStrip
                   id={huddleCue}
                   title={onboardingWords.huddle_strategy.title}

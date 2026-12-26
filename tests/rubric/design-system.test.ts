@@ -300,7 +300,7 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
   });
 
   it('shares one proof meter between the deal page and the debrief', () => {
-    expect(read(join(ROOT, 'src/components/deal-card.tsx')).text).toContain('<ProofMeter');
+    expect(read(join(ROOT, 'src/components/deal-hairline.tsx')).text).toContain('<ProofMeter');
     expect(roomSource()).toContain('<ProofMeter');
     expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('function ProofMeter');
   });

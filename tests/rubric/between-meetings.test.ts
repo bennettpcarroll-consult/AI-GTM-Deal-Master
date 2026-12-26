@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { betweenCast, eventCosts } from '../../src/components/room/between-meetings';
+import { betweenCast, eventCosts } from '../../src/lib/between-cast';
 import { answerEvent, EVENT_MEETINGS, EVENTS, eventsDue, eventTone, type EventKind } from '../../src/lib/between';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { dealCalendar } from '../../src/lib/deal-calendar';

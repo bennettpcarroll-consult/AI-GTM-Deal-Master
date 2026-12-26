@@ -20,7 +20,8 @@ import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 const ROOT = join(__dirname, '../..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 const curriculum = loadCurriculum();
-const card = read('src/components/deal-card.tsx');
+// The spine sits in its own file so the room can use it without the whole card (2026-12-26): the page is the two together.
+const card = read('src/components/deal-hairline.tsx') + read('src/components/deal-card.tsx');
 const body = card.slice(card.indexOf('export function DealCard'));
 const spine = card.slice(card.indexOf('if (onBrief && kpiLabels)'), card.indexOf('  return (\n    <div data-deal-bar'));
 const trajectoryFor = (path: ReturnType<typeof allPaths>[number]) =>

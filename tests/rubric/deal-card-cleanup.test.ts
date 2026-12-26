@@ -19,7 +19,7 @@ const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 const curriculum = loadCurriculum();
 const card = read('src/components/deal-card.tsx');
 const body = card.slice(card.indexOf('export function DealCard'));
-const hairline = card.slice(card.indexOf('export function DealHairline'), card.indexOf('export function DealCard'));
+const hairline = read('src/components/deal-hairline.tsx');
 const path = read('src/app/path/page.tsx');
 const words = curriculum.room.deal_card;
 const trajectoryFor = (key: ReturnType<typeof allPaths>[number]) =>

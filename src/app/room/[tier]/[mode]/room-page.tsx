@@ -1,10 +1,10 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
-import { BetweenMeetings } from '@/components/room/between-meetings';
 import { RoomSession } from '@/components/room-session';
 import { FocusScreen, Loading } from '@/components/ui';
 import type { Tier } from '@/lib/curriculum/schema';
@@ -13,6 +13,9 @@ import { dealMeeting, roomRoute } from '@/lib/path';
 import { eventsDue, type EventMeeting } from '@/lib/between';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
+
+/** Only two meetings a deal have one, so it is fetched when it is due. */
+const BetweenMeetings = dynamic(() => import('@/components/room/between-meetings').then((module) => module.BetweenMeetings), { loading: () => <Loading /> });
 
 export function RoomPage() {
   const params = useParams<{ tier: string; mode: string }>();
